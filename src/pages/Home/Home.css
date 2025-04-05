@@ -1,0 +1,289 @@
+/* HomePage.css */
+
+/* Appliquer le fond à toute la page */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+  color: white;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Animation du dégradé */
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.homepage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Section Hero */
+.hero {
+  padding: 80px 20px;
+  color: white;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-text {
+  flex: 1 1 500px;
+  padding-right: 40px;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  color: #00eaff; /* Couleur bleutée */
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: #d1d1d1;
+  line-height: 1.6;
+}
+
+.cta {
+  background-color: #ff5722; /* Couleur orange */
+  color: white;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: background 0.3s, transform 0.2s;
+  box-shadow: 0 0 10px #ff5722, 0 0 20px #ff5722; /* Effet lumineux orange */
+}
+
+.cta:hover {
+  background-color: #e64a19; /* Orange plus foncé au survol */
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #e64a19, 0 0 30px #e64a19;
+}
+
+/* Conteneur pour les boutons dans le header */
+.cta-buttons {
+  display: flex;
+  gap: 15px; /* Espacement entre les boutons */
+  margin-top: 20px;
+}
+
+/* Bouton "Essayer sans se connecter" */
+.cta-buttons .btn-secondary {
+  background-color: transparent;
+  color: #ff5722;
+  border: 2px solid #ff5722;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cta-buttons .btn-secondary:hover {
+  background-color: #ff5722;
+  color: white;
+}
+
+.hero-img {
+  flex: 1 1 500px;
+  text-align: center;
+}
+
+.hero-img img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Section Features */
+.features {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.features h2 {
+  font-size: 2.5rem;
+  color: #fff;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.feature-list {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.feature {
+  width: 300px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-10px);
+}
+
+.feature img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.feature h3 {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  color: #00ff88;
+}
+
+.feature p {
+  font-size: 1rem;
+  margin-top: 10px;
+  color: #d1d1d1;
+}
+
+/* Section Authentification */
+.auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 30px; /* Augmenté pour une section plus grande */
+  background: rgba(255, 255, 255, 0.1); /* Fond semi-transparent avec un effet lumineux */
+  border-radius: 15px;
+  margin: 40px auto; /* Plus d'espace autour de la section */
+  max-width: 700px; /* Section plus large */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Ombre plus marquée */
+}
+
+.auth-container {
+  text-align: center;
+  width: 100%;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 15px;
+  margin: 15px 0; /* Plus d'espace entre les champs */
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.2); /* Fond semi-transparent */
+  color: black; /* Texte en noir */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.auth-input::placeholder {
+  color: black; /* Texte des placeholders en noir */
+  opacity: 0.7; /* Légèrement transparent */
+}
+
+.auth-input:focus {
+  background: rgba(255, 255, 255, 0.3); /* Fond plus clair au focus */
+  box-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff; /* Effet lumineux */
+}
+
+/* Boutons */
+.auth-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px; /* Plus d'espace entre les boutons */
+}
+
+.auth-buttons .btn {
+  flex: 1;
+  padding: 15px;
+  font-size: 1.2rem; /* Texte plus grand */
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  border: none; /* Suppression des bordures */
+}
+
+/* Bouton "S'inscrire" */
+.auth-buttons .btn-primary {
+  background-color: #4caf50; /* Vert */
+  color: white;
+}
+
+.auth-buttons .btn-primary:hover {
+  background-color: #388e3c; /* Vert plus foncé au survol */
+}
+
+/* Bouton "Essayer sans se connecter" */
+.auth-buttons .btn-secondary {
+  background-color: #fbc02d; /* Jaune */
+  color: black;
+}
+
+.auth-buttons .btn-secondary:hover {
+  background-color: #f9a825; /* Jaune plus foncé au survol */
+}
+
+/* Bouton "Se connecter" */
+.auth-buttons .btn-login {
+  background-color: #2196f3; /* Bleu */
+  color: white;
+}
+
+.auth-buttons .btn-login:hover {
+  background-color: #1976d2; /* Bleu plus foncé au survol */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-text {
+    padding: 0;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-text p {
+    font-size: 1.2rem;
+  }
+
+  .feature-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}
