@@ -1,12 +1,47 @@
-# Getting Started with Create React App
+# Muscle IA — Assistant Fitness & Nutrition
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application React de **coaching sportif et nutritionnel** assistée par IA : suivi des repas, planification des entraînements, suivi de progression et liste de courses.
 
-## Available Scripts
+## Fonctionnalités
 
-In the project directory, you can run:
+- Dashboard personnel avec tableau de bord
+- **MealPlanner** : planification des repas hebdomadaires
+- **RecipeLibrary** : bibliothèque de recettes
+- **ShoppingList** : liste de courses automatique
+- **ProgressTracking** : suivi poids / mesures / objectifs
+- Authentification (Login / SignUp)
+- Paramètres utilisateur
 
-### `npm start`
+## Structure
+
+```
+src/
+├── App.js                    # Routage principal
+├── Home.js / Dashboard.js
+├── MealPlanner.js / MealPlannerPage.js
+├── RecipeLibrary.js
+├── ShoppingList.js / ShoppingListPage.js
+├── ProgressTracking.js
+├── Login.js / SignUp.js
+└── *.css                     # Styles par composant
+```
+
+## Lancer l'application
+
+```bash
+npm install
+npm start
+```
+
+Ouvre sur [http://localhost:3000](http://localhost:3000)
+
+## Technologies
+
+`React` · `Create React App` · CSS Modules · IA nutritionnelle
+
+---
+
+> Bootstrapped with Create React App — `npm start`
 
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
