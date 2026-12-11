@@ -92,3 +92,7 @@ Le formulaire d'inscription recueille déjà les données nécessaires. Les éta
 3. en déduire la liste de courses ;
 4. proposer des séances adaptées au niveau et au matériel disponible ;
 5. suivre poids, mesures et dépenses dans le temps.
+
+## Licence
+
+[MIT](LICENSE)
