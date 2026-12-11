@@ -34,11 +34,19 @@ src/
 ## Lancer l'application
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
 Ouvre sur [http://localhost:3000](http://localhost:3000)
+
+## Tests
+
+```bash
+CI=true npm test -- --watchAll=false
+```
+
+Deux tests (`src/App.test.js`, Jest + Testing Library) : la page d'accueil affiche son titre et ses trois cartes, et le lien « S'inscrire » ouvre le formulaire de profil. Le bloc `jest.moduleNameMapper` de `package.json` et le polyfill `TextEncoder` de `src/setupTests.js` permettent au Jest 27 de Create React App de charger React Router 7.
 
 ## Technologies
 
