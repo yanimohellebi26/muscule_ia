@@ -2,20 +2,23 @@
 
 ## Description
 
-A React application built for budget-conscious students who train seriously. Enter your weight, goal (cut, maintain, or bulk), and weekly budget — NUTRI-MIND calculates your daily macro targets, generates a full weekly meal plan, builds a shopping list that fits your budget, and suggests simple high-protein recipes you can actually prepare in a student kitchen.
+Front-end mock-up of a React application for budget-conscious students who train seriously. The intended product: enter your weight, goal (cut, maintain or bulk) and weekly budget, then get daily macro targets, a weekly meal plan, a shopping list that fits the budget, and simple high-protein recipes.
 
-## What it brings
+## What exists today
 
-Nutrition tracking apps are either too complex (bodybuilder tools) or too generic (calorie counters). NUTRI-MIND sits in the middle: powerful enough to be accurate, simple enough to use daily, and honest about student financial constraints.
+- A landing page (hero, login fields, three feature cards).
+- A sign-up page with the full profile form (age, height, weight, sex, goal, level, allergies, meals per day, weekly budget, equipment, sessions per week).
 
-## How it works
+The forms are not wired: there is no state, no storage, no backend and no AI model or API call. Macro calculation, meal planning, the shopping list and progress tracking are not implemented; the other page and component files are empty placeholders.
 
-Macro targets are computed from standard TDEE formulas adjusted for activity level and goal. The meal planner uses a rule-based engine to assemble daily menus from a recipe library, optimised to hit macro targets while staying under the weekly budget. A dashboard visualises weekly progress and energy balance. All data is stored locally with no account required.
+## What it was meant to bring
+
+Nutrition tracking apps are either too complex (bodybuilder tools) or too generic (calorie counters). NUTRI-MIND aims for the middle: accurate enough to be useful, simple enough to use daily, and honest about student budgets.
 
 ## Status
 
-✅ Complete — all core features functional.
+Prototype — UI only (2 pages). See the README for the detailed state.
 
 ## Tech Stack
 
-`React` · `JavaScript` · `CSS Modules` · `Create React App`
+`React 19` · `React Router 7` · `JavaScript` · `CSS` · `Create React App`

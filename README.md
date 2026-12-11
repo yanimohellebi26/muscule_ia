@@ -1,29 +1,34 @@
 # Muscle IA — Assistant Fitness & Nutrition
 
-Application React de **coaching sportif et nutritionnel** assistée par IA : suivi des repas, planification des entraînements, suivi de progression et liste de courses.
+Maquette front-end (React) d'une application de nutrition et d'entraînement pour étudiants qui font de la musculation avec un petit budget.
 
-## Fonctionnalités
+## État réel du projet
 
-- Dashboard personnel avec tableau de bord
-- **MealPlanner** : planification des repas hebdomadaires
-- **RecipeLibrary** : bibliothèque de recettes
-- **ShoppingList** : liste de courses automatique
-- **ProgressTracking** : suivi poids / mesures / objectifs
-- Authentification (Login / SignUp)
-- Paramètres utilisateur
+Ce dépôt contient **l'interface de départ** de l'application, pas l'application complète.
+
+| Élément | État |
+|---|---|
+| Page d'accueil (`/`) | Faite : bandeau d'accroche, champs identifiant et mot de passe, trois cartes de fonctionnalités |
+| Page d'inscription (`/signup`) | Faite : formulaire de profil (âge, taille, poids, sexe, objectif, niveau, allergies, repas par jour, budget hebdomadaire, matériel, séances par semaine) |
+| Formulaires | Non reliés : aucun état React, aucun envoi, aucun stockage, aucun backend |
+| Intelligence artificielle | **Aucune.** Le code ne fait aucun appel réseau et n'utilise aucun modèle ni aucune API d'IA ; le mot « IA » ne figure que dans les textes de l'interface |
+| Calcul des macros, menus, liste de courses, suivi | Non implémentés |
+| Pages `Dashboard`, `MealPlannerPage`, `RecipeLibrary`, `ShoppingListPage`, `ProgressTracking`, `Login`, `Profile`, `Settings`, `About`, `Contact` et composants `Header`, `Footer`, `MealPlanner`, `ShoppingList` | Fichiers vides, créés pour la structure prévue, non branchés au routeur |
+| Liens `/login`, `/meal-planning`, `/workouts`, `/budget-tracking` | Pas de route correspondante : ils mènent à une page vide |
+
+`npm ci && npm run build` passe (vérifié le 2026-12-11, Node 22, sans avertissement en mode `CI=true`).
 
 ## Structure
 
 ```
 src/
-├── App.js                    # Routage principal
-├── Home.js / Dashboard.js
-├── MealPlanner.js / MealPlannerPage.js
-├── RecipeLibrary.js
-├── ShoppingList.js / ShoppingListPage.js
-├── ProgressTracking.js
-├── Login.js / SignUp.js
-└── *.css                     # Styles par composant
+├── App.js                         # Routeur : "/" (Home) et "/signup" (SignUp)
+├── pages/
+│   ├── Home/Home.js, Home.css     # Page d'accueil
+│   ├── SignUp/SignUp.js, .css     # Formulaire de profil
+│   └── …                          # Autres pages : fichiers vides
+├── components/                    # Header, Footer, MealPlanner, ShoppingList : fichiers vides
+└── assets/images/                 # Illustrations de la page d'accueil
 ```
 
 ## Lancer l'application
@@ -37,7 +42,7 @@ Ouvre sur [http://localhost:3000](http://localhost:3000)
 
 ## Technologies
 
-`React` · `Create React App` · CSS Modules · IA nutritionnelle
+`React 19` · `React Router 7` · `Create React App` · CSS (une feuille par page)
 
 ---
 

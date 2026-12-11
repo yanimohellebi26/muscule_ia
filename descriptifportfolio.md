@@ -1,41 +1,36 @@
 # NUTRI-MIND — Nutrition Planner for Student Athletes
 
 ## Tagline
-Budget-conscious nutrition planner with macro calculation, meal planning, and shopping list optimization.
+Front-end mock-up of a budget-aware nutrition and training planner for students.
 
 ## Description
-A React application for budget-conscious students that calculates TDEE-based macros adjusted for activity level and fitness goals, generates weekly meal plans optimized for both nutrition and budget, builds shopping lists within financial constraints, and suggests high-protein recipes. All data stored locally — no account required.
+React prototype of an app meant to compute macros, plan weekly meals within a budget and build a shopping list. What is built: a landing page and a detailed sign-up profile form (body measurements, goal, level, allergies, meals per day, weekly budget, equipment, sessions per week). The forms are not wired, and no AI model, API or backend is connected.
 
 ## Motivation
 Existing nutrition apps are either too complex (bodybuilder tools) or too generic (calorie counters). NUTRI-MIND targets students with real financial constraints, bridging the gap between fitness goals and budget reality.
 
 ## Tech Stack
-- **Frontend**: React 19, JavaScript, CSS Modules
+- **Frontend**: React 19, JavaScript, plain CSS (one stylesheet per page)
 - **Build**: Create React App
-- **Routing**: React Router
+- **Routing**: React Router 7
 
-## Key Features
-- TDEE-based macro calculation adjusted for activity level and goal (cut/maintain/bulk)
-- Rule-based meal planner optimized for macro targets + weekly budget
-- 12+ pages: Dashboard, MealPlanner, RecipeLibrary, ShoppingList, ProgressTracking
-- All data stored locally — no account or backend required
-- Reusable component architecture (common + specific components)
+## What is implemented
+- Landing page and sign-up form, routed with React Router
+- Folder structure for the planned pages and components (files still empty)
 
-## Skills Demonstrated
-- React application architecture
-- Algorithmic optimization (nutrition + budget constraints)
-- UI/UX design for complex data (nutrition data, meal plans)
-- Local-first data management
-- Multi-page SPA with React Router
+## Not implemented
+- Macro calculation, meal planner, recipe library, shopping list, progress tracking
+- Login, data storage, backend
+- Any AI feature
 
 ## Category
 `Web App` · `Health & Fitness` · `React`
 
 ## Status
-Complete
+Prototype — UI only
 
 ## Complexity
-⭐⭐⭐ Intermediate
+⭐ Beginner
 
 ## Links
 - GitHub: https://github.com/yanimohellebi26/muscule_ia
