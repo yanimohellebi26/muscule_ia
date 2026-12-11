@@ -20,6 +20,31 @@ Ce dépôt contient **l'interface de départ** de l'application, pas l'applicati
 
 `npm ci && npm run build` passe (vérifié le 2026-12-11, Node 22, sans avertissement en mode `CI=true`).
 
+## Parcours dans l'interface
+
+En vert, ce qui est construit ; en rouge pointillé, les liens et boutons qui ne mènent encore à rien.
+
+```mermaid
+flowchart LR
+  U([Visiteur]) --> H["/ : accueil<br/>Home.js"]
+  H -->|"lien S'inscrire"| S["/signup : formulaire de profil<br/>SignUp.js"]
+  H -.->|"bouton Se connecter"| N1["sans action"]
+  H -.->|"carte Repas"| R1["/meal-planning"]
+  H -.->|"carte Entraînements"| R2["/workouts"]
+  H -.->|"carte Suivi"| R3["/budget-tracking"]
+  S -.->|"lien Se connecter"| R4["/login"]
+  S -.->|"bouton Créer mon profil"| N2["sans action"]
+  R1 -.-> V["aucune route : page vide"]
+  R2 -.-> V
+  R3 -.-> V
+  R4 -.-> V
+
+  classDef done fill:#d4edda,stroke:#2e7d32,color:#1b1b1b
+  classDef missing fill:#fdecea,stroke:#c62828,stroke-dasharray:4 3,color:#1b1b1b
+  class H,S done
+  class N1,N2,R1,R2,R3,R4,V missing
+```
+
 ## Structure
 
 ```
