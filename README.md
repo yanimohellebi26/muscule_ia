@@ -79,6 +79,10 @@ Le workflow GitHub Actions `.github/workflows/ci.yml` enchaîne ces trois étape
 
 Deux tests (`src/App.test.js`, Jest + Testing Library) : la page d'accueil affiche son titre et ses trois cartes, et le lien « S'inscrire » ouvre le formulaire de profil. Le bloc `jest.moduleNameMapper` de `package.json` et le polyfill `TextEncoder` de `src/setupTests.js` permettent au Jest 27 de Create React App de charger React Router 7.
 
+## Déploiement
+
+Pas encore déployé. `vercel.json` prépare un déploiement statique sur Vercel : build `npm run build`, dossier `build/`, et renvoi de toutes les routes vers `index.html` pour qu'une URL comme `/signup` fonctionne aussi en accès direct.
+
 ## Technologies
 
 `React 19` · `React Router 7` · `Create React App` · CSS (une feuille par page)
