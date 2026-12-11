@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [master, portfolio-upgrade]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tests
+        run: npm test -- --watchAll=false
+      - name: Build
+        run: npm run build

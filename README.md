@@ -1,5 +1,7 @@
 # Muscle IA — Assistant Fitness & Nutrition
 
+[![CI](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml)
+
 Maquette front-end (React) d'une application de nutrition et d'entraînement pour étudiants qui font de la musculation avec un petit budget.
 
 ## État réel du projet
@@ -40,11 +42,15 @@ npm start
 
 Ouvre sur [http://localhost:3000](http://localhost:3000)
 
-## Tests
+## Tests et intégration continue
 
 ```bash
-CI=true npm test -- --watchAll=false
+npm run lint                            # ESLint (config react-app), zéro avertissement toléré
+CI=true npm test -- --watchAll=false    # tests Jest
+CI=true npm run build                   # build de production, avertissements traités comme erreurs
 ```
+
+Le workflow GitHub Actions `.github/workflows/ci.yml` enchaîne ces trois étapes sur Node 22 à chaque push sur `master` ou `portfolio-upgrade` et à chaque pull request.
 
 Deux tests (`src/App.test.js`, Jest + Testing Library) : la page d'accueil affiche son titre et ses trois cartes, et le lien « S'inscrire » ouvre le formulaire de profil. Le bloc `jest.moduleNameMapper` de `package.json` et le polyfill `TextEncoder` de `src/setupTests.js` permettent au Jest 27 de Create React App de charger React Router 7.
 
