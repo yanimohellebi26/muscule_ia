@@ -6,7 +6,7 @@
 //      autre : moyenne des deux (soit une constante de −78), signalée à l'écran
 // 2. Dépense journalière = MB × facteur d'activité, tiré du nombre de séances
 // 3. Cible = dépense × (1 + ajustement) : +10 % en prise de masse, −20 % en perte, 0 en maintien
-// 4. Protéines : 1,6 g/kg (maintien), 1,8 g/kg (prise), 2,2 g/kg (perte) ;
+// 4. Protéines : 1,6 g/kg (maintien), 1,8 g/kg (prise), 2,0 g/kg (perte) ;
 //    lipides : 0,8 g/kg ; glucides : le reste des calories (4 kcal/g P et G, 9 kcal/g L)
 
 export const KCAL_PAR_G = { proteines: 4, glucides: 4, lipides: 9 };
@@ -20,7 +20,7 @@ export const ACTIVITE = [
 export const OBJECTIFS = {
   prise: { ajustement: 0.1, proteinesParKg: 1.8, libelle: 'prise de masse : +10 %' },
   maintien: { ajustement: 0, proteinesParKg: 1.6, libelle: 'maintien : ±0 %' },
-  perte: { ajustement: -0.2, proteinesParKg: 2.2, libelle: 'perte de poids : −20 %' },
+  perte: { ajustement: -0.2, proteinesParKg: 2.0, libelle: 'perte de poids : −20 %' },
 };
 
 export const LIPIDES_PAR_KG = 0.8;

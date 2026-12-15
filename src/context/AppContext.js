@@ -10,6 +10,7 @@ export const coachVide = {
   exclureAliments: [],
   favoriserRecettes: [],
   budgetSemaine: null,
+  saveurPetitDejeuner: null,
   historique: [],
 };
 
@@ -74,6 +75,7 @@ export function reducteur(etat, action) {
           ...(modifications.favoriser_recettes || []),
         ]),
         budgetSemaine: modifications.budget_semaine ?? c.budgetSemaine,
+        saveurPetitDejeuner: modifications.saveur_petit_dejeuner ?? c.saveurPetitDejeuner,
         historique: [...c.historique, { demande, explication, source }].slice(-10),
       };
       return { ...etat, coach, coches: {} };

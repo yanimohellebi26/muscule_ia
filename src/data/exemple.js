@@ -39,6 +39,7 @@ export function creerEtatExemple(aujourdhui = new Date()) {
       exclureAliments: [],
       favoriserRecettes: [],
       budgetSemaine: null,
+      saveurPetitDejeuner: null,
       historique: [],
     },
     coches: {},

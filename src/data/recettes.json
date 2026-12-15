@@ -377,42 +377,37 @@
       "conservation": "4 jours au réfrigérateur, se congèle"
     },
     {
-      "id": "chili_con_carne",
-      "nom": "Chili con carne",
+      "id": "poulet_haricots_verts",
+      "nom": "Poulet grillé et haricots verts",
       "type": "plat",
-      "temps_min": 30,
+      "temps_min": 20,
       "ustensiles": [
-        "casserole",
-        "faitout"
+        "poêle",
+        "casserole"
       ],
       "ingredients": [
         {
-          "aliment": "steak_hache",
-          "g": 100
+          "aliment": "poulet_filet",
+          "g": 180
         },
         {
-          "aliment": "haricots_rouges",
-          "g": 150
+          "aliment": "haricots_verts",
+          "g": 250
         },
         {
           "aliment": "riz_blanc",
-          "g": 80
+          "g": 40
         },
         {
-          "aliment": "tomates_pelees",
-          "g": 200
-        },
-        {
-          "aliment": "oignon",
-          "g": 50
+          "aliment": "huile_colza",
+          "g": 5
         }
       ],
       "etapes": [
-        "Dorer l'oignon et la viande émiettée.",
-        "Ajouter les tomates et les haricots égouttés, épicer, mijoter 15 minutes.",
-        "Servir avec le riz."
+        "Cuire le riz et les haricots verts (8 minutes à l’eau bouillante).",
+        "Griller le poulet dans l’huile 5 minutes par face, assaisonner."
       ],
-      "conservation": "4 jours au réfrigérateur, se congèle"
+      "conservation": "3 jours au réfrigérateur"
     },
     {
       "id": "pates_thon",

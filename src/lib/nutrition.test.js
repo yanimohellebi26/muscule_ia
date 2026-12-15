@@ -38,10 +38,10 @@ test('« autre » : moyenne des deux formules, 1 séance, perte de poids', () =>
   const c = calculerCibles(profil);
   expect(c.formule).toBe('moyenne');
   expect(c.calories).toBe(1688);
-  // P = 2,2 × 70 = 154 ; L = 56 ; G = (1687,95 − 616 − 504) / 4 = 142,0
-  expect(c.proteines).toBe(154);
+  // P = 2,0 × 70 = 140 ; L = 56 ; G = (1687,95 − 560 − 504) / 4 = 156,0
+  expect(c.proteines).toBe(140);
   expect(c.lipides).toBe(56);
-  expect(c.glucides).toBe(142);
+  expect(c.glucides).toBe(156);
 });
 
 test('facteur d’activité selon le nombre de séances', () => {
@@ -58,12 +58,12 @@ test('les macros redonnent la cible calorique à l’arrondi près', () => {
 
 test('poids très élevé en perte : protéines et lipides plafonnés, 20 % de glucides gardés', () => {
   const profil = { sexe: 'femme', age: 80, taille: 140, poids: 200, seances: 1, objectif: 'perte' };
-  // MB = 2000 + 875 − 400 − 161 = 2314 ; × 1,375 × 0,8 = 2545,4 ; 2,2 g/kg + 0,8 g/kg feraient 3200 kcal
+  // MB = 2000 + 875 − 400 − 161 = 2314 ; × 1,375 × 0,8 = 2545,4 ; 2,0 g/kg + 0,8 g/kg feraient 3040 kcal
   const c = calculerCibles(profil);
   expect(c.plafonne).toBe(true);
   expect(c.calories).toBe(2545);
   expect(c.glucides * 4).toBeGreaterThanOrEqual(Math.floor(0.2 * c.calories) - 4);
-  expect(c.proteinesParKg).toBeLessThan(2.2);
+  expect(c.proteinesParKg).toBeLessThan(2.0);
 });
 
 test('le dernier poids du suivi remplace celui du profil', () => {
