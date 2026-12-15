@@ -1,0 +1,1002 @@
+{
+  "note": "Quantités pour une portion, en grammes d'aliment cru ou égoutté (poids mangé). Macros et coût sont calculés par src/lib/recettes.js à partir de aliments.json : ils ne sont jamais saisis ici. Sel, poivre, épices et eau ne sont pas comptés.",
+  "recettes": [
+    {
+      "id": "porridge_banane",
+      "nom": "Porridge banane et miel",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 7,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "flocons_avoine",
+          "g": 80
+        },
+        {
+          "aliment": "lait",
+          "g": 250
+        },
+        {
+          "aliment": "banane",
+          "g": 120
+        },
+        {
+          "aliment": "miel",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Chauffer le lait et les flocons à feu moyen 4 à 5 minutes en remuant.",
+        "Ajouter la banane coupée en rondelles et le miel."
+      ]
+    },
+    {
+      "id": "porridge_cacahuete",
+      "nom": "Porridge au beurre de cacahuète",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 7,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "flocons_avoine",
+          "g": 80
+        },
+        {
+          "aliment": "lait",
+          "g": 250
+        },
+        {
+          "aliment": "beurre_cacahuete",
+          "g": 20
+        },
+        {
+          "aliment": "raisins_secs",
+          "g": 15
+        }
+      ],
+      "etapes": [
+        "Cuire les flocons dans le lait 4 à 5 minutes en remuant.",
+        "Incorporer le beurre de cacahuète hors du feu, parsemer de raisins secs."
+      ]
+    },
+    {
+      "id": "fromage_blanc_avoine",
+      "nom": "Fromage blanc, flocons et compote",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 3,
+      "ustensiles": [
+        "bol"
+      ],
+      "ingredients": [
+        {
+          "aliment": "fromage_blanc",
+          "g": 250
+        },
+        {
+          "aliment": "flocons_avoine",
+          "g": 50
+        },
+        {
+          "aliment": "compote",
+          "g": 100
+        }
+      ],
+      "etapes": [
+        "Mélanger le fromage blanc et la compote, ajouter les flocons au moment de manger."
+      ]
+    },
+    {
+      "id": "yaourt_muesli",
+      "nom": "Yaourts et muesli maison",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 3,
+      "ustensiles": [
+        "bol"
+      ],
+      "ingredients": [
+        {
+          "aliment": "yaourt",
+          "g": 250
+        },
+        {
+          "aliment": "flocons_avoine",
+          "g": 50
+        },
+        {
+          "aliment": "raisins_secs",
+          "g": 20
+        },
+        {
+          "aliment": "miel",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Verser les yaourts dans un bol, ajouter les flocons, les raisins secs et le miel."
+      ]
+    },
+    {
+      "id": "pancakes_banane",
+      "nom": "Pancakes à la banane",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 15,
+      "ustensiles": [
+        "saladier",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "farine",
+          "g": 60
+        },
+        {
+          "aliment": "oeufs",
+          "g": 50
+        },
+        {
+          "aliment": "lait",
+          "g": 150
+        },
+        {
+          "aliment": "banane",
+          "g": 120
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Écraser la banane, ajouter l'œuf, la farine puis le lait petit à petit.",
+        "Cuire des petites louches de pâte dans la poêle huilée, 1 à 2 minutes par face."
+      ]
+    },
+    {
+      "id": "tartines_oeufs",
+      "nom": "Tartines et œufs brouillés",
+      "type": "petit_dejeuner",
+      "saveur": "sale",
+      "temps_min": 8,
+      "ustensiles": [
+        "poêle",
+        "grille-pain"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pain_de_mie_complet",
+          "g": 75
+        },
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "beurre",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Battre les œufs et les cuire à feu doux dans la moitié du beurre en remuant.",
+        "Griller le pain, le beurrer et servir avec les œufs."
+      ]
+    },
+    {
+      "id": "omelette_jambon",
+      "nom": "Omelette au jambon et baguette",
+      "type": "petit_dejeuner",
+      "saveur": "sale",
+      "temps_min": 8,
+      "ustensiles": [
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "oeufs",
+          "g": 150
+        },
+        {
+          "aliment": "jambon",
+          "g": 40
+        },
+        {
+          "aliment": "baguette",
+          "g": 80
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Battre les œufs, ajouter le jambon coupé en lanières.",
+        "Cuire dans la poêle huilée 3 à 4 minutes, servir avec la baguette."
+      ]
+    },
+    {
+      "id": "riz_poulet_tomate",
+      "nom": "Riz au poulet sauce tomate",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "riz_blanc",
+          "g": 100
+        },
+        {
+          "aliment": "poulet_filet",
+          "g": 150
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "coulis_tomate",
+          "g": 120
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz dans deux fois son volume d'eau salée.",
+        "Dorer l'oignon émincé et le poulet en dés dans l'huile 6 à 8 minutes.",
+        "Ajouter le coulis et laisser mijoter 5 minutes avant de servir sur le riz."
+      ],
+      "conservation": "3 jours au réfrigérateur"
+    },
+    {
+      "id": "pates_bolognaise",
+      "nom": "Pâtes bolognaise",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pates",
+          "g": 120
+        },
+        {
+          "aliment": "steak_hache",
+          "g": 100
+        },
+        {
+          "aliment": "coulis_tomate",
+          "g": 150
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "emmental",
+          "g": 20
+        }
+      ],
+      "etapes": [
+        "Faire revenir l'oignon puis émietter la viande dans la poêle.",
+        "Ajouter le coulis et laisser mijoter 10 minutes pendant la cuisson des pâtes.",
+        "Servir avec l'emmental râpé."
+      ],
+      "conservation": "3 jours au réfrigérateur"
+    },
+    {
+      "id": "dahl_lentilles",
+      "nom": "Dahl de lentilles corail et riz",
+      "type": "plat",
+      "temps_min": 30,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "lentilles_corail",
+          "g": 100
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 70
+        },
+        {
+          "aliment": "tomates_pelees",
+          "g": 200
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Faire revenir l'oignon dans l'huile avec du curry ou du cumin.",
+        "Ajouter les lentilles rincées, les tomates et deux volumes d'eau ; cuire 20 minutes.",
+        "Servir avec le riz cuit à part."
+      ],
+      "conservation": "4 jours au réfrigérateur, se congèle"
+    },
+    {
+      "id": "chili_sin_carne",
+      "nom": "Chili sin carne",
+      "type": "plat",
+      "temps_min": 30,
+      "ustensiles": [
+        "casserole",
+        "faitout"
+      ],
+      "ingredients": [
+        {
+          "aliment": "haricots_rouges",
+          "g": 250
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 80
+        },
+        {
+          "aliment": "tomates_pelees",
+          "g": 200
+        },
+        {
+          "aliment": "mais",
+          "g": 70
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Faire revenir l'oignon dans l'huile avec du paprika et du cumin.",
+        "Ajouter tomates, haricots égouttés et maïs ; mijoter 15 minutes.",
+        "Servir avec le riz."
+      ],
+      "conservation": "4 jours au réfrigérateur, se congèle"
+    },
+    {
+      "id": "chili_con_carne",
+      "nom": "Chili con carne",
+      "type": "plat",
+      "temps_min": 30,
+      "ustensiles": [
+        "casserole",
+        "faitout"
+      ],
+      "ingredients": [
+        {
+          "aliment": "steak_hache",
+          "g": 100
+        },
+        {
+          "aliment": "haricots_rouges",
+          "g": 150
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 80
+        },
+        {
+          "aliment": "tomates_pelees",
+          "g": 200
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        }
+      ],
+      "etapes": [
+        "Dorer l'oignon et la viande émiettée.",
+        "Ajouter les tomates et les haricots égouttés, épicer, mijoter 15 minutes.",
+        "Servir avec le riz."
+      ],
+      "conservation": "4 jours au réfrigérateur, se congèle"
+    },
+    {
+      "id": "pates_thon",
+      "nom": "Pâtes au thon et à la tomate",
+      "type": "plat",
+      "temps_min": 15,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pates",
+          "g": 120
+        },
+        {
+          "aliment": "thon",
+          "g": 140
+        },
+        {
+          "aliment": "coulis_tomate",
+          "g": 150
+        },
+        {
+          "aliment": "oignon",
+          "g": 30
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Cuire les pâtes.",
+        "Pendant ce temps, chauffer l'oignon émincé dans l'huile, ajouter le coulis et le thon émietté.",
+        "Mélanger avec les pâtes égouttées."
+      ]
+    },
+    {
+      "id": "couscous_pois_chiches",
+      "nom": "Couscous de légumes et pois chiches",
+      "type": "plat",
+      "temps_min": 20,
+      "ustensiles": [
+        "casserole",
+        "saladier"
+      ],
+      "ingredients": [
+        {
+          "aliment": "semoule",
+          "g": 100
+        },
+        {
+          "aliment": "pois_chiches",
+          "g": 200
+        },
+        {
+          "aliment": "legumes_couscous",
+          "g": 250
+        },
+        {
+          "aliment": "concentre_tomate",
+          "g": 20
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire les légumes 15 minutes dans un peu d'eau avec le concentré, du ras-el-hanout et les pois chiches.",
+        "Verser le même volume d'eau bouillante sur la semoule, couvrir 5 minutes, égrainer avec l'huile."
+      ],
+      "conservation": "3 jours au réfrigérateur"
+    },
+    {
+      "id": "omelette_pommes_de_terre",
+      "nom": "Omelette aux pommes de terre",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "oeufs",
+          "g": 150
+        },
+        {
+          "aliment": "pommes_de_terre",
+          "g": 300
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire les pommes de terre en fines rondelles avec l'oignon dans l'huile, 15 minutes à couvert.",
+        "Verser les œufs battus, cuire à feu doux jusqu'à ce que le dessus prenne."
+      ]
+    },
+    {
+      "id": "riz_saute_oeuf",
+      "nom": "Riz sauté aux œufs et petits pois",
+      "type": "plat",
+      "temps_min": 15,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "riz_blanc",
+          "g": 100
+        },
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "petits_pois",
+          "g": 150
+        },
+        {
+          "aliment": "sauce_soja",
+          "g": 15
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz (idéalement la veille).",
+        "Sauter les petits pois dans l'huile, pousser sur le côté et brouiller les œufs.",
+        "Ajouter le riz et la sauce soja, faire sauter 3 minutes."
+      ]
+    },
+    {
+      "id": "wraps_poulet",
+      "nom": "Wraps poulet et poivron",
+      "type": "plat",
+      "temps_min": 15,
+      "ustensiles": [
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "tortillas",
+          "g": 80
+        },
+        {
+          "aliment": "poulet_filet",
+          "g": 120
+        },
+        {
+          "aliment": "poivron",
+          "g": 80
+        },
+        {
+          "aliment": "fromage_blanc",
+          "g": 50
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Saisir le poulet et le poivron en lanières dans l'huile, 8 minutes.",
+        "Tartiner les tortillas de fromage blanc assaisonné, garnir et rouler."
+      ]
+    },
+    {
+      "id": "soupe_pois_casses",
+      "nom": "Soupe de pois cassés et pain",
+      "type": "plat",
+      "temps_min": 45,
+      "ustensiles": [
+        "faitout",
+        "mixeur"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pois_casses",
+          "g": 120
+        },
+        {
+          "aliment": "carotte",
+          "g": 100
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "baguette",
+          "g": 80
+        }
+      ],
+      "etapes": [
+        "Couvrir les pois cassés, la carotte et l'oignon d'un litre d'eau, cuire 40 minutes.",
+        "Mixer, saler, servir avec le pain."
+      ],
+      "conservation": "4 jours au réfrigérateur, se congèle"
+    },
+    {
+      "id": "colin_riz_brocoli",
+      "nom": "Colin, riz et brocoli",
+      "type": "plat",
+      "temps_min": 20,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "colin",
+          "g": 200
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 90
+        },
+        {
+          "aliment": "brocoli",
+          "g": 200
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz ; cuire le brocoli 8 minutes à l'eau ou à la vapeur.",
+        "Poêler le colin dans l'huile 4 minutes par face."
+      ]
+    },
+    {
+      "id": "dinde_pates_courgettes",
+      "nom": "Dinde, pâtes et courgettes",
+      "type": "plat",
+      "temps_min": 20,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "dinde_escalope",
+          "g": 150
+        },
+        {
+          "aliment": "pates",
+          "g": 110
+        },
+        {
+          "aliment": "courgette",
+          "g": 200
+        },
+        {
+          "aliment": "emmental",
+          "g": 15
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire les pâtes.",
+        "Poêler la dinde en lanières puis les courgettes en dés dans l'huile.",
+        "Mélanger le tout, parsemer d'emmental."
+      ]
+    },
+    {
+      "id": "tofu_saute_riz",
+      "nom": "Tofu sauté, haricots verts et riz",
+      "type": "plat",
+      "temps_min": 20,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "tofu",
+          "g": 150
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 90
+        },
+        {
+          "aliment": "haricots_verts",
+          "g": 200
+        },
+        {
+          "aliment": "sauce_soja",
+          "g": 15
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz.",
+        "Dorer le tofu en cubes dans l'huile, ajouter les haricots verts et 5 cl d'eau, couvrir 8 minutes.",
+        "Déglacer à la sauce soja."
+      ]
+    },
+    {
+      "id": "gratin_pates_jambon",
+      "nom": "Gratin de pâtes au jambon",
+      "type": "plat",
+      "temps_min": 35,
+      "ustensiles": [
+        "casserole",
+        "four"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pates",
+          "g": 110
+        },
+        {
+          "aliment": "jambon",
+          "g": 80
+        },
+        {
+          "aliment": "emmental",
+          "g": 30
+        },
+        {
+          "aliment": "lait",
+          "g": 150
+        },
+        {
+          "aliment": "farine",
+          "g": 10
+        },
+        {
+          "aliment": "beurre",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire les pâtes 2 minutes de moins qu'indiqué.",
+        "Faire une béchamel : fondre le beurre, ajouter la farine puis le lait en fouettant jusqu'à épaississement.",
+        "Mélanger pâtes, jambon et béchamel dans un plat, couvrir d'emmental, gratiner 15 minutes à 200 °C."
+      ],
+      "conservation": "3 jours au réfrigérateur"
+    },
+    {
+      "id": "sardines_pommes_de_terre",
+      "nom": "Sardines, pommes de terre et haricots verts",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "sardines",
+          "g": 95
+        },
+        {
+          "aliment": "pommes_de_terre",
+          "g": 300
+        },
+        {
+          "aliment": "haricots_verts",
+          "g": 200
+        }
+      ],
+      "etapes": [
+        "Cuire les pommes de terre 20 minutes à l'eau, ajouter les haricots verts les 8 dernières minutes.",
+        "Servir avec les sardines égouttées."
+      ]
+    },
+    {
+      "id": "lentilles_oeufs",
+      "nom": "Lentilles vertes, carottes et œufs mollets",
+      "type": "plat",
+      "temps_min": 30,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "lentilles_vertes",
+          "g": 100
+        },
+        {
+          "aliment": "carotte",
+          "g": 100
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire les lentilles 25 minutes avec la carotte et l'oignon coupés.",
+        "Cuire les œufs 6 minutes dans l'eau bouillante, les écaler.",
+        "Assaisonner les lentilles d'huile et de vinaigre, servir avec les œufs."
+      ],
+      "conservation": "Lentilles : 4 jours au réfrigérateur"
+    },
+    {
+      "id": "pates_epinards_oeuf",
+      "nom": "Pâtes aux épinards et œuf",
+      "type": "plat",
+      "temps_min": 15,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pates",
+          "g": 120
+        },
+        {
+          "aliment": "epinards",
+          "g": 200
+        },
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "emmental",
+          "g": 20
+        }
+      ],
+      "etapes": [
+        "Cuire les pâtes ; réchauffer les épinards à la poêle.",
+        "Hors du feu, mélanger pâtes, épinards, œufs battus et emmental : la chaleur cuit les œufs."
+      ]
+    },
+    {
+      "id": "tartine_cacahuete_banane",
+      "nom": "Tartines beurre de cacahuète et banane",
+      "type": "collation",
+      "saveur": "sucre",
+      "temps_min": 3,
+      "ustensiles": [],
+      "ingredients": [
+        {
+          "aliment": "pain_de_mie_complet",
+          "g": 50
+        },
+        {
+          "aliment": "beurre_cacahuete",
+          "g": 20
+        },
+        {
+          "aliment": "banane",
+          "g": 120
+        }
+      ],
+      "etapes": [
+        "Tartiner le pain de beurre de cacahuète, couvrir de rondelles de banane."
+      ]
+    },
+    {
+      "id": "fromage_blanc_miel",
+      "nom": "Fromage blanc au miel",
+      "type": "collation",
+      "saveur": "sucre",
+      "temps_min": 1,
+      "ustensiles": [
+        "bol"
+      ],
+      "ingredients": [
+        {
+          "aliment": "fromage_blanc",
+          "g": 200
+        },
+        {
+          "aliment": "miel",
+          "g": 15
+        }
+      ],
+      "etapes": [
+        "Mélanger."
+      ]
+    },
+    {
+      "id": "shake_banane_avoine",
+      "nom": "Shake lait, banane et avoine",
+      "type": "collation",
+      "saveur": "sucre",
+      "temps_min": 3,
+      "ustensiles": [
+        "mixeur"
+      ],
+      "ingredients": [
+        {
+          "aliment": "lait",
+          "g": 300
+        },
+        {
+          "aliment": "banane",
+          "g": 120
+        },
+        {
+          "aliment": "flocons_avoine",
+          "g": 40
+        }
+      ],
+      "etapes": [
+        "Mixer le tout 30 secondes."
+      ]
+    },
+    {
+      "id": "oeufs_durs_pomme",
+      "nom": "Œufs durs et pomme",
+      "type": "collation",
+      "saveur": "sale",
+      "temps_min": 12,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "pomme",
+          "g": 150
+        }
+      ],
+      "etapes": [
+        "Cuire les œufs 10 minutes dans l'eau bouillante, les refroidir. Se prépare à l'avance."
+      ]
+    },
+    {
+      "id": "houmous_carottes",
+      "nom": "Houmous maison, carottes et pain",
+      "type": "collation",
+      "saveur": "sale",
+      "temps_min": 10,
+      "ustensiles": [
+        "mixeur"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pois_chiches",
+          "g": 130
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        },
+        {
+          "aliment": "carotte",
+          "g": 150
+        },
+        {
+          "aliment": "baguette",
+          "g": 50
+        }
+      ],
+      "etapes": [
+        "Mixer les pois chiches avec l'huile, du jus de citron, du cumin et un peu d'eau.",
+        "Servir avec les carottes en bâtonnets et le pain."
+      ],
+      "conservation": "Houmous : 3 jours au réfrigérateur"
+    }
+  ]
+}
