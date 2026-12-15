@@ -16,7 +16,8 @@
       "estimation": "Ordre de grandeur d'un produit premier prix en supermarché, sans source publique : estimation non vérifiée, datée du mois indiqué"
     },
     "part_comestible": "Part comestible approximative (épluchures, peau, trognon) appliquée aux produits frais vendus entiers : le prix et la quantité à acheter sont ramenés au poids réellement mangé",
-    "oeufs": "Poids d'un œuf moyen sans coquille : environ 50 g ; prix ramené au kilo d'œuf écalé"
+    "oeufs": "Poids d'un œuf moyen sans coquille : environ 50 g ; prix ramené au kilo d'œuf écalé",
+    "vrac": "Fruits et légumes vendus au poids : la quantité achetée est arrondie aux 100 g supérieurs"
   },
   "aliments": [
     {
@@ -814,8 +815,8 @@
       "insee_idbank": "000641432",
       "prix_date": "2026-11",
       "conditionnement": {
-        "g": 1000,
-        "libelle": "1 kg"
+        "g": 100,
+        "libelle": "au poids"
       },
       "unite": {
         "g": 120,
@@ -830,7 +831,8 @@
         "fibres": 2.7
       },
       "insee_libelle": "Bananes (1 kg)",
-      "part_comestible": 0.65
+      "part_comestible": 0.65,
+      "vrac": true
     },
     {
       "id": "pomme",
@@ -844,8 +846,8 @@
       "insee_idbank": "000641367",
       "prix_date": "2026-11",
       "conditionnement": {
-        "g": 1000,
-        "libelle": "1 kg"
+        "g": 100,
+        "libelle": "au poids"
       },
       "unite": {
         "g": 150,
@@ -860,7 +862,8 @@
         "fibres": 1.4
       },
       "insee_libelle": "Pommes (1 kg)",
-      "part_comestible": 0.9
+      "part_comestible": 0.9,
+      "vrac": true
     },
     {
       "id": "orange",
@@ -874,8 +877,8 @@
       "insee_idbank": "000641365",
       "prix_date": "2026-11",
       "conditionnement": {
-        "g": 1000,
-        "libelle": "1 kg"
+        "g": 100,
+        "libelle": "au poids"
       },
       "unite": {
         "g": 150,
@@ -890,7 +893,8 @@
         "fibres": 2.7
       },
       "insee_libelle": "Oranges (1 kg)",
-      "part_comestible": 0.7
+      "part_comestible": 0.7,
+      "vrac": true
     },
     {
       "id": "raisins_secs",
@@ -1006,8 +1010,8 @@
       "insee_idbank": "000641425",
       "prix_date": "2026-11",
       "conditionnement": {
-        "g": 1000,
-        "libelle": "1 kg"
+        "g": 100,
+        "libelle": "au poids"
       },
       "ciqual_nom": "Courgette, chair et peau, crue",
       "pour100g": {
@@ -1018,7 +1022,8 @@
         "fibres": 1.0
       },
       "insee_libelle": "Courgettes (1 kg)",
-      "part_comestible": 0.95
+      "part_comestible": 0.95,
+      "vrac": true
     },
     {
       "id": "poivron",
@@ -1032,8 +1037,8 @@
       "insee_idbank": "010596274",
       "prix_date": "2026-11",
       "conditionnement": {
-        "g": 500,
-        "libelle": "lot de 3"
+        "g": 100,
+        "libelle": "au poids"
       },
       "ciqual_nom": "Poivron, vert, jaune ou rouge, cru",
       "pour100g": {
@@ -1044,7 +1049,8 @@
         "fibres": 1.5
       },
       "insee_libelle": "Poivrons (1 kg)",
-      "part_comestible": 0.8
+      "part_comestible": 0.8,
+      "vrac": true
     },
     {
       "id": "champignons",
