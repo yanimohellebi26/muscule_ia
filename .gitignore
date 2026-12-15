@@ -23,3 +23,6 @@ yarn-debug.log*
 yarn-error.log*
 .vercel
 .env*
+
+# Fichiers de données téléchargés (Ciqual) : jamais versionnés
+.telechargements/

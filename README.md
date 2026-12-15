@@ -83,6 +83,13 @@ Deux tests (`src/App.test.js`, Jest + Testing Library) : la page d'accueil affic
 
 Pas encore déployé. `vercel.json` prépare un déploiement statique sur Vercel : build `npm run build`, dossier `build/`, et renvoi de toutes les routes vers `index.html` pour qu'une URL comme `/signup` fonctionne aussi en accès direct.
 
+## Données
+
+- **Valeurs nutritionnelles** : [table Ciqual 2025](https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/RDMHWY) de l'Anses (doi:10.57745/RDMHWY, publiée le 19 novembre 2025, fichier `Table Ciqual 2025_FR_2025_11_03.xlsx`), sous [Licence Ouverte Etalab 2.0](https://spdx.org/licenses/etalab-2.0.html). Les 55 aliments de `src/data/aliments.json` portent leur code Ciqual ; `scripts/ciqual.py extraire` relit la table et réécrit leurs valeurs pour 100 g (énergie, protéines, glucides, lipides, fibres), qui ne sont jamais saisies à la main.
+- **Prix** : 12 prix viennent des [prix moyens de vente au détail de l'INSEE](https://bdm.insee.fr/series/sdmx/data/IPC-PM-2015) (métropole, novembre 2026 ; `scripts/prix_insee.py` les relit). L'INSEE ne publie pas de prix moyen pour le riz, les pâtes, les œufs ou le lait : les 43 autres prix sont des **estimations non vérifiées** d'un produit premier prix, datées de décembre 2026, et l'application les affiche comme telles.
+- Les prix INSEE des fruits et légumes sont au kilo acheté ; une part comestible approximative (65 % pour la banane, 90 % pour la carotte…) les ramène au poids réellement mangé.
+- Les allergènes sont indicatifs (huit familles) : vérifier l'étiquette du produit acheté.
+
 ## Technologies
 
 `React 19` · `React Router 7` · `Create React App` · CSS (une feuille par page)
