@@ -1,0 +1,93 @@
+.tableau-cibles h2,
+.tableau-calcul h2,
+.tableau-bloc h2 {
+  font-size: var(--t-3);
+}
+
+.tableau-cibles-grille {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tableau-kcal {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.tableau-kcal strong {
+  font-size: 4.2rem;
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.tableau-kcal span {
+  color: var(--encre-douce);
+  margin-top: 0.3rem;
+}
+
+.tableau-calcul {
+  margin-top: 2.5rem;
+}
+
+.calcul-etapes {
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: calcul;
+  border-top: 1px solid var(--trait);
+}
+
+.calcul-etapes li {
+  counter-increment: calcul;
+  display: grid;
+  grid-template-columns: 2rem minmax(12rem, 16rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.calcul-etapes li::before {
+  content: counter(calcul);
+  font-weight: 800;
+  color: var(--bleu);
+}
+
+.calcul-titre {
+  font-weight: 700;
+}
+
+.calcul-detail {
+  color: var(--encre-douce);
+}
+
+.tableau-blocs {
+  margin-top: 2.5rem;
+}
+
+.tableau-bloc h2 {
+  margin-bottom: 0.6rem;
+}
+
+.tableau-bloc p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .tableau-cibles-grille {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .calcul-etapes li {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+
+  .calcul-detail {
+    grid-column: 2;
+  }
+}

@@ -126,3 +126,16 @@ export function profilVersValeurs(profil) {
 export function libelleChoix(nom, id) {
   return CHOIX[nom]?.find((c) => c.id === id)?.libelle ?? id;
 }
+
+const nf = (x) => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+
+// Une phrase lisible qui résume le profil.
+export function resumeProfil(profil, poids = profil.poids) {
+  const sexe = { homme: 'Homme', femme: 'Femme', autre: 'Personne' }[profil.sexe] ?? 'Personne';
+  const materiel = { aucun: 'sans matériel', maison: 'avec du matériel maison', salle: 'en salle' }[profil.materiel];
+  return (
+    `${sexe} de ${profil.age} ans, ${nf(profil.taille)} cm, ${nf(poids)} kg. ` +
+    `${libelleChoix('objectif', profil.objectif)}, ${profil.seances} séance${profil.seances > 1 ? 's' : ''} par semaine ${materiel}, ` +
+    `${profil.repas} repas par jour, ${nf(profil.budget)} € de courses par semaine.`
+  );
+}
