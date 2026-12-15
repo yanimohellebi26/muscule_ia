@@ -1,72 +1,99 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useApp } from '../../context/AppContext';
+import photo from '../../assets/images/accueil-entrainement.webp';
 import './Home.css';
-import heroImage from '../../assets/images/hero-image.png';
-import mealPlanIcon from '../../assets/images/meal-plan-icon.webp';
-import workoutIcon from '../../assets/images/workout-icon.webp';
-import budgetIcon from '../../assets/images/budget-icon.webp';
+
+const etapes = [
+  {
+    titre: 'Ton profil',
+    texte: 'Âge, taille, poids, objectif, budget de la semaine, matériel et nombre de séances. Pas de compte, pas d’e-mail.',
+  },
+  {
+    titre: 'Tes besoins',
+    texte: 'Calories et macros calculées par la formule de Mifflin-St Jeor, avec le détail du calcul sous les yeux.',
+  },
+  {
+    titre: 'Ta semaine',
+    texte: 'Des repas d’étudiant qui tiennent dans ton budget, la liste de courses qui va avec et un programme adapté à ton matériel.',
+  },
+  {
+    titre: 'Tes ajustements',
+    texte: 'Écris « pas de poisson cette semaine » ou « je n’ai que 25 € » : le coach traduit ta demande, le planificateur recalcule.',
+  },
+];
 
 function Home() {
+  const { etat, envoyer } = useApp();
+  const naviguer = useNavigate();
+
+  const voirExemple = () => {
+    envoyer({ type: 'exemple/charger' });
+    naviguer('/tableau');
+  };
+
   return (
-    <div className="homepage">
-
-      <header className="hero">
-        <div className="hero-container">
-          <div className="hero-text">
-            <h1>Atteignez Vos Objectifs de Musculation<br />Sans Dépasser Votre Budget</h1>
-            <p>Planifiez vos repas et entraînements de manière économique et efficace.</p>
-            <div className="cta-buttons">
-              <a href="#features" className="cta">Découvrir les Fonctionnalités</a>
-            </div>
+    <div className="accueil">
+      <section className="accueil-hero">
+        <div className="accueil-texte">
+          <h1>Manger assez pour progresser, sans dépasser ton budget.</h1>
+          <p className="accueil-chapo">
+            NUTRI-MIND calcule tes besoins, compose une semaine de repas bon marché, sort la liste de
+            courses et un programme de séances adapté à ton matériel.
+          </p>
+          <div className="boutons">
+            {etat.profil && !etat.demo ? (
+              <Link to="/tableau" className="bouton">
+                Ouvrir mon tableau de bord
+              </Link>
+            ) : (
+              <Link to="/profil" className="bouton">
+                Créer mon profil
+              </Link>
+            )}
+            <button type="button" className="bouton bouton-second" onClick={voirExemple}>
+              Voir un exemple
+            </button>
           </div>
-          <div className="hero-img">
-            <img src={heroImage} alt="Étudiants en entraînement" />
+          <p className="note">Aucun compte : tes données restent dans ton navigateur.</p>
+        </div>
+        <div className="accueil-photo">
+          <img src={photo} alt="Un étudiant fait des curls avec un haltère, une amie sourit derrière lui" width="1536" height="1024" />
+        </div>
+      </section>
+
+      <section className="accueil-etapes" aria-labelledby="titre-etapes">
+        <h2 id="titre-etapes">Comment ça marche</h2>
+        <ol>
+          {etapes.map((e) => (
+            <li key={e.titre}>
+              <h3>{e.titre}</h3>
+              <p>{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="accueil-ia" aria-labelledby="titre-ia">
+        <h2 id="titre-ia">Où est l’IA, et où elle n’est pas</h2>
+        <div className="grille-2">
+          <div>
+            <h3>Les chiffres viennent de formules et de la table Ciqual</h3>
+            <p>
+              Calories, protéines, coût d’un repas : tout est calculé à partir des valeurs
+              nutritionnelles publiées par l’ANSES et de prix au kilo. Un modèle de langage ne
+              produit jamais un de ces nombres.
+            </p>
+          </div>
+          <div>
+            <h3>Le modèle comprend ta demande, le code la vérifie</h3>
+            <p>
+              Gemini transforme une phrase libre en modifications structurées qui ne peuvent citer
+              que des recettes et des aliments de la base. Le serveur rejette le reste, puis le
+              planificateur recalcule la semaine.
+            </p>
           </div>
         </div>
-      </header>
-
-      <div className="auth-section">
-        <div className="auth-container">
-          <input type="text" placeholder="Identifiant" className="auth-input" />
-          <input type="password" placeholder="Mot de passe" className="auth-input" />
-          <div className="auth-buttons">
-            <Link to="/signup" className="btn btn-primary">S'inscrire</Link>
-            <button className="btn btn-login">Se connecter</button>
-          </div>
-        </div>
-      </div>
-
-      <section id="features" className="features">
-  <h2>Fonctionnalités IA</h2>
-  <div className="feature-list">
-
-    <div className="feature">
-      <Link to="/meal-planning">
-        <img src={mealPlanIcon} alt="Repas IA" />
-      </Link>
-      <h3>Repas Personnalisés</h3>
-      <p>Menus adaptés à ton corps, ton budget et tes objectifs, générés par IA.</p>
-    </div>
-
-    <div className="feature">
-      <Link to="/workouts">
-        <img src={workoutIcon} alt="Entraînements IA" />
-      </Link>
-      <h3>Entraînements sur-mesure</h3>
-      <p>Programmes évolutifs selon ton niveau, sans matériel coûteux.</p>
-    </div>
-
-    <div className="feature">
-      <Link to="/budget-tracking">
-        <img src={budgetIcon} alt="Budget IA" />
-      </Link>
-      <h3>Suivi Intelligent</h3>
-      <p>Analyse et optimisation de tes dépenses muscu & nutrition.</p>
-    </div>
-
-  </div>
-</section>
-
+      </section>
     </div>
   );
 }

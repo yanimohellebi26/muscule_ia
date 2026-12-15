@@ -1,13 +1,323 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Système visuel de NUTRI-MIND.
+   Un carnet d'étudiant : papier gris-bleu, encre bleue de stylo bille,
+   et une seule couleur vive, le jaune des étiquettes de prix, réservée à l'argent. */
+
+:root {
+  --papier: #eef1f3;
+  --surface: #ffffff;
+  --encre: #1b2433;
+  --encre-douce: #4a5568;
+  --trait: #d3d9e0;
+  --trait-fort: #a9b3bf;
+  --bleu: #2445c4;
+  --bleu-fonce: #1a3399;
+  --bleu-pale: #e4e9fb;
+  --etiquette: #ffd84d;
+  --vert: #1e7d55;
+  --vert-pale: #e2f3ea;
+  --rouge: #b42318;
+  --rouge-pale: #fdecea;
+  --proteines: #2445c4;
+  --glucides: #d89a00;
+  --lipides: #3a9c83;
+
+  --police: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --etroit: 72%;
+
+  --t-0: 0.8rem;
+  --t-1: 1rem;
+  --t-2: 1.25rem;
+  --t-3: 1.563rem;
+  --t-4: 1.953rem;
+  --t-5: 2.441rem;
+  --t-6: 3.4rem;
+
+  --rayon: 10px;
+  --largeur: 1120px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: var(--t-1);
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--papier);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-stretch: var(--etroit);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--t-5);
+}
+
+h2 {
+  font-size: var(--t-4);
+}
+
+h3 {
+  font-size: var(--t-2);
+  font-weight: 750;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 68ch;
+}
+
+a {
+  color: var(--bleu);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--bleu-fonce);
+}
+
+:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  background: var(--bleu);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+}
+
+.lien-evitement:focus {
+  top: 0.75rem;
+  color: #fff;
+}
+
+main {
+  min-height: 70vh;
+}
+
+.chiffres {
+  font-variant-numeric: tabular-nums;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Mise en page */
+
+.page {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.page-entete {
+  margin-bottom: 2rem;
+}
+
+.page-entete p {
+  color: var(--encre-douce);
+  font-size: var(--t-2);
+  line-height: 1.45;
+}
+
+.panneau {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+}
+
+.grille-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.pile > * + * {
+  margin-top: 1.25rem;
+}
+
+.note {
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+}
+
+/* Boutons */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--t-1);
+  line-height: 1.2;
+  padding: 0.8em 1.3em;
+  border-radius: 8px;
+  border: 2px solid var(--bleu);
+  background: var(--bleu);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.bouton:hover {
+  background: var(--bleu-fonce);
+  border-color: var(--bleu-fonce);
+  color: #fff;
+}
+
+.bouton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bouton-second {
+  background: transparent;
+  color: var(--bleu);
+}
+
+.bouton-second:hover {
+  background: var(--bleu-pale);
+  color: var(--bleu-fonce);
+}
+
+.bouton-discret {
+  background: transparent;
+  border-color: transparent;
+  color: var(--encre-douce);
+  padding-left: 0.6em;
+  padding-right: 0.6em;
+  text-decoration: underline;
+}
+
+.bouton-discret:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--encre);
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* L'étiquette de prix : le seul élément jaune, réservé aux montants en euros. */
+
+.prix {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  white-space: nowrap;
+  background: var(--etiquette);
+  color: var(--encre);
+  padding: 0.05em 0.5em 0.05em 0.8em;
+  border-radius: 3px;
+  clip-path: polygon(0.45em 0, 100% 0, 100% 100%, 0.45em 100%, 0 50%);
+}
+
+/* Pastilles (filtres, groupes musculaires) */
+
+.pastille {
+  display: inline-block;
+  font-size: var(--t-0);
+  font-weight: 650;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  color: var(--encre-douce);
+}
+
+/* Messages */
+
+.alerte {
+  border-left: 4px solid var(--rouge);
+  background: var(--rouge-pale);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+
+.alerte p:last-child {
+  margin-bottom: 0;
+}
+
+.info {
+  border-left: 4px solid var(--bleu);
+  background: var(--bleu-pale);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+
+.info p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --t-5: 2rem;
+    --t-4: 1.7rem;
+    --t-6: 2.5rem;
+  }
+
+  .page {
+    padding-top: 1.75rem;
+  }
+
+  .panneau {
+    padding: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
