@@ -51,8 +51,10 @@ test('chaque prix a une source et une date ; les prix INSEE ont leur identifiant
     expect(a.prix_kg).toBeGreaterThan(0);
     expect(['insee', 'estimation']).toContain(a.prix_source);
     expect(a.prix_date).toMatch(/^\d{4}-\d{2}$/);
-    if (a.prix_source === 'insee') expect(a.insee_idbank).toMatch(/^\d{9}$/);
   }
+  const insee = ALIMENTS.filter((a) => a.prix_source === 'insee');
+  expect(insee.length).toBeGreaterThan(0);
+  for (const a of insee) expect(a.insee_idbank).toMatch(/^\d{9}$/);
   expect(SOURCES.nutrition.licence).toMatch(/Licence Ouverte/);
 });
 
