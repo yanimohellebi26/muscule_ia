@@ -27,3 +27,7 @@ yarn-error.log*
 # Fichiers de données téléchargés (Ciqual) : jamais versionnés
 .telechargements/
 __pycache__/
+
+# Playwright
+/test-results/
+/playwright-report/

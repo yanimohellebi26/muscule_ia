@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import App, { Routage } from './App';
 import { AppProvider, CLE_STOCKAGE, reducteur, etatVide } from './context/AppContext';
+import { profilExemple } from './data/exemple';
 
 function rendreA(chemin) {
   return render(
@@ -69,6 +70,28 @@ describe('état global', () => {
   test('le profil déjà sauvegardé est relu au démarrage', () => {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ profil: { age: 30, poids: 80 } }));
     rendreA('/');
+    expect(screen.getByRole('link', { name: /ouvrir mon tableau de bord/i })).toBeInTheDocument();
+  });
+});
+
+describe('mode visiteur', () => {
+  test('« Voir un exemple » affiche le bandeau et n’écrit rien dans le navigateur', async () => {
+    rendreA('/');
+    await userEvent.click(screen.getByRole('button', { name: /voir un exemple/i }));
+    expect(screen.getByRole('heading', { level: 1, name: /tableau de bord/i })).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: /mode exemple/i })).toBeInTheDocument();
+    expect(localStorage).toHaveLength(0);
+    await userEvent.click(screen.getByRole('button', { name: /quitter l’exemple/i }));
+    expect(screen.getByRole('heading', { level: 1, name: /sans dépasser ton budget/i })).toBeInTheDocument();
+    expect(screen.queryByRole('complementary', { name: /mode exemple/i })).not.toBeInTheDocument();
+  });
+
+  test('quitter l’exemple retrouve le profil déjà enregistré', async () => {
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ profil: { ...profilExemple, age: 30 } }));
+    rendreA('/');
+    await userEvent.click(screen.getByRole('button', { name: /voir un exemple/i }));
+    expect(JSON.parse(localStorage.getItem(CLE_STOCKAGE)).profil.age).toBe(30);
+    await userEvent.click(screen.getByRole('button', { name: /quitter l’exemple/i }));
     expect(screen.getByRole('link', { name: /ouvrir mon tableau de bord/i })).toBeInTheDocument();
   });
 });

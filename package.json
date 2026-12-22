@@ -17,6 +17,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:e2e": "playwright test",
     "lint": "eslint --max-warnings=0 src api",
     "eject": "react-scripts eject"
   },

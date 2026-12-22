@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import Header from './components/common/Header/Header';
+import BandeauExemple from './components/common/BandeauExemple/BandeauExemple';
 import Footer from './components/common/Footer/Footer';
 import Home from './pages/Home/Home';
 import Profile from './pages/Profile/Profile';
@@ -30,6 +31,7 @@ export function Routage() {
         Aller au contenu
       </a>
       <Header />
+      <BandeauExemple />
       <main id="contenu">
         <Routes>
           <Route path="/" element={<Home />} />
