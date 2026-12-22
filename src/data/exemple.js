@@ -16,12 +16,14 @@ export const profilExemple = {
   allergies: [],
 };
 
-// Quatre semaines de suivi qui finissent la semaine dernière, au poids du profil.
+// Quatre semaines de suivi qui finissent la semaine dernière, au poids du profil. Les dépenses sont
+// celles que donne l'application si la semaine de l'exemple est répétée quatre fois en finissant les
+// restes (achatsSuccessifs, vérifié par exemple.test.js).
 const historique = [
-  { poids: 70.8, depenses: 33.9 },
-  { poids: 71.3, depenses: 36.2 },
-  { poids: 71.5, depenses: 34.4 },
-  { poids: 72.0, depenses: 35.1 },
+  { poids: 70.8, depenses: 49.46 },
+  { poids: 71.3, depenses: 36.18 },
+  { poids: 71.5, depenses: 35.18 },
+  { poids: 72.0, depenses: 33.39 },
 ];
 
 export function creerEtatExemple(aujourdhui = new Date()) {

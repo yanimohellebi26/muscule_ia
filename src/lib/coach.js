@@ -177,7 +177,7 @@ export function expliquerLocalement(plan, nomRecette) {
     .map(([id]) => nomRecette(id).toLowerCase());
   const distinctes = Object.values(plan.occurrences).filter((n) => n > 0).length;
   const phrases = [
-    `Ta semaine utilise ${distinctes} recettes différentes et coûte ${euros(plan.total.cout)}, pour un budget de ${euros(plan.budget)}.`,
+    `Ta semaine utilise ${distinctes} recettes différentes. Les quantités mangées coûtent ${euros(plan.total.cout)}, pour un budget de ${euros(plan.budget)}.`,
   ];
   if (frequentes.length) {
     phrases.push(`Les plus fréquentes (${frequentes.join(', ')}) donnent beaucoup de protéines ou de calories pour leur prix.`);

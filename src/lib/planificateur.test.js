@@ -1,5 +1,6 @@
 import { calculerCibles } from './nutrition';
 import { MAX_REPETITIONS, planifier } from './planificateur';
+import { listeDeCourses } from './courses';
 import { RECETTES, recette } from './recettes';
 
 const base = { sexe: 'homme', age: 20, taille: 178, poids: 72, seances: 3, objectif: 'prise', repas: 4, budget: 35, allergies: [] };
@@ -105,4 +106,36 @@ test('aucun plat possible : semaine vide et explication', () => {
 test('répétitions inévitables (6 repas sans gluten) : signalées', () => {
   const pl = plan({ repas: 6, budget: 90, allergies: ['gluten'] });
   expect(pl.avertissements.map((a) => a.code)).toEqual(expect.arrayContaining(['repli_petit_dejeuner', 'repetitions']));
+});
+
+test.each(profilsFaisables.map((p) => [JSON.stringify(p), p]))(
+  'paquets entiers, profil %s : ticket jamais plus haut, protéines et calories tenues',
+  (_, p) => {
+    const avant = plan(p, { paquets: false });
+    const apres = plan(p);
+    expect(listeDeCourses(apres).total).toBeLessThanOrEqual(listeDeCourses(avant).total);
+    expect(apres.moyenne.proteines).toBeGreaterThanOrEqual(Math.min(avant.moyenne.proteines, apres.cibles.proteines * 0.97) - 1e-6);
+    expect(Math.abs(apres.moyenne.kcal / apres.cibles.calories - 1)).toBeLessThan(0.05);
+    // Pas de nouveau doublon dans une journée (à 6 repas, le choix de collations en impose déjà).
+    const distinctes = (j) => new Set(j.repas.map((r) => r.recetteId)).size;
+    apres.jours.forEach((j, i) => expect(distinctes(j)).toBeGreaterThanOrEqual(distinctes(avant.jours[i])));
+  }
+);
+
+test('la réduction du ticket garde les recettes favorites demandées au coach', () => {
+  const favoriserRecettes = ['pates_thon', 'pates_bolognaise'];
+  const nb = (pl) => favoriserRecettes.reduce((s, id) => s + (pl.occurrences[id] ?? 0), 0);
+  const avant = plan({ budget: 60 }, { favoriserRecettes, paquets: false });
+  const apres = plan({ budget: 60 }, { favoriserRecettes });
+  expect(nb(avant)).toBeGreaterThan(0);
+  expect(nb(apres)).toBeGreaterThanOrEqual(nb(avant));
+});
+
+test('budget déclaré trop bas à tort par le premier essai : une autre recherche trouve la semaine', () => {
+  // Cas de l'audit : 58 kg, 165 cm, prise de masse, 4 repas sans gluten, 50 €.
+  const p = { age: 20, taille: 165, poids: 58, seances: 2, repas: 4, budget: 50, allergies: ['gluten'] };
+  expect(plan(p, { insister: false, paquets: false }).faisable).toBe(false);
+  const pl = plan(p);
+  expect(pl.faisable).toBe(true);
+  verifierContraintes(pl);
 });

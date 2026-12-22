@@ -27,12 +27,21 @@ export function quantitesSemaine(plan) {
   return grammes;
 }
 
+function paquetsPour(a, grammesManges) {
+  if (grammesManges <= 1e-6) return 0;
+  return Math.max(1, Math.ceil(grammesAAcheter(a, grammesManges) / a.conditionnement.g - 1e-9));
+}
+
+// Prix payé en caisse pour manger cette quantité d'un aliment : des paquets entiers.
+export function coutAchat(a, grammesManges) {
+  return ((paquetsPour(a, grammesManges) * a.conditionnement.g) / 1000) * a.prix_kg;
+}
+
 export function article(id, grammesManges) {
   const a = aliment(id);
   const besoin = grammesAAcheter(a, grammesManges);
-  const unite = a.conditionnement.g;
-  const paquets = Math.max(1, Math.ceil(besoin / unite - 1e-9));
-  const achat = paquets * unite;
+  const paquets = paquetsPour(a, grammesManges);
+  const achat = paquets * a.conditionnement.g;
   return {
     id,
     nom: a.nom,
@@ -43,7 +52,7 @@ export function article(id, grammesManges) {
     paquets,
     achat,
     conditionnement: a.conditionnement.libelle,
-    cout: (achat / 1000) * a.prix_kg,
+    cout: coutAchat(a, grammesManges),
     prixSource: a.prix_source,
     unite: a.unite ?? null,
   };
@@ -66,6 +75,14 @@ export function listeDeCourses(plan) {
     budget: plan.budget,
     ecart: total - plan.budget,
   };
+}
+
+// Ticket de chaque semaine si la même semaine de repas est répétée, en finissant les paquets
+// ouverts avant d'en racheter. Suppose que tous les restes se gardent d'une semaine à l'autre.
+export function achatsSuccessifs(plan, semaines = 4) {
+  const quantites = [...quantitesSemaine(plan)];
+  const cumul = (n) => quantites.reduce((s, [id, g]) => s + coutAchat(aliment(id), g * n), 0);
+  return Array.from({ length: semaines }, (_, n) => cumul(n + 1) - cumul(n));
 }
 
 // « 2 × paquet de 500 g », « 1,3 kg », « boîte de 6 (6 œufs) »

@@ -21,6 +21,11 @@
   font-weight: 500;
 }
 
+.repas-ticket {
+  max-width: 65ch;
+  margin: 0 0 1.5rem;
+}
+
 .repas-alertes {
   margin-bottom: 1.25rem;
 }

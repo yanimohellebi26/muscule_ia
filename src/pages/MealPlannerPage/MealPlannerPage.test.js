@@ -4,6 +4,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { Routage } from '../../App';
 import { AppProvider, CLE_STOCKAGE } from '../../context/AppContext';
 import { profilExemple } from '../../data/exemple';
+import { listeDeCourses } from '../../lib/courses';
+import { euros } from '../../lib/format';
+import { calculerCibles } from '../../lib/nutrition';
+import { planifier } from '../../lib/planificateur';
 
 function rendre(etat) {
   localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat));
@@ -23,9 +27,22 @@ test('la semaine affiche sept jours et un résumé chiffré', () => {
   for (const j of ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']) {
     expect(screen.getByRole('heading', { level: 2, name: j })).toBeInTheDocument();
   }
-  expect(screen.getByText('Coût estimé de la semaine')).toBeInTheDocument();
+  expect(screen.getByText('Quantités mangées')).toBeInTheDocument();
   const lundi = screen.getByRole('region', { name: 'Lundi' });
   expect(within(lundi).getAllByText(/kcal, \d+ g P/)).toHaveLength(4);
+});
+
+test('le ticket de caisse est affiché à côté du coût mangé, et le dépassement est chiffré', () => {
+  rendre({ profil: profilExemple, graine: 1 });
+  const ticket = listeDeCourses(planifier({ cibles: calculerCibles(profilExemple), budget: 35, repas: 4, graine: 1 }));
+  expect(screen.getByText('À payer en caisse')).toBeInTheDocument();
+  expect(screen.getByText(euros(ticket.total).replace(/\s/g, ' '), { selector: '.semaine-resume .prix' })).toBeInTheDocument();
+  expect(screen.getByText(/tu dépasses ton budget de/)).toHaveTextContent(euros(ticket.ecart).replace(/\s/g, ' '));
+});
+
+test('un ticket sous le budget est annoncé comme tel', () => {
+  rendre({ profil: { ...profilExemple, budget: 90 }, graine: 1 });
+  expect(screen.getByText(/tiennent dans ton budget : il reste/)).toBeInTheDocument();
 });
 
 test('« Proposer une autre semaine » change la graine et la sauvegarde', async () => {

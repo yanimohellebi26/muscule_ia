@@ -19,7 +19,7 @@ beforeEach(() => localStorage.clear());
 
 test("l'accueil propose deux boutons et plus aucun faux formulaire de connexion", () => {
   render(<App />);
-  expect(screen.getByRole('heading', { level: 1, name: /sans dépasser ton budget/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: /avec un petit budget/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /créer mon profil/i })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /voir un exemple/i })).toBeInTheDocument();
   expect(screen.queryByPlaceholderText(/mot de passe/i)).not.toBeInTheDocument();
@@ -82,7 +82,7 @@ describe('mode visiteur', () => {
     expect(screen.getByRole('complementary', { name: /mode exemple/i })).toBeInTheDocument();
     expect(localStorage).toHaveLength(0);
     await userEvent.click(screen.getByRole('button', { name: /quitter l’exemple/i }));
-    expect(screen.getByRole('heading', { level: 1, name: /sans dépasser ton budget/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /avec un petit budget/i })).toBeInTheDocument();
     expect(screen.queryByRole('complementary', { name: /mode exemple/i })).not.toBeInTheDocument();
   });
 
