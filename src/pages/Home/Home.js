@@ -89,7 +89,8 @@ function Home() {
             <p>
               Gemini transforme une phrase libre en modifications structurées qui ne peuvent citer
               que des recettes et des aliments de la base. Le serveur rejette le reste, puis le
-              planificateur recalcule la semaine.
+              planificateur recalcule la semaine. Quand le service IA est coupé, des règles simples
+              prennent le relais, et l’écran le dit.
             </p>
           </div>
         </div>

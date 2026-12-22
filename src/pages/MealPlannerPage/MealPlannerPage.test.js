@@ -37,5 +37,20 @@ test('« Proposer une autre semaine » change la graine et la sauvegarde', async
 
 test('un budget impossible est expliqué à l’écran', () => {
   rendre({ profil: { ...profilExemple, budget: 15 } });
-  expect(screen.getByRole('status')).toHaveTextContent(/Budget trop bas pour 2\s962 kcal par jour/);
+  expect(screen.getAllByRole('status')[0]).toHaveTextContent(/Budget trop bas pour 2\s962 kcal par jour/);
+});
+
+test('une demande au coach recalcule la semaine, sans service IA', async () => {
+  global.fetch = jest.fn(async () => ({ ok: false, status: 503 }));
+  const u = userEvent.setup();
+  rendre({ profil: { ...profilExemple, budget: 45 } });
+  await u.type(screen.getByLabelText(/que veux-tu changer/i), 'pas de poisson');
+  await u.click(screen.getByRole('button', { name: 'Appliquer' }));
+  expect(await screen.findByText(/règles simples, sans IA/)).toBeInTheDocument();
+  expect(screen.getByText(/^Sans : Thon/)).toBeInTheDocument();
+  for (const plat of [/pâtes au thon/i, /colin/i, /sardines/i]) {
+    expect(screen.queryAllByText(plat, { selector: '.jour-plat' })).toHaveLength(0);
+  }
+  await u.click(screen.getByRole('button', { name: /annuler tous les ajustements/i }));
+  expect(JSON.parse(localStorage.getItem(CLE_STOCKAGE)).coach.exclureAliments).toEqual([]);
 });

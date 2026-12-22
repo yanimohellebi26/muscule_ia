@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
 import { DetailRecette } from '../../components/specific/Recette/Recette';
+import Coach from '../../components/specific/Coach/Coach';
 import { usePlan } from '../../hooks/useDonnees';
 import { recette } from '../../lib/recettes';
 import { decimal, entier, euros } from '../../lib/format';
@@ -62,6 +63,8 @@ function MealPlannerPage() {
           ))}
         </div>
       )}
+
+      <Coach plan={plan} />
 
       <div className="boutons repas-actions">
         <button type="button" className="bouton bouton-second" onClick={() => envoyer({ type: 'plan/autreSemaine' })}>
