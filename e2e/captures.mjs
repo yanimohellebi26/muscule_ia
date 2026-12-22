@@ -1,4 +1,5 @@
 // Captures d'écran de l'application en mode exemple (README et relecture visuelle).
+// Avant : npm run build, puis node e2e/serveur.mjs 5055
 // Usage : node e2e/captures.mjs [url] [dossier]   (par défaut http://localhost:5055 et docs/captures)
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -8,14 +9,12 @@ const dossier = process.argv[3] ?? 'docs/captures';
 mkdirSync(dossier, { recursive: true });
 
 const pages = [
-  ['accueil', '/', false],
-  ['tableau', '/tableau', true],
-  ['repas', '/repas', true],
-  ['recettes', '/recettes', true],
-  ['courses', '/courses', true],
-  ['seances', '/seances', true],
-  ['suivi', '/suivi', true],
-  ['profil', '/profil', true],
+  ['tableau', 'Tableau de bord'],
+  ['repas', 'Repas'],
+  ['recettes', 'Recettes'],
+  ['courses', 'Courses'],
+  ['seances', 'Séances'],
+  ['suivi', 'Suivi'],
 ];
 
 const navigateur = await chromium.launch({ channel: 'chrome', headless: true });
@@ -31,11 +30,8 @@ for (const [largeur, hauteur, suffixe] of [
   await page.goto(base + '/');
   await page.screenshot({ path: `${dossier}/accueil${suffixe}.png` });
   await page.getByRole('button', { name: 'Voir un exemple' }).click();
-  for (const [nom, chemin, exemple] of pages.slice(1)) {
-    if (!exemple) continue;
-    await page.getByRole('navigation').getByRole('link', { name: new RegExp('^' + nom.slice(0, 4), 'i') }).first().click().catch(async () => {
-      await page.evaluate((c) => window.history.pushState({}, '', c), chemin);
-    });
+  for (const [nom, lien] of pages) {
+    await page.getByRole('navigation').getByRole('link', { name: lien, exact: true }).click();
     await page.waitForTimeout(200);
     await page.screenshot({ path: `${dossier}/${nom}${suffixe}.png`, fullPage: process.env.PLEINE_PAGE === '1' });
   }

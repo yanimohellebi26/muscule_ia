@@ -2,6 +2,7 @@ import { demanderAuCoach, expliquerLocalement, interpreterLocalement } from './c
 import { calculerCibles } from './nutrition';
 import { planifier } from './planificateur';
 import { recette } from './recettes';
+import { EXEMPLES } from '../components/specific/Coach/Coach';
 import { profilExemple } from '../data/exemple';
 
 const m = (t) => interpreterLocalement(t).modifications;
@@ -55,4 +56,18 @@ test('explication locale du plan, avec les chiffres calculés', () => {
   const texte = expliquerLocalement(plan, (id) => recette(id).nom);
   expect(texte).toMatch(/pour un budget de 35,00 €/);
   expect(texte).toMatch(/moins de 10 %/);
+});
+
+test.each(EXEMPLES)('exemple proposé « %s » : compris, et la semaine de démonstration reste tenable', (phrase) => {
+  const x = m(phrase);
+  const plan = planifier({
+    cibles: calculerCibles(profilExemple),
+    budget: x.budget_semaine ?? 35,
+    repas: 4,
+    graine: 1,
+    exclureAliments: x.exclure_aliments,
+    saveurPetitDejeuner: x.saveur_petit_dejeuner,
+  });
+  expect(interpreterLocalement(phrase).vide).toBe(false);
+  expect(plan.avertissements).toEqual([]);
 });

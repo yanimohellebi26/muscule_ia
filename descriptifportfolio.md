@@ -1,36 +1,23 @@
-# NUTRI-MIND — Nutrition Planner for Student Athletes
-
-## Tagline
-Front-end mock-up of a budget-aware nutrition and training planner for students.
+# NUTRI-MIND — Meal and workout planner for students on a budget
 
 ## Description
-React prototype of an app meant to compute macros, plan weekly meals within a budget and build a shopping list. What is built: a landing page and a detailed sign-up profile form (body measurements, goal, level, allergies, meals per day, weekly budget, equipment, sessions per week). The forms are not wired, and no AI model, API or backend is connected.
 
-## Motivation
-Existing nutrition apps are either too complex (bodybuilder tools) or too generic (calorie counters). NUTRI-MIND targets students with real financial constraints, bridging the gap between fitness goals and budget reality.
+Web app for students who lift on a tight budget. From a profile (no account), it computes calorie and macro targets, plans a week of meals under the weekly budget, derives the shopping list and generates a workout programme for the available equipment.
 
-## Tech Stack
-- **Frontend**: React 19, JavaScript, plain CSS (one stylesheet per page)
-- **Build**: Create React App
-- **Routing**: React Router 7
+## How it works
 
-## What is implemented
-- Landing page and sign-up form, routed with React Router
-- Folder structure for the planned pages and components (files still empty)
+- Targets: Mifflin-St Jeor equation, every step shown on screen.
+- Food data: 55 foods from the Anses Ciqual 2025 table; 12 prices from INSEE, 43 labelled as estimates. The macros and cost of the 30 recipes are computed from it.
+- Planner: deterministic greedy heuristic with repair steps (budget, allergens, protein, at most three repeats). It says so when the constraints cannot all be met.
+- Free-text requests: a serverless function asks Gemini 3.5 Flash-Lite for structured edits, then validates them (known ids only, budget must appear in the request). No displayed number comes from the model.
+- The live demo has no API key: requests go through local rules, and the screen says so. The Gemini path is covered by tests with a simulated model only.
+- Data stays in the browser (localStorage). A visitor mode shows a full example without writing anything.
 
-## Not implemented
-- Macro calculation, meal planner, recipe library, shopping list, progress tracking
-- Login, data storage, backend
-- Any AI feature
+## Tech stack
 
-## Category
-`Web App` · `Health & Fitness` · `React`
-
-## Status
-Prototype — UI only
-
-## Complexity
-⭐ Beginner
+React 19, React Router 7, Create React App, CSS, SVG charts, Vercel Functions, Jest, Playwright, GitHub Actions
 
 ## Links
-- GitHub: https://github.com/yanimohellebi26/muscule_ia
+
+- Demo: https://muscule-ia.vercel.app
+- Code: https://github.com/yanimohellebi26/muscule_ia

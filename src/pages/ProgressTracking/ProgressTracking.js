@@ -113,7 +113,7 @@ function ProgressTracking() {
       <div className="page-entete">
         <h1>Suivi</h1>
         <p>
-          Ton poids et tes dépenses, semaine après semaine. Tes cibles suivent la dernière pesée :{' '}
+          Ton poids et tes dépenses, semaine après semaine. Tes cibles suivent la dernière pesée :{' '}
           {entier(cibles.calories)} kcal et {entier(cibles.proteines)} g de protéines par jour pour{' '}
           {kilos(cibles.poids)}.
         </p>

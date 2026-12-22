@@ -6,7 +6,7 @@ import { recette } from '../../../lib/recettes';
 import { euros } from '../../../lib/format';
 import './Coach.css';
 
-const EXEMPLES = ['Pas de poisson cette semaine', 'Je n’ai que 32 €', 'Plus de petits-déjeuners sucrés'];
+export const EXEMPLES = ['Pas de poisson cette semaine', 'J’ai 45 € cette semaine', 'Plus de petits-déjeuners sucrés'];
 const SOURCES = { gemini: 'Compris par Gemini, vérifié par le code', regles: 'Compris par des règles simples, sans IA' };
 
 function reglagesActifs(coach) {

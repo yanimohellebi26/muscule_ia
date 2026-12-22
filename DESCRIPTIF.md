@@ -1,24 +1,23 @@
-# NUTRI-MIND — Nutrition Planner for Student Athletes
+# NUTRI-MIND — Meal and workout planner for students on a budget
 
 ## Description
 
-Front-end mock-up of a React application for budget-conscious students who train seriously. The intended product: enter your weight, goal (cut, maintain or bulk) and weekly budget, then get daily macro targets, a weekly meal plan, a shopping list that fits the budget, and simple high-protein recipes.
+Web app for students who lift on a tight budget. From a profile (no account), it computes calorie and macro targets, plans a week of meals under the weekly budget, derives the shopping list and generates a workout programme for the available equipment.
 
-## What exists today
+## How it works
 
-- A landing page (hero, login fields, three feature cards).
-- A sign-up page with the full profile form (age, height, weight, sex, goal, level, allergies, meals per day, weekly budget, equipment, sessions per week).
+- Targets: Mifflin-St Jeor equation, every step shown on screen.
+- Food data: 55 foods from the Anses Ciqual 2025 table; 12 prices from INSEE, 43 labelled as estimates. The macros and cost of the 30 recipes are computed from it.
+- Planner: deterministic greedy heuristic with repair steps (budget, allergens, protein, at most three repeats). It says so when the constraints cannot all be met.
+- Free-text requests: a serverless function asks Gemini 3.5 Flash-Lite for structured edits, then validates them (known ids only, budget must appear in the request). No displayed number comes from the model.
+- The live demo has no API key: requests go through local rules, and the screen says so. The Gemini path is covered by tests with a simulated model only.
+- Data stays in the browser (localStorage). A visitor mode shows a full example without writing anything.
 
-The forms are not wired: there is no state, no storage, no backend and no AI model or API call. Macro calculation, meal planning, the shopping list and progress tracking are not implemented; the other page and component files are empty placeholders.
+## Tech stack
 
-## What it was meant to bring
+React 19, React Router 7, Create React App, CSS, SVG charts, Vercel Functions, Jest, Playwright, GitHub Actions
 
-Nutrition tracking apps are either too complex (bodybuilder tools) or too generic (calorie counters). NUTRI-MIND aims for the middle: accurate enough to be useful, simple enough to use daily, and honest about student budgets.
+## Links
 
-## Status
-
-Prototype — UI only (2 pages). See the README for the detailed state.
-
-## Tech Stack
-
-`React 19` · `React Router 7` · `JavaScript` · `CSS` · `Create React App`
+- Demo: https://muscule-ia.vercel.app
+- Code: https://github.com/yanimohellebi26/muscule_ia

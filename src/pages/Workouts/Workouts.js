@@ -31,7 +31,7 @@ function Workouts() {
         <h1>Séances</h1>
         <p>
           {profil.seances} séance{profil.seances > 1 ? 's' : ''} par semaine {MATERIEL[profil.materiel]}, niveau{' '}
-          {libelleChoix('niveau', profil.niveau).toLowerCase()} : {programme.structure}.{' '}
+          {libelleChoix('niveau', profil.niveau).toLowerCase()} : {programme.structure}.{' '}
           <Link to="/profil">Modifier</Link>
         </p>
       </div>
