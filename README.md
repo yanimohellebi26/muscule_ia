@@ -74,7 +74,7 @@ CI=true npm run build
 npm run test:e2e                        # Playwright dans Chrome, ordinateur et mobile (après le build)
 ```
 
-La CI GitHub Actions enchaîne ces quatre étapes. `URL=https://muscule-ia.vercel.app npm run test:e2e` rejoue les parcours sur le site en ligne.
+La CI GitHub Actions enchaîne ces quatre étapes. `npm run test:demo` rejoue les parcours sur le site en ligne.
 
 ## Structure
 
