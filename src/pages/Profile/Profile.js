@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
+import { poidsActuel } from '../../hooks/useDonnees';
 import {
   ALLERGENES,
   BORNES,
@@ -93,7 +94,9 @@ function Profile() {
   const { etat, envoyer, effacerTout } = useApp();
   const naviguer = useNavigate();
   const profilPropre = etat.demo ? null : etat.profil;
-  const [valeurs, setValeurs] = useState(() => profilVersValeurs(profilPropre));
+  const [valeurs, setValeurs] = useState(() =>
+    profilVersValeurs(profilPropre && { ...profilPropre, poids: poidsActuel(etat) })
+  );
   const [erreurs, setErreurs] = useState({});
   const [confirmerEffacement, setConfirmerEffacement] = useState(false);
   const refs = useRef({});

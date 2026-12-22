@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react';
 import { creerEtatExemple } from '../data/exemple';
+import { lundiDe } from '../lib/dates';
 
 // Toutes les données de l'utilisateur vivent dans son navigateur :
 // pas de compte, pas de serveur. Une seule clé localStorage, versionnée.
@@ -48,7 +49,16 @@ export function reducteur(etat, action) {
       // Quitter l'exemple pour son propre profil : on repart d'un état propre,
       // sans emporter le suivi ni les réglages de démonstration.
       const base = etat.demo ? etatVide : etat;
-      return { ...base, profil: action.profil, demo: false };
+      const suite = { ...base, profil: action.profil, demo: false };
+      // Les cibles suivent la dernière pesée : un nouveau poids saisi dans le profil en est une.
+      const pesees = base.suivi.filter((e) => typeof e.poids === 'number');
+      if (!pesees.length || pesees[pesees.length - 1].poids === action.profil.poids) return suite;
+      const semaine = action.semaine ?? lundiDe();
+      const actuelle = base.suivi.find((e) => e.semaine === semaine);
+      return reducteur(suite, {
+        type: 'suivi/ajouter',
+        entree: { depenses: null, budget: action.profil.budget, ...actuelle, semaine, poids: action.profil.poids },
+      });
     }
     case 'exemple/charger':
       return { ...creerEtatExemple(action.aujourdhui), demo: true };
