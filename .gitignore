@@ -26,3 +26,4 @@ yarn-error.log*
 
 # Fichiers de données téléchargés (Ciqual) : jamais versionnés
 .telechargements/
+__pycache__/
