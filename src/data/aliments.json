@@ -1,0 +1,1410 @@
+{
+  "sources": {
+    "nutrition": {
+      "nom": "Table de composition nutritionnelle des aliments Ciqual 2025",
+      "editeur": "Anses",
+      "doi": "10.57745/RDMHWY",
+      "url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/RDMHWY",
+      "fichier": "Table Ciqual 2025_FR_2025_11_03.xlsx",
+      "date": "2025-11-19",
+      "licence": "Licence Ouverte Etalab 2.0",
+      "colonnes": "Énergie (règlement UE 1169/2011, kcal/100 g), protéines (N × facteur de Jones), glucides, lipides, fibres alimentaires (g/100 g)"
+    },
+    "prix": {
+      "insee": "Prix moyens mensuels de vente au détail en métropole, INSEE (jeu IPC-PM-2015), dernière valeur publiée",
+      "insee_url": "https://bdm.insee.fr/series/sdmx/data/IPC-PM-2015",
+      "estimation": "Ordre de grandeur d'un produit premier prix en supermarché, sans source publique : estimation non vérifiée, datée du mois indiqué"
+    },
+    "part_comestible": "Part comestible approximative (épluchures, peau, trognon) appliquée aux produits frais vendus entiers : le prix et la quantité à acheter sont ramenés au poids réellement mangé",
+    "oeufs": "Poids d'un œuf moyen sans coquille : environ 50 g ; prix ramené au kilo d'œuf écalé",
+    "vrac": "Fruits et légumes vendus au poids : la quantité achetée est arrondie aux 100 g supérieurs"
+  },
+  "aliments": [
+    {
+      "id": "riz_blanc",
+      "nom": "Riz blanc",
+      "ciqual": 9100,
+      "categorie": "feculent",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 1.6,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "paquet de 1 kg"
+      },
+      "ciqual_nom": "Riz blanc, cru",
+      "pour100g": {
+        "energie_kcal": 350.0,
+        "proteines": 7.02,
+        "glucides": 77.5,
+        "lipides": 0.79,
+        "fibres": 1.53
+      }
+    },
+    {
+      "id": "pates",
+      "nom": "Pâtes sèches",
+      "ciqual": 9810,
+      "categorie": "feculent",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "gluten"
+      ],
+      "prix_kg": 1.4,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "ciqual_nom": "Pâtes sèches, standard, crues",
+      "pour100g": {
+        "energie_kcal": 364.0,
+        "proteines": 12.0,
+        "glucides": 72.7,
+        "lipides": 1.6,
+        "fibres": 2.91
+      }
+    },
+    {
+      "id": "flocons_avoine",
+      "nom": "Flocons d'avoine",
+      "ciqual": 32140,
+      "categorie": "feculent",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "gluten"
+      ],
+      "prix_kg": 1.9,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "ciqual_nom": "Flocons d'avoine",
+      "pour100g": {
+        "energie_kcal": 369.0,
+        "proteines": 10.6,
+        "glucides": 57.7,
+        "lipides": 7.82,
+        "fibres": 11.2
+      }
+    },
+    {
+      "id": "semoule",
+      "nom": "Semoule de blé",
+      "ciqual": 9610,
+      "categorie": "feculent",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "gluten"
+      ],
+      "prix_kg": 1.7,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "ciqual_nom": "Semoule de blé dur, crue",
+      "pour100g": {
+        "energie_kcal": 350.0,
+        "proteines": 11.8,
+        "glucides": 69.8,
+        "lipides": 1.28,
+        "fibres": 3.7
+      }
+    },
+    {
+      "id": "farine",
+      "nom": "Farine de blé T65",
+      "ciqual": 9435,
+      "categorie": "feculent",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "gluten"
+      ],
+      "prix_kg": 1.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "paquet de 1 kg"
+      },
+      "ciqual_nom": "Farine de blé tendre ou froment T65",
+      "pour100g": {
+        "energie_kcal": 346.0,
+        "proteines": 10.0,
+        "glucides": 71.5,
+        "lipides": 1.0,
+        "fibres": 3.5
+      }
+    },
+    {
+      "id": "pommes_de_terre",
+      "nom": "Pommes de terre",
+      "ciqual": 4008,
+      "categorie": "feculent",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 1.95,
+      "prix_source": "insee",
+      "insee_idbank": "000641360",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 2500,
+        "libelle": "filet de 2,5 kg"
+      },
+      "ciqual_nom": "Pomme de terre, sans peau, crue",
+      "pour100g": {
+        "energie_kcal": 80.0,
+        "proteines": 2.02,
+        "glucides": 16.2,
+        "lipides": 0.09,
+        "fibres": 2.2
+      },
+      "insee_libelle": "Pommes de terre de conservation (1 kg)",
+      "part_comestible": 0.85
+    },
+    {
+      "id": "baguette",
+      "nom": "Baguette",
+      "ciqual": 7001,
+      "categorie": "feculent",
+      "rayon": "Boulangerie",
+      "allergenes": [
+        "gluten"
+      ],
+      "prix_kg": 4.13,
+      "prix_source": "insee",
+      "insee_idbank": "000442423",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 250,
+        "libelle": "baguette de 250 g"
+      },
+      "ciqual_nom": "Pain blanc (par ex. : baguette, boule…)",
+      "pour100g": {
+        "energie_kcal": 287.0,
+        "proteines": 8.27,
+        "glucides": 58.3,
+        "lipides": 1.4,
+        "fibres": 2.7
+      },
+      "insee_libelle": "Pain baguette (1 kg)"
+    },
+    {
+      "id": "pain_de_mie_complet",
+      "nom": "Pain de mie complet",
+      "ciqual": 7111,
+      "categorie": "feculent",
+      "rayon": "Boulangerie",
+      "allergenes": [
+        "gluten",
+        "lait"
+      ],
+      "prix_kg": 3.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "unite": {
+        "g": 25,
+        "libelle": "tranche"
+      },
+      "ciqual_nom": "Pain de mie complet, préemballé",
+      "pour100g": {
+        "energie_kcal": 257.0,
+        "proteines": 7.3,
+        "glucides": 41.8,
+        "lipides": 4.1,
+        "fibres": 7.3
+      }
+    },
+    {
+      "id": "tortillas",
+      "nom": "Tortillas de blé",
+      "ciqual": 7815,
+      "categorie": "feculent",
+      "rayon": "Boulangerie",
+      "allergenes": [
+        "gluten"
+      ],
+      "prix_kg": 5.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 320,
+        "libelle": "paquet de 8"
+      },
+      "unite": {
+        "g": 40,
+        "libelle": "tortilla"
+      },
+      "ciqual_nom": "Tortilla souple (à garnir), à base de blé",
+      "pour100g": {
+        "energie_kcal": 320.0,
+        "proteines": 8.01,
+        "glucides": 53.0,
+        "lipides": 7.48,
+        "fibres": 2.89
+      }
+    },
+    {
+      "id": "lentilles_vertes",
+      "nom": "Lentilles vertes sèches",
+      "ciqual": 20585,
+      "categorie": "legumineuse",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 2.8,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "ciqual_nom": "Lentille verte, sèche",
+      "pour100g": {
+        "energie_kcal": 327.0,
+        "proteines": 25.1,
+        "glucides": 44.5,
+        "lipides": 1.8,
+        "fibres": 16.4
+      }
+    },
+    {
+      "id": "lentilles_corail",
+      "nom": "Lentilles corail sèches",
+      "ciqual": 20535,
+      "categorie": "legumineuse",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 3.2,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "ciqual_nom": "Lentille corail, sèche",
+      "pour100g": {
+        "energie_kcal": 328.0,
+        "proteines": 27.7,
+        "glucides": 44.9,
+        "lipides": 0.8,
+        "fibres": 15.4
+      }
+    },
+    {
+      "id": "pois_casses",
+      "nom": "Pois cassés secs",
+      "ciqual": 20515,
+      "categorie": "legumineuse",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 2.5,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "paquet de 500 g"
+      },
+      "ciqual_nom": "Pois cassé, sec",
+      "pour100g": {
+        "energie_kcal": 347.0,
+        "proteines": 23.8,
+        "glucides": 47.5,
+        "lipides": 1.16,
+        "fibres": 25.5
+      }
+    },
+    {
+      "id": "pois_chiches",
+      "nom": "Pois chiches en conserve",
+      "ciqual": 20532,
+      "categorie": "legumineuse",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 3.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 265,
+        "libelle": "boîte de 400 g (265 g égouttés)"
+      },
+      "ciqual_nom": "Pois chiche, appertisé, égoutté",
+      "pour100g": {
+        "energie_kcal": 122.0,
+        "proteines": 6.74,
+        "glucides": 15.0,
+        "lipides": 2.68,
+        "fibres": 5.45
+      }
+    },
+    {
+      "id": "haricots_rouges",
+      "nom": "Haricots rouges en conserve",
+      "ciqual": 20524,
+      "categorie": "legumineuse",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 3.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 250,
+        "libelle": "boîte de 400 g (250 g égouttés)"
+      },
+      "ciqual_nom": "Haricot rouge, appertisé, égoutté",
+      "pour100g": {
+        "energie_kcal": 108.0,
+        "proteines": 8.31,
+        "glucides": 13.0,
+        "lipides": 0.97,
+        "fibres": 7.0
+      }
+    },
+    {
+      "id": "oeufs",
+      "nom": "Œufs",
+      "ciqual": 22000,
+      "categorie": "oeuf",
+      "rayon": "Crèmerie",
+      "allergenes": [
+        "oeuf"
+      ],
+      "prix_kg": 5.4,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 300,
+        "libelle": "boîte de 6"
+      },
+      "unite": {
+        "g": 50,
+        "libelle": "œuf"
+      },
+      "ciqual_nom": "Oeuf cru",
+      "pour100g": {
+        "energie_kcal": 140.0,
+        "proteines": 12.8,
+        "glucides": 0.06,
+        "lipides": 9.83,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "poulet_filet",
+      "nom": "Filet de poulet",
+      "ciqual": 36017,
+      "categorie": "viande",
+      "rayon": "Boucherie",
+      "allergenes": [],
+      "prix_kg": 11.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "barquette de 500 g"
+      },
+      "ciqual_nom": "Poulet, filet sans peau cru",
+      "pour100g": {
+        "energie_kcal": 110.0,
+        "proteines": 23.4,
+        "glucides": 0.0,
+        "lipides": 1.5,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "dinde_escalope",
+      "nom": "Escalope de dinde",
+      "ciqual": 36304,
+      "categorie": "viande",
+      "rayon": "Boucherie",
+      "allergenes": [],
+      "prix_kg": 11.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "barquette de 500 g"
+      },
+      "ciqual_nom": "Dinde, escalope crue",
+      "pour100g": {
+        "energie_kcal": 108.0,
+        "proteines": 23.7,
+        "glucides": 0.0,
+        "lipides": 1.48,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "steak_hache",
+      "nom": "Steak haché 5 % MG surgelé",
+      "ciqual": 6250,
+      "categorie": "viande",
+      "rayon": "Surgelés",
+      "allergenes": [],
+      "prix_kg": 9.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "boîte de 10 × 100 g"
+      },
+      "unite": {
+        "g": 100,
+        "libelle": "steak"
+      },
+      "ciqual_nom": "Boeuf, steak haché 5% MG cru",
+      "pour100g": {
+        "energie_kcal": 130.0,
+        "proteines": 21.9,
+        "glucides": 0.3,
+        "lipides": 4.59,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "jambon",
+      "nom": "Jambon cuit",
+      "ciqual": 28900,
+      "categorie": "viande",
+      "rayon": "Charcuterie",
+      "allergenes": [],
+      "prix_kg": 19.77,
+      "prix_source": "insee",
+      "insee_idbank": "000849397",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 240,
+        "libelle": "paquet de 6 tranches"
+      },
+      "unite": {
+        "g": 40,
+        "libelle": "tranche"
+      },
+      "ciqual_nom": "Jambon cuit, supérieur",
+      "pour100g": {
+        "energie_kcal": 113.0,
+        "proteines": 21.0,
+        "glucides": 0.76,
+        "lipides": 2.83,
+        "fibres": 0.1
+      },
+      "insee_libelle": "Jambon supérieur (1 kg)"
+    },
+    {
+      "id": "thon",
+      "nom": "Thon au naturel",
+      "ciqual": 26039,
+      "categorie": "poisson",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "poisson"
+      ],
+      "prix_kg": 11.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 140,
+        "libelle": "boîte (140 g égouttés)"
+      },
+      "ciqual_nom": "Thon, au naturel, appertisé, égoutté",
+      "pour100g": {
+        "energie_kcal": 143.0,
+        "proteines": 26.8,
+        "glucides": 0.0,
+        "lipides": 3.94,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "sardines",
+      "nom": "Sardines à l'huile",
+      "ciqual": 26034,
+      "categorie": "poisson",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "poisson"
+      ],
+      "prix_kg": 12.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 95,
+        "libelle": "boîte (95 g égouttés)"
+      },
+      "ciqual_nom": "Sardine, à l'huile, appertisée, égouttée",
+      "pour100g": {
+        "energie_kcal": 217.0,
+        "proteines": 23.3,
+        "glucides": 0.31,
+        "lipides": 13.7,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "colin",
+      "nom": "Colin d'Alaska surgelé",
+      "ciqual": 26006,
+      "categorie": "poisson",
+      "rayon": "Surgelés",
+      "allergenes": [
+        "poisson"
+      ],
+      "prix_kg": 9.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 400,
+        "libelle": "sachet de 400 g"
+      },
+      "ciqual_nom": "Lieu ou colin d'Alaska, cru",
+      "pour100g": {
+        "energie_kcal": 72.6,
+        "proteines": 16.3,
+        "glucides": 0.51,
+        "lipides": 0.61,
+        "fibres": 0.09
+      }
+    },
+    {
+      "id": "tofu",
+      "nom": "Tofu nature",
+      "ciqual": 20904,
+      "categorie": "proteine_vegetale",
+      "rayon": "Rayon frais",
+      "allergenes": [
+        "soja"
+      ],
+      "prix_kg": 8.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 200,
+        "libelle": "bloc de 200 g"
+      },
+      "ciqual_nom": "Tofu nature, préemballé",
+      "pour100g": {
+        "energie_kcal": 147.0,
+        "proteines": 13.4,
+        "glucides": 2.87,
+        "lipides": 8.5,
+        "fibres": 0.25
+      }
+    },
+    {
+      "id": "lait",
+      "nom": "Lait demi-écrémé",
+      "ciqual": 19041,
+      "categorie": "laitier",
+      "rayon": "Crèmerie",
+      "allergenes": [
+        "lait"
+      ],
+      "prix_kg": 1.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "brique de 1 L"
+      },
+      "ciqual_nom": "Lait demi-écrémé, UHT",
+      "pour100g": {
+        "energie_kcal": 47.7,
+        "proteines": 3.48,
+        "glucides": 5.0,
+        "lipides": 1.56,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "boisson_soja",
+      "nom": "Boisson au soja",
+      "ciqual": 18901,
+      "categorie": "laitier",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "soja"
+      ],
+      "prix_kg": 1.6,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "brique de 1 L"
+      },
+      "ciqual_nom": "Boisson au soja, nature, enrichie en calcium, préemballée",
+      "pour100g": {
+        "energie_kcal": 44.2,
+        "proteines": 3.42,
+        "glucides": 2.18,
+        "lipides": 2.05,
+        "fibres": 1.0
+      }
+    },
+    {
+      "id": "fromage_blanc",
+      "nom": "Fromage blanc 3 % MG",
+      "ciqual": 19646,
+      "categorie": "laitier",
+      "rayon": "Crèmerie",
+      "allergenes": [
+        "lait"
+      ],
+      "prix_kg": 2.6,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "pot de 1 kg"
+      },
+      "ciqual_nom": "Fromage blanc, nature, 2-3% MG",
+      "pour100g": {
+        "energie_kcal": 75.7,
+        "proteines": 7.28,
+        "glucides": 3.86,
+        "lipides": 3.23,
+        "fibres": 0.02
+      }
+    },
+    {
+      "id": "yaourt",
+      "nom": "Yaourt nature",
+      "ciqual": 19593,
+      "categorie": "laitier",
+      "rayon": "Crèmerie",
+      "allergenes": [
+        "lait"
+      ],
+      "prix_kg": 2.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "pack de 4 × 125 g"
+      },
+      "unite": {
+        "g": 125,
+        "libelle": "yaourt"
+      },
+      "ciqual_nom": "Yaourt ou lait fermenté, nature",
+      "pour100g": {
+        "energie_kcal": 50.1,
+        "proteines": 3.83,
+        "glucides": 4.26,
+        "lipides": 1.68,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "emmental",
+      "nom": "Emmental râpé",
+      "ciqual": 12118,
+      "categorie": "laitier",
+      "rayon": "Crèmerie",
+      "allergenes": [
+        "lait"
+      ],
+      "prix_kg": 9.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 200,
+        "libelle": "sachet de 200 g"
+      },
+      "ciqual_nom": "Emmental ou emmenthal, râpé",
+      "pour100g": {
+        "energie_kcal": 368.0,
+        "proteines": 27.6,
+        "glucides": 0.58,
+        "lipides": 28.2,
+        "fibres": 0.04
+      }
+    },
+    {
+      "id": "beurre",
+      "nom": "Beurre doux",
+      "ciqual": 16400,
+      "categorie": "matiere_grasse",
+      "rayon": "Crèmerie",
+      "allergenes": [
+        "lait"
+      ],
+      "prix_kg": 10.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 250,
+        "libelle": "plaquette de 250 g"
+      },
+      "ciqual_nom": "Beurre à 80% MG minimum, doux",
+      "pour100g": {
+        "energie_kcal": 753.0,
+        "proteines": 0.64,
+        "glucides": 0.71,
+        "lipides": 83.0,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "huile_colza",
+      "nom": "Huile de colza",
+      "ciqual": 17130,
+      "categorie": "matiere_grasse",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 2.8,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 920,
+        "libelle": "bouteille de 1 L"
+      },
+      "ciqual_nom": "Huile de colza",
+      "pour100g": {
+        "energie_kcal": 900.0,
+        "proteines": 0.0,
+        "glucides": 0.0,
+        "lipides": 100.0,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "beurre_cacahuete",
+      "nom": "Beurre de cacahuète",
+      "ciqual": 15202,
+      "categorie": "matiere_grasse",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "arachide"
+      ],
+      "prix_kg": 7.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 350,
+        "libelle": "pot de 350 g"
+      },
+      "ciqual_nom": "Beurre de cacahuète ou pâte d'arachide",
+      "pour100g": {
+        "energie_kcal": 643.0,
+        "proteines": 22.2,
+        "glucides": 17.3,
+        "lipides": 51.4,
+        "fibres": 5.0
+      }
+    },
+    {
+      "id": "banane",
+      "nom": "Bananes",
+      "ciqual": 13005,
+      "categorie": "fruit",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 2.1,
+      "prix_source": "insee",
+      "insee_idbank": "000641432",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 100,
+        "libelle": "au poids"
+      },
+      "unite": {
+        "g": 120,
+        "libelle": "banane"
+      },
+      "ciqual_nom": "Banane, chair sans peau, crue",
+      "pour100g": {
+        "energie_kcal": 87.6,
+        "proteines": 1.06,
+        "glucides": 19.7,
+        "lipides": 0.25,
+        "fibres": 2.7
+      },
+      "insee_libelle": "Bananes (1 kg)",
+      "part_comestible": 0.65,
+      "vrac": true
+    },
+    {
+      "id": "pomme",
+      "nom": "Pommes",
+      "ciqual": 13039,
+      "categorie": "fruit",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 3.14,
+      "prix_source": "insee",
+      "insee_idbank": "000641367",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 100,
+        "libelle": "au poids"
+      },
+      "unite": {
+        "g": 150,
+        "libelle": "pomme"
+      },
+      "ciqual_nom": "Pomme, chair et peau, crue",
+      "pour100g": {
+        "energie_kcal": 54.0,
+        "proteines": 0.25,
+        "glucides": 11.6,
+        "lipides": 0.25,
+        "fibres": 1.4
+      },
+      "insee_libelle": "Pommes (1 kg)",
+      "part_comestible": 0.9,
+      "vrac": true
+    },
+    {
+      "id": "orange",
+      "nom": "Oranges",
+      "ciqual": 13034,
+      "categorie": "fruit",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 2.8,
+      "prix_source": "insee",
+      "insee_idbank": "000641365",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 100,
+        "libelle": "au poids"
+      },
+      "unite": {
+        "g": 150,
+        "libelle": "orange"
+      },
+      "ciqual_nom": "Orange, chair sans peau, sans pépins, crue",
+      "pour100g": {
+        "energie_kcal": 42.0,
+        "proteines": 0.75,
+        "glucides": 8.03,
+        "lipides": 0.25,
+        "fibres": 2.7
+      },
+      "insee_libelle": "Oranges (1 kg)",
+      "part_comestible": 0.7,
+      "vrac": true
+    },
+    {
+      "id": "raisins_secs",
+      "nom": "Raisins secs",
+      "ciqual": 13046,
+      "categorie": "fruit",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 6.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 250,
+        "libelle": "sachet de 250 g"
+      },
+      "ciqual_nom": "Raisin sec",
+      "pour100g": {
+        "energie_kcal": 322.0,
+        "proteines": 3.0,
+        "glucides": 73.2,
+        "lipides": 0.9,
+        "fibres": 4.2
+      }
+    },
+    {
+      "id": "compote",
+      "nom": "Compote sans sucres ajoutés",
+      "ciqual": 13187,
+      "categorie": "fruit",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 2.8,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 400,
+        "libelle": "4 gourdes de 100 g"
+      },
+      "unite": {
+        "g": 100,
+        "libelle": "gourde"
+      },
+      "ciqual_nom": "Purée de pommes, type \"compote sans sucres ajoutés\", rayon ambiant",
+      "pour100g": {
+        "energie_kcal": 56.4,
+        "proteines": 1.13,
+        "glucides": 11.6,
+        "lipides": 0.28,
+        "fibres": 1.7
+      }
+    },
+    {
+      "id": "carotte",
+      "nom": "Carottes",
+      "ciqual": 20009,
+      "categorie": "legume",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 2.1,
+      "prix_source": "insee",
+      "insee_idbank": "000641422",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "sachet de 1 kg"
+      },
+      "ciqual_nom": "Carotte, crue",
+      "pour100g": {
+        "energie_kcal": 30.2,
+        "proteines": 0.78,
+        "glucides": 5.16,
+        "lipides": 0.25,
+        "fibres": 2.9
+      },
+      "insee_libelle": "Carottes (1 kg)",
+      "part_comestible": 0.9
+    },
+    {
+      "id": "oignon",
+      "nom": "Oignons",
+      "ciqual": 20034,
+      "categorie": "legume",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 2.82,
+      "prix_source": "insee",
+      "insee_idbank": "000641427",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "filet de 1 kg"
+      },
+      "ciqual_nom": "Oignon, cru",
+      "pour100g": {
+        "energie_kcal": 39.0,
+        "proteines": 1.1,
+        "glucides": 6.25,
+        "lipides": 0.62,
+        "fibres": 1.7
+      },
+      "insee_libelle": "Oignons (1 kg)",
+      "part_comestible": 0.9
+    },
+    {
+      "id": "courgette",
+      "nom": "Courgettes",
+      "ciqual": 20020,
+      "categorie": "legume",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 2.89,
+      "prix_source": "insee",
+      "insee_idbank": "000641425",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 100,
+        "libelle": "au poids"
+      },
+      "ciqual_nom": "Courgette, chair et peau, crue",
+      "pour100g": {
+        "energie_kcal": 16.7,
+        "proteines": 1.21,
+        "glucides": 1.75,
+        "lipides": 0.32,
+        "fibres": 1.0
+      },
+      "insee_libelle": "Courgettes (1 kg)",
+      "part_comestible": 0.95,
+      "vrac": true
+    },
+    {
+      "id": "poivron",
+      "nom": "Poivrons",
+      "ciqual": 20041,
+      "categorie": "legume",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 4.98,
+      "prix_source": "insee",
+      "insee_idbank": "010596274",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 100,
+        "libelle": "au poids"
+      },
+      "ciqual_nom": "Poivron, vert, jaune ou rouge, cru",
+      "pour100g": {
+        "energie_kcal": 22.6,
+        "proteines": 0.8,
+        "glucides": 3.5,
+        "lipides": 0.27,
+        "fibres": 1.5
+      },
+      "insee_libelle": "Poivrons (1 kg)",
+      "part_comestible": 0.8,
+      "vrac": true
+    },
+    {
+      "id": "champignons",
+      "nom": "Champignons de Paris",
+      "ciqual": 20056,
+      "categorie": "legume",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 6.63,
+      "prix_source": "insee",
+      "insee_idbank": "000641423",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 250,
+        "libelle": "barquette de 250 g"
+      },
+      "ciqual_nom": "Champignon de Paris ou champignon de couche, cru",
+      "pour100g": {
+        "energie_kcal": 21.0,
+        "proteines": 2.11,
+        "glucides": 1.83,
+        "lipides": 0.36,
+        "fibres": 1.0
+      },
+      "insee_libelle": "Champignons de Paris (1 kg)",
+      "part_comestible": 0.95
+    },
+    {
+      "id": "poireau",
+      "nom": "Poireaux",
+      "ciqual": 20039,
+      "categorie": "legume",
+      "rayon": "Fruits et légumes",
+      "allergenes": [],
+      "prix_kg": 3.04,
+      "prix_source": "insee",
+      "insee_idbank": "000641428",
+      "prix_date": "2026-11",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "botte de 1 kg"
+      },
+      "ciqual_nom": "Poireau, cru",
+      "pour100g": {
+        "energie_kcal": 30.4,
+        "proteines": 1.5,
+        "glucides": 4.55,
+        "lipides": 0.3,
+        "fibres": 1.8
+      },
+      "insee_libelle": "Poireaux (1 kg)",
+      "part_comestible": 0.75
+    },
+    {
+      "id": "tomates_pelees",
+      "nom": "Tomates pelées en conserve",
+      "ciqual": 20137,
+      "categorie": "legume",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 1.6,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 400,
+        "libelle": "boîte de 400 g"
+      },
+      "ciqual_nom": "Tomate, pelée, appertisée, au jus, non égouttée",
+      "pour100g": {
+        "energie_kcal": 21.8,
+        "proteines": 0.79,
+        "glucides": 3.15,
+        "lipides": 0.25,
+        "fibres": 1.9
+      }
+    },
+    {
+      "id": "coulis_tomate",
+      "nom": "Coulis de tomate",
+      "ciqual": 20260,
+      "categorie": "legume",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 1.8,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "bocal de 500 g"
+      },
+      "ciqual_nom": "Tomate, coulis, appertisé (purée de tomates mi-réduite à 11%)",
+      "pour100g": {
+        "energie_kcal": 45.5,
+        "proteines": 2.05,
+        "glucides": 7.57,
+        "lipides": 0.2,
+        "fibres": 2.6
+      }
+    },
+    {
+      "id": "epinards",
+      "nom": "Épinards surgelés",
+      "ciqual": 20083,
+      "categorie": "legume",
+      "rayon": "Surgelés",
+      "allergenes": [],
+      "prix_kg": 2.5,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "sachet de 1 kg"
+      },
+      "ciqual_nom": "Epinard, haché ou purée ou en branches, surgelé, cru",
+      "pour100g": {
+        "energie_kcal": 28.0,
+        "proteines": 3.32,
+        "glucides": 1.0,
+        "lipides": 0.54,
+        "fibres": 2.95
+      }
+    },
+    {
+      "id": "haricots_verts",
+      "nom": "Haricots verts surgelés",
+      "ciqual": 20070,
+      "categorie": "legume",
+      "rayon": "Surgelés",
+      "allergenes": [],
+      "prix_kg": 2.4,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "sachet de 1 kg"
+      },
+      "ciqual_nom": "Haricot vert, surgelé, cru",
+      "pour100g": {
+        "energie_kcal": 33.1,
+        "proteines": 1.79,
+        "glucides": 4.76,
+        "lipides": 0.21,
+        "fibres": 2.6
+      }
+    },
+    {
+      "id": "brocoli",
+      "nom": "Brocoli surgelé",
+      "ciqual": 20204,
+      "categorie": "legume",
+      "rayon": "Surgelés",
+      "allergenes": [],
+      "prix_kg": 2.6,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "sachet de 1 kg"
+      },
+      "ciqual_nom": "Brocoli, surgelé, cru",
+      "pour100g": {
+        "energie_kcal": 26.4,
+        "proteines": 2.78,
+        "glucides": 1.5,
+        "lipides": 0.42,
+        "fibres": 2.75
+      }
+    },
+    {
+      "id": "petits_pois",
+      "nom": "Petits pois surgelés",
+      "ciqual": 20084,
+      "categorie": "legume",
+      "rayon": "Surgelés",
+      "allergenes": [],
+      "prix_kg": 2.4,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "sachet de 1 kg"
+      },
+      "ciqual_nom": "Petits pois, surgelés, crus",
+      "pour100g": {
+        "energie_kcal": 77.9,
+        "proteines": 5.86,
+        "glucides": 9.5,
+        "lipides": 0.4,
+        "fibres": 6.45
+      }
+    },
+    {
+      "id": "legumes_couscous",
+      "nom": "Légumes pour couscous surgelés",
+      "ciqual": 20496,
+      "categorie": "legume",
+      "rayon": "Surgelés",
+      "allergenes": [],
+      "prix_kg": 2.8,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "sachet de 1 kg"
+      },
+      "ciqual_nom": "Légumes pour couscous, surgelés, crus",
+      "pour100g": {
+        "energie_kcal": 44.3,
+        "proteines": 1.93,
+        "glucides": 6.47,
+        "lipides": 0.63,
+        "fibres": 2.53
+      }
+    },
+    {
+      "id": "mais",
+      "nom": "Maïs doux en conserve",
+      "ciqual": 20066,
+      "categorie": "legume",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 3.5,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 285,
+        "libelle": "boîte (285 g égouttés)"
+      },
+      "ciqual_nom": "Maïs doux, appertisé, égoutté",
+      "pour100g": {
+        "energie_kcal": 105.0,
+        "proteines": 2.66,
+        "glucides": 18.3,
+        "lipides": 1.68,
+        "fibres": 3.1
+      }
+    },
+    {
+      "id": "miel",
+      "nom": "Miel",
+      "ciqual": 31008,
+      "categorie": "sucre",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 9.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 500,
+        "libelle": "pot de 500 g"
+      },
+      "ciqual_nom": "Miel",
+      "pour100g": {
+        "energie_kcal": 331.0,
+        "proteines": 0.65,
+        "glucides": 82.1,
+        "lipides": 0.0,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "confiture",
+      "nom": "Confiture",
+      "ciqual": 30993,
+      "categorie": "sucre",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 3.5,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 370,
+        "libelle": "pot de 370 g"
+      },
+      "ciqual_nom": "Confiture de pêche (extra ou classique)",
+      "pour100g": {
+        "energie_kcal": 242.0,
+        "proteines": 0.27,
+        "glucides": 59.5,
+        "lipides": 0.07,
+        "fibres": 1.16
+      }
+    },
+    {
+      "id": "sucre",
+      "nom": "Sucre blanc",
+      "ciqual": 31016,
+      "categorie": "sucre",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 1.1,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 1000,
+        "libelle": "paquet de 1 kg"
+      },
+      "ciqual_nom": "Sucre blanc",
+      "pour100g": {
+        "energie_kcal": 399.0,
+        "proteines": 0.0,
+        "glucides": 99.7,
+        "lipides": 0.0,
+        "fibres": 0.0
+      }
+    },
+    {
+      "id": "sauce_soja",
+      "nom": "Sauce soja",
+      "ciqual": 11104,
+      "categorie": "condiment",
+      "rayon": "Épicerie",
+      "allergenes": [
+        "soja",
+        "gluten"
+      ],
+      "prix_kg": 6.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 250,
+        "libelle": "bouteille de 250 ml"
+      },
+      "ciqual_nom": "Sauce soja, préemballée",
+      "pour100g": {
+        "energie_kcal": 39.9,
+        "proteines": 7.25,
+        "glucides": 1.72,
+        "lipides": 0.25,
+        "fibres": 0.9
+      }
+    },
+    {
+      "id": "concentre_tomate",
+      "nom": "Concentré de tomate",
+      "ciqual": 20068,
+      "categorie": "condiment",
+      "rayon": "Épicerie",
+      "allergenes": [],
+      "prix_kg": 5.0,
+      "prix_source": "estimation",
+      "prix_date": "2026-12",
+      "conditionnement": {
+        "g": 140,
+        "libelle": "boîte de 140 g"
+      },
+      "ciqual_nom": "Tomate, concentré, appertisé",
+      "pour100g": {
+        "energie_kcal": 99.2,
+        "proteines": 4.4,
+        "glucides": 17.1,
+        "lipides": 0.53,
+        "fibres": 4.2
+      }
+    }
+  ]
+}

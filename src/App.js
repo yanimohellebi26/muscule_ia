@@ -1,16 +1,63 @@
-import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AppProvider } from './context/AppContext';
+import Header from './components/common/Header/Header';
+import BandeauExemple from './components/common/BandeauExemple/BandeauExemple';
+import Footer from './components/common/Footer/Footer';
 import Home from './pages/Home/Home';
-import SignUp from './pages/SignUp/SignUp'; // Importez le composant SignUp
+import Profile from './pages/Profile/Profile';
+import Dashboard from './pages/Dashboard/Dashboard';
+import MealPlannerPage from './pages/MealPlannerPage/MealPlannerPage';
+import RecipeLibrary from './pages/RecipeLibrary/RecipeLibrary';
+import ShoppingListPage from './pages/ShoppingListPage/ShoppingListPage';
+import Workouts from './pages/Workouts/Workouts';
+import ProgressTracking from './pages/ProgressTracking/ProgressTracking';
+
+function RemonterEnHaut() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (typeof window.scrollTo === 'function' && !/jsdom/i.test(navigator.userAgent)) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+  return null;
+}
+
+export function Routage() {
+  return (
+    <>
+      <RemonterEnHaut />
+      <a href="#contenu" className="lien-evitement">
+        Aller au contenu
+      </a>
+      <Header />
+      <BandeauExemple />
+      <main id="contenu">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/profil" element={<Profile />} />
+          <Route path="/tableau" element={<Dashboard />} />
+          <Route path="/repas" element={<MealPlannerPage />} />
+          <Route path="/recettes" element={<RecipeLibrary />} />
+          <Route path="/courses" element={<ShoppingListPage />} />
+          <Route path="/seances" element={<Workouts />} />
+          <Route path="/suivi" element={<ProgressTracking />} />
+          <Route path="/signup" element={<Navigate to="/profil" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/signup" element={<SignUp />} /> {/* Ajoutez cette ligne */}
-      </Routes>
-    </Router>
+    <AppProvider>
+      <BrowserRouter>
+        <Routage />
+      </BrowserRouter>
+    </AppProvider>
   );
 }
 

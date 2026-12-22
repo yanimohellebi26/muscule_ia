@@ -21,3 +21,13 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.vercel
+.env*
+
+# Fichiers de données téléchargés (Ciqual) : jamais versionnés
+.telechargements/
+__pycache__/
+
+# Playwright
+/test-results/
+/playwright-report/

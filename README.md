@@ -1,101 +1,107 @@
-# NUTRI-MIND (Muscle IA) — maquette React
+# NUTRI-MIND (Muscle IA)
+
+**Démo : [muscule-ia.vercel.app](https://muscule-ia.vercel.app)** (bouton « Voir un exemple », sans compte)
 
 [![CI](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml)
 
-Maquette front-end (React) d'une application de nutrition et d'entraînement pour étudiants qui font de la musculation avec un petit budget.
+Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, elle calcule les besoins, compose une semaine de repas qui tient dans le budget, en tire la liste de courses et propose un programme de séances adapté au matériel.
 
-## État réel du projet
+![Semaine de repas de l'exemple, avec coût, calories et protéines](docs/captures/repas.png)
 
-Ce dépôt contient **l'interface de départ** de l'application, pas l'application complète.
-
-| Élément | État |
+| Liste de courses | Séances |
 |---|---|
-| Page d'accueil (`/`) | Faite : bandeau d'accroche, champs identifiant et mot de passe, trois cartes de fonctionnalités |
-| Page d'inscription (`/signup`) | Faite : formulaire de profil (âge, taille, poids, sexe, objectif, niveau, allergies, repas par jour, budget hebdomadaire, matériel, séances par semaine) |
-| Formulaires | Non reliés : aucun état React, aucun envoi, aucun stockage, aucun backend |
-| Intelligence artificielle | **Aucune.** Le code ne fait aucun appel réseau et n'utilise aucun modèle ni aucune API d'IA ; le mot « IA » ne figure que dans les textes de l'interface |
-| Calcul des macros, menus, liste de courses, suivi | Non implémentés |
-| Pages `Dashboard`, `MealPlannerPage`, `RecipeLibrary`, `ShoppingListPage`, `ProgressTracking`, `Login`, `Profile`, `Settings`, `About`, `Contact` et composants `Header`, `Footer`, `MealPlanner`, `ShoppingList` | Fichiers vides, créés pour la structure prévue, non branchés au routeur |
-| Liens `/login`, `/meal-planning`, `/workouts`, `/budget-tracking` | Pas de route correspondante : ils mènent à une page vide |
+| ![Liste de courses par rayon](docs/captures/courses.png) | ![Programme de trois séances sans matériel](docs/captures/seances.png) |
+| **Suivi** | **Tableau de bord** |
+| ![Courbe de poids et dépenses comparées au budget](docs/captures/suivi.png) | ![Cibles et détail du calcul](docs/captures/tableau.png) |
 
-`npm ci && npm run build` passe (vérifié le 2026-12-11, Node 22, sans avertissement en mode `CI=true`).
+## Ce que fait l'application
 
-## Parcours dans l'interface
+| Page | Contenu |
+|---|---|
+| Profil | Âge, taille, poids, objectif, budget, matériel, séances, allergies. Ni nom, ni e-mail, ni mot de passe |
+| Tableau de bord | Calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
+| Repas | Sept jours composés parmi 30 recettes, sous le budget, sans les allergènes déclarés ; ajustement par une phrase libre |
+| Recettes | Bibliothèque avec filtres ; macros et coût calculés depuis la base d'aliments |
+| Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression |
+| Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices, progression sur quatre semaines |
+| Suivi | Poids et dépenses par semaine, courbes, écart au budget ; les cibles suivent la dernière pesée |
 
-En vert, ce qui est construit ; en rouge pointillé, les liens et boutons qui ne mènent encore à rien.
+Les données restent dans le `localStorage` du navigateur. En mode exemple, rien n'est écrit.
+
+## Où est l'IA, et où elle n'est pas
+
+Aucun chiffre affiché ne vient d'un modèle de langage : les calories, les macros et les coûts sont calculés par le code. Le modèle (Gemini 3.5 Flash-Lite, par Vertex AI) a deux rôles : traduire une demande libre en modifications structurées et rédiger une courte explication du plan.
 
 ```mermaid
 flowchart LR
-  U([Visiteur]) --> H["/ : accueil<br/>Home.js"]
-  H -->|"lien S'inscrire"| S["/signup : formulaire de profil<br/>SignUp.js"]
-  H -.->|"bouton Se connecter"| N1["sans action"]
-  H -.->|"carte Repas"| R1["/meal-planning"]
-  H -.->|"carte Entraînements"| R2["/workouts"]
-  H -.->|"carte Suivi"| R3["/budget-tracking"]
-  S -.->|"lien Se connecter"| R4["/login"]
-  S -.->|"bouton Créer mon profil"| N2["sans action"]
-  R1 -.-> V["aucune route : page vide"]
-  R2 -.-> V
-  R3 -.-> V
-  R4 -.-> V
-
-  classDef done fill:#d4edda,stroke:#2e7d32,color:#1b1b1b
-  classDef missing fill:#fdecea,stroke:#c62828,stroke-dasharray:4 3,color:#1b1b1b
-  class H,S done
-  class N1,N2,R1,R2,R3,R4,V missing
+  D["« pas de poisson,<br/>45 € cette semaine »"] --> A["api/coach.js"]
+  A -->|"clé configurée"| G["Gemini :<br/>JSON de modifications"]
+  G --> V["Validation :<br/>identifiants de la base,<br/>budget cité dans la demande"]
+  A -->|"503 ou panne"| R["Règles locales,<br/>sans IA"]
+  V --> P["Planificateur<br/>déterministe"]
+  R --> P
+  P --> S["Semaine, coûts,<br/>liste de courses"]
 ```
 
-## Structure
+- Un identifiant de recette ou d'aliment absent de la base est rejeté.
+- Un budget n'est accepté que s'il figure dans la phrase de l'utilisateur et se situe entre 15 et 150 €.
+- Un texte du modèle qui contient un chiffre est écarté.
+- 20 requêtes par heure et par adresse IP, délai de 20 s. Le compteur est en mémoire : il vaut pour chaque instance de la fonction, pas pour l'ensemble du site.
 
-```
-src/
-├── App.js                         # Routeur : "/" (Home) et "/signup" (SignUp)
-├── pages/
-│   ├── Home/Home.js, Home.css     # Page d'accueil
-│   ├── SignUp/SignUp.js, .css     # Formulaire de profil
-│   └── …                          # Autres pages : fichiers vides
-├── components/                    # Header, Footer, MealPlanner, ShoppingList : fichiers vides
-└── assets/images/                 # Illustrations de la page d'accueil
-```
+**État de la démo en ligne :** aucune clé n'y est configurée. `/api/coach` répond 503 et les demandes passent par les règles locales (`src/lib/coach.js`), ce que l'écran indique. Les tests de la fonction utilisent un modèle simulé ; elle n'a pas encore été essayée avec le vrai modèle.
+
+Pour l'activer, définir côté serveur `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `VERTEX_LOCATION`, `GEMINI_MODEL`).
+
+## Le planificateur
+
+`src/lib/planificateur.js` procède en quatre temps : filtrage des recettes (allergies, exclusions), choix glouton créneau par créneau, ajustement des portions par quarts, puis échanges de repas pour revenir sous le budget et atteindre les protéines. À graine égale, la semaine est toujours la même. Si les contraintes sont incompatibles, il renvoie la meilleure semaine trouvée et dit ce qui bloque. C'est une heuristique : elle ne garantit pas la solution optimale.
+
+Le coût d'une semaine compte les quantités mangées. La liste de courses, arrondie aux paquets entiers, coûte donc plus cher que le budget la première semaine.
 
 ## Lancer l'application
 
 ```bash
 npm ci
-npm start
+npm start          # http://localhost:3000, sans la fonction api/ : le coach utilise les règles locales
 ```
 
-Ouvre sur [http://localhost:3000](http://localhost:3000)
-
-## Tests et intégration continue
+## Tests
 
 ```bash
-npm run lint                            # ESLint (config react-app), zéro avertissement toléré
-CI=true npm test -- --watchAll=false    # tests Jest
-CI=true npm run build                   # build de production, avertissements traités comme erreurs
+npm run lint                            # ESLint, aucun avertissement toléré
+CI=true npm test -- --watchAll=false    # Jest et Testing Library
+CI=true npm run build
+npm run test:e2e                        # Playwright dans Chrome, ordinateur et mobile (après le build)
 ```
 
-Le workflow GitHub Actions `.github/workflows/ci.yml` enchaîne ces trois étapes sur Node 22 à chaque push sur `master` ou `portfolio-upgrade` et à chaque pull request.
+La CI GitHub Actions enchaîne ces quatre étapes. `URL=https://muscule-ia.vercel.app npm run test:e2e` rejoue les parcours sur le site en ligne.
 
-Deux tests (`src/App.test.js`, Jest + Testing Library) : la page d'accueil affiche son titre et ses trois cartes, et le lien « S'inscrire » ouvre le formulaire de profil. Le bloc `jest.moduleNameMapper` de `package.json` et le polyfill `TextEncoder` de `src/setupTests.js` permettent au Jest 27 de Create React App de charger React Router 7.
+## Structure
 
-## Déploiement
+```
+api/coach.js          fonction serveur (Vercel) ; logique dans api/_lib/coach.js
+src/lib/              calculs : nutrition, planificateur, courses, séances, suivi, coach
+src/data/             aliments, recettes, exercices, profil d'exemple
+src/pages/            une page par dossier
+src/context/          état global et sauvegarde locale
+scripts/              extraction de la table Ciqual et des prix INSEE
+e2e/                  parcours Playwright, serveur local, captures
+```
 
-Pas encore déployé. `vercel.json` prépare un déploiement statique sur Vercel : build `npm run build`, dossier `build/`, et renvoi de toutes les routes vers `index.html` pour qu'une URL comme `/signup` fonctionne aussi en accès direct.
+## Données
+
+- **Valeurs nutritionnelles** : [table Ciqual 2025](https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/RDMHWY) de l'Anses (doi:10.57745/RDMHWY, publiée le 19 novembre 2025, fichier `Table Ciqual 2025_FR_2025_11_03.xlsx`), sous [Licence Ouverte Etalab 2.0](https://spdx.org/licenses/etalab-2.0.html). Les 55 aliments de `src/data/aliments.json` portent leur code Ciqual ; `scripts/ciqual.py extraire` relit la table et réécrit leurs valeurs pour 100 g (énergie, protéines, glucides, lipides, fibres), qui ne sont jamais saisies à la main.
+- **Prix** : 12 prix viennent des [prix moyens de vente au détail de l'INSEE](https://bdm.insee.fr/series/sdmx/data/IPC-PM-2015) (métropole, novembre 2026 ; `scripts/prix_insee.py` les relit). L'INSEE ne publie pas de prix moyen pour le riz, les pâtes, les œufs ou le lait : les 43 autres prix sont des **estimations non vérifiées** d'un produit premier prix, datées de décembre 2026, et l'application les affiche comme telles.
+- Les prix INSEE des fruits et légumes sont au kilo acheté ; une part comestible approximative (65 % pour la banane, 90 % pour la carotte…) les ramène au poids réellement mangé.
+- Les allergènes sont indicatifs (huit familles) : vérifier l'étiquette du produit acheté.
 
 ## Technologies
 
-`React 19` · `React Router 7` · `Create React App` · CSS (une feuille par page)
+React 19, React Router 7, Create React App, CSS sans framework, graphiques en SVG, fonction Vercel (Node.js), Jest, Playwright, GitHub Actions.
 
-## Ce que l'application devait faire (non implémenté)
+## Limites
 
-Le formulaire d'inscription recueille déjà les données nécessaires. Les étapes prévues, qui restent à écrire :
-
-1. calculer la dépense énergétique et les macros cibles à partir du profil et de l'objectif (prise de masse, perte de poids, maintien) ;
-2. composer un menu hebdomadaire qui respecte ces cibles et le budget indiqué ;
-3. en déduire la liste de courses ;
-4. proposer des séances adaptées au niveau et au matériel disponible ;
-5. suivre poids, mesures et dépenses dans le temps.
+Estimations générales, pas un avis de professionnel de santé. Pas de compte ni de synchronisation entre appareils.
 
 ## Licence
 

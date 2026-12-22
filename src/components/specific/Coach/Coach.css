@@ -1,0 +1,88 @@
+.coach {
+  margin-bottom: 2rem;
+}
+
+.coach h2 {
+  font-size: var(--t-3);
+}
+
+.coach h3 {
+  font-size: var(--t-1);
+  font-stretch: 100%;
+}
+
+.coach label {
+  font-weight: 700;
+}
+
+.coach-saisie {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.4rem 0;
+}
+
+.coach-saisie input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--trait-fort);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.coach-exemples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.coach-exemples button {
+  font: inherit;
+  font-size: 0.92rem;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+  background: var(--papier);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.coach-exemples button:hover {
+  border-color: var(--bleu);
+}
+
+.coach-retour,
+.coach-reglages {
+  margin-bottom: 1.25rem;
+}
+
+.coach-retour p {
+  margin-bottom: 0.25rem;
+}
+
+.coach-reglages ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.coach-explication {
+  margin-top: 1rem;
+}
+
+.coach-explication p {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 560px) {
+  .coach-saisie {
+    flex-direction: column;
+  }
+}

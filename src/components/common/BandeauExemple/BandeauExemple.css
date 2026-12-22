@@ -1,0 +1,36 @@
+.bandeau-exemple {
+  background: var(--encre);
+  color: #fff;
+}
+
+.bandeau-exemple-interieur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0.35rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  font-size: 0.92rem;
+}
+
+.bandeau-exemple p {
+  margin: 0.25rem auto 0.25rem 0;
+}
+
+.bandeau-exemple a,
+.bandeau-exemple button {
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.bandeau-exemple :focus-visible {
+  outline-color: #fff;
+}

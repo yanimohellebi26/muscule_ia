@@ -1,0 +1,93 @@
+.entete {
+  background: var(--surface);
+  border-bottom: 1px solid var(--trait);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.entete-interieur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 64px;
+}
+
+.marque {
+  text-decoration: none;
+  color: var(--encre);
+  flex-shrink: 0;
+}
+
+.marque:hover {
+  color: var(--encre);
+}
+
+.marque-nom {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+}
+
+.navigation {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.navigation a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  color: var(--encre-douce);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.navigation a:hover {
+  color: var(--encre);
+}
+
+.navigation a.actif {
+  color: var(--bleu);
+  border-bottom-color: var(--bleu);
+}
+
+@media (max-width: 960px) {
+  .entete-interieur {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  .marque {
+    padding: 0.7rem 1.25rem 0.2rem;
+  }
+
+  .entete nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .entete nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navigation {
+    padding: 0 0.75rem;
+  }
+}
+
+@media print {
+  .entete {
+    display: none;
+  }
+}

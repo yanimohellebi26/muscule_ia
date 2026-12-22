@@ -1,0 +1,134 @@
+.seances-semaine h2,
+.seances-volume h2,
+.seance-entete h2 {
+  font-size: var(--t-3);
+}
+
+.seances-semaine p {
+  margin: 0;
+}
+
+.seances-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.seances-choix button {
+  font: inherit;
+  font-weight: 650;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--trait-fort);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.seances-choix button[aria-pressed='true'] {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: #fff;
+}
+
+.seances-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin: 2.25rem 0;
+}
+
+.seance-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  border-bottom: 3px solid var(--encre);
+  padding-bottom: 0.35rem;
+}
+
+.seance-entete h2,
+.seance-entete p {
+  margin: 0;
+}
+
+.seance-entete p {
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+}
+
+.seances-liste ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.seances-liste li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: 0.85rem 0.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+
+.seances-liste h3 {
+  font-size: var(--t-1);
+  font-stretch: 100%;
+  margin-bottom: 0.2rem;
+}
+
+.seances-liste li p {
+  margin: 0;
+}
+
+.seance-dose {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.seance-dose strong {
+  font-size: var(--t-2);
+  white-space: nowrap;
+}
+
+.seance-dose span {
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
+.seances-volume dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0 2rem;
+  margin: 0 0 1.5rem;
+}
+
+.seances-volume dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--trait);
+  padding: 0.4rem 0;
+}
+
+.seances-volume dd {
+  margin: 0;
+  font-weight: 750;
+}
+
+@media (max-width: 560px) {
+  .seances-liste li {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .seance-dose {
+    text-align: left;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+}
