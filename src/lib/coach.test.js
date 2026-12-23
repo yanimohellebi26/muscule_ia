@@ -1,4 +1,5 @@
 import { demanderAuCoach, expliquerLocalement, interpreterLocalement } from './coach';
+import { ALIMENTS } from './aliments';
 import { calculerCibles } from './nutrition';
 import { planifier } from './planificateur';
 import { recette } from './recettes';
@@ -17,6 +18,57 @@ test('exclusions', () => {
   expect(m('je ne veux plus de thon').exclure_aliments).toEqual(['thon']);
   expect(m('sans pommes de terre').exclure_aliments).toEqual(['pommes_de_terre']);
   expect(m('sans pomme').exclure_aliments).toEqual(['pomme']);
+});
+
+const avecAllergene = (a) => ALIMENTS.filter((x) => x.allergenes.includes(a)).map((x) => x.id).sort();
+const deCategorie = (...c) => ALIMENTS.filter((x) => c.includes(x.categorie)).map((x) => x.id).sort();
+const exclus = (t) => [...m(t).exclure_aliments].sort();
+
+test('allergies : tous les aliments qui contiennent l’allergène sont retirés', () => {
+  expect(exclus('je suis allergique au lait')).toEqual(avecAllergene('lait'));
+  expect(exclus('intolérant au lactose')).toEqual(avecAllergene('lait'));
+  expect(exclus('je suis cœliaque')).toEqual(avecAllergene('gluten'));
+  expect(exclus('allergique au lait mais pas aux œufs')).toEqual(avecAllergene('lait'));
+  expect(interpreterLocalement('je suis allergique au lait').explication).toMatch(/dans ton profil/);
+  expect(interpreterLocalement('Je ne suis pas allergique au lait').vide).toBe(true);
+  const inconnu = interpreterLocalement('je suis allergique au kiwi');
+  expect(inconnu.vide).toBe(true);
+  expect(inconnu.explication).toMatch(/pas reconnu cet allergène/);
+});
+
+test('régimes', () => {
+  const chair = deCategorie('viande', 'poisson');
+  expect(exclus('je suis végétarien')).toEqual(chair);
+  expect(exclus('pas de viande car je suis végétarien')).toEqual(chair);
+  expect(exclus('je suis végétarien sauf le thon')).toEqual(chair.filter((id) => id !== 'thon'));
+  expect(exclus('je suis vegan')).toEqual([...new Set([...chair, ...avecAllergene('lait'), 'oeufs', 'miel'])].sort());
+  expect(exclus('je mange halal')).toEqual(['jambon']);
+  expect(interpreterLocalement('je ne suis plus végétarien').vide).toBe(true);
+  const envie = m('deux repas végétariens par semaine');
+  expect(envie.exclure_aliments).toEqual([]);
+  expect(envie.favoriser_recettes).toContain('dahl_lentilles');
+});
+
+test('négations et réductions', () => {
+  expect(exclus('stop au poulet')).toEqual(['poulet_filet']);
+  expect(exclus('Pas de viande sauf le poulet')).toEqual(deCategorie('viande').filter((id) => id !== 'poulet_filet'));
+  expect(exclus('je mange de tout sauf du poisson')).toEqual(deCategorie('poisson'));
+  expect(exclus('je n’aime pas le poulet et les sardines')).toEqual(['poulet_filet', 'sardines']);
+  const contraste = m('je veux pas de poulet et du thon');
+  expect(contraste.exclure_aliments).toEqual(['poulet_filet']);
+  expect(contraste.favoriser_recettes).toEqual(['pates_thon']);
+  expect(m('moins de 30 € et du poulet').favoriser_recettes).not.toContain('dahl_lentilles');
+});
+
+test.each(['moins de riz', 'pas trop de riz'])('« %s » : le riz revient moins souvent, sans disparaître des recettes permises', (phrase) => {
+  const x = m(phrase);
+  expect(x.exclure_aliments).toEqual([]);
+  const options = { cibles: calculerCibles(profilExemple), budget: 35, repas: 4 };
+  const repasAvecRiz = (autres) =>
+    [1, 2, 3, 4, 5]
+      .flatMap((graine) => planifier({ ...options, graine, ...autres }).jours.flatMap((j) => j.repas))
+      .filter((r) => recette(r.recetteId).ingredients.some((i) => i.aliment === 'riz_blanc')).length;
+  expect(repasAvecRiz({ favoriserRecettes: x.favoriser_recettes })).toBeLessThan(repasAvecRiz({}));
 });
 
 test('budget, dans les bornes du profil', () => {

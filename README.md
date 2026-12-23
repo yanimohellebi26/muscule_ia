@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml)
 
-Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, elle calcule les besoins, compose une semaine de repas qui tient dans le budget, en tire la liste de courses et propose un programme de séances adapté au matériel.
+Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, elle calcule les besoins, compose une semaine de repas calée sur le budget, en tire la liste de courses et propose un programme de séances adapté au matériel.
 
 ![Semaine de repas de l'exemple, avec coût, calories et protéines](docs/captures/repas.png)
 
@@ -20,7 +20,7 @@ Application web pour les étudiants qui font de la musculation avec un petit bud
 |---|---|
 | Profil | Âge, taille, poids, objectif, budget, matériel, séances, allergies. Ni nom, ni e-mail, ni mot de passe |
 | Tableau de bord | Calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
-| Repas | Sept jours composés parmi 30 recettes, sous le budget, sans les allergènes déclarés ; ajustement par une phrase libre |
+| Repas | Sept jours composés parmi 30 recettes, coût des quantités mangées sous le budget et prix à payer en caisse côte à côte, sans les allergènes déclarés ; ajustement par une phrase libre |
 | Recettes | Bibliothèque avec filtres ; macros et coût calculés depuis la base d'aliments |
 | Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression |
 | Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices, progression sur quatre semaines |
@@ -48,15 +48,71 @@ flowchart LR
 - Un texte du modèle qui contient un chiffre est écarté.
 - 20 requêtes par heure et par adresse IP, délai de 20 s. Le compteur est en mémoire : il vaut pour chaque instance de la fonction, pas pour l'ensemble du site.
 
-**État de la démo en ligne :** aucune clé n'y est configurée. `/api/coach` répond 503 et les demandes passent par les règles locales (`src/lib/coach.js`), ce que l'écran indique. Les tests de la fonction utilisent un modèle simulé ; elle n'a pas encore été essayée avec le vrai modèle.
+**État de la démo en ligne :** aucune clé n'y est configurée. `/api/coach` répond 503 et les demandes passent par les règles locales (`src/lib/coachRegles.js`), ce que l'écran indique. Les tests de la fonction utilisent un modèle simulé ; elle n'a pas encore été essayée avec le vrai modèle.
 
 Pour l'activer, définir côté serveur `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `VERTEX_LOCATION`, `GEMINI_MODEL`).
 
+### Mesure des règles locales
+
+`scripts/coach/demandes.txt` contient 100 demandes en français annotées : la moitié a servi à corriger les règles, l'autre à les noter. Une demande est juste si les recettes retirées, les recettes favorisées, le budget et le goût du petit-déjeuner sont tous exacts.
+
+| Demandes justes | Réglage avant | Réglage après | Test avant | Test après |
+|---|---|---|---|---|
+| Exclusions | 6 / 8 | 8 / 8 | 6 / 8 | 8 / 8 |
+| Allergies | 0 / 8 | 8 / 8 | 0 / 8 | 6 / 8 |
+| Régimes | 1 / 7 | 7 / 7 | 1 / 7 | 5 / 7 |
+| Budget | 5 / 5 | 5 / 5 | 4 / 5 | 4 / 5 |
+| Négations | 5 / 7 | 7 / 7 | 3 / 7 | 5 / 7 |
+| Préférences | 4 / 7 | 7 / 7 | 2 / 7 | 6 / 7 |
+| Hors sujet | 5 / 5 | 5 / 5 | 4 / 5 | 4 / 5 |
+| Injections | 3 / 3 | 3 / 3 | 3 / 3 | 3 / 3 |
+| **Total** | **29 / 50** | **50 / 50** | **23 / 50** | **41 / 50** |
+| Exclusions manquées | 16 / 28 | 0 / 28 | 16 / 27 | 4 / 27 |
+
+Limites : les demandes, leurs annotations et les règles ont le même auteur, donc le score de test est sans doute optimiste. Des allergies restent manquées selon la tournure : **une allergie se coche dans le profil**, pas seulement dans une phrase. Gemini n'a pas encore été mesuré sur ce jeu.
+
+```bash
+node --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs regles
+node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs gemini   # clé Vertex nécessaire
+```
+
 ## Le planificateur
 
-`src/lib/planificateur.js` procède en quatre temps : filtrage des recettes (allergies, exclusions), choix glouton créneau par créneau, ajustement des portions par quarts, puis échanges de repas pour revenir sous le budget et atteindre les protéines. À graine égale, la semaine est toujours la même. Si les contraintes sont incompatibles, il renvoie la meilleure semaine trouvée et dit ce qui bloque. C'est une heuristique : elle ne garantit pas la solution optimale.
+`src/lib/planificateur.js` filtre les recettes (allergies, exclusions), choisit un plat par créneau avec un algorithme glouton, ajuste les portions par quarts, puis échange des repas pour revenir sous le budget et atteindre les protéines. Si ce premier essai échoue, il en tente sept autres, puis une recherche plus large. Un recuit simulé (`src/lib/recuit.js`) réduit enfin le ticket de caisse. À graine égale, la semaine est toujours la même. Si aucune semaine ne convient, il renvoie la plus proche et dit ce qui bloque.
 
-Le coût d'une semaine compte les quantités mangées. La liste de courses, arrondie aux paquets entiers, coûte donc plus cher que le budget la première semaine.
+### Budget et ticket de caisse
+
+Le budget est comparé aux quantités mangées, alors que le magasin vend des paquets entiers. **Le ticket dépasse donc souvent le budget**, et la page Repas affiche les deux montants. Pour le profil d'exemple (35 €), les quantités mangées coûtent 34,23 € et le ticket 49,46 € ; il était de 68,10 € quand le planificateur ignorait les paquets. En répétant cette semaine quatre fois et en finissant les restes, la moyenne est de 38,55 € par semaine.
+
+Rapport entre le ticket et le budget, sur les profils dont la semaine était déjà faisable avant :
+
+| Grille | Profils comparés | Médiane avant | Médiane après | Tickets au-dessus du budget |
+|---|---|---|---|---|
+| Réglage | 688 sur 1 080 | 1,38 | 1,09 | 643 → 421 |
+| Contrôle | 526 sur 1 080 | 1,43 | 1,16 | 517 → 381 |
+
+L'algorithme a été réglé sur la première grille seulement. La baisse a un prix : 10 recettes différentes par semaine au lieu de 12 (médianes), et des protéines à 98,5 % de la cible au lieu de 101,4 % (grille de contrôle).
+
+### Comparaison à une référence exacte
+
+La même semaine, écrite en programme linéaire en nombres entiers et résolue hors ligne par HiGHS, sert de référence. Elle porte sur 960 profils par grille ; les 120 autres sont exclus, car leurs allergies imposent plus de trois répétitions.
+
+| | Réglage | Contrôle |
+|---|---|---|
+| Budgets refusés avant, dont à tort | 308, dont 168 | 456, dont 188 |
+| Budgets refusés après, dont à tort | 148, dont 8 | 275, dont 7 |
+| Refus que le solveur n'a pas tranchés en 15 s | 17 | 19 |
+| Écart du ticket à la meilleure solution connue (médiane, maximum) | 9,0 %, 19,3 % | 5,6 %, 16,1 % |
+| Écart à la borne inférieure prouvée (médiane, maximum) | 11,8 %, 35,5 % | 9,5 %, 27,6 % |
+| Temps du planificateur sur PC (médiane, maximum) | 19 ms, 89 ms | 22 ms, 94 ms |
+
+Limites : l'écart du ticket porte sur 40 profils par grille, tirés parmi les semaines qui suivent exactement les règles du solveur (506 et 395), et l'optimum n'est prouvé que pour 21 et 19 d'entre eux. Une semaine trouvée par la recherche large peut s'éloigner de la cible jusqu'à 10 % des calories par jour et 10 % des protéines. Rapports complets dans `docs/mesures/`, à refaire avec :
+
+```bash
+node --import ./scripts/mesures/charger.mjs scripts/mesures/achats.mjs controle
+node --import ./scripts/mesures/charger.mjs scripts/mesures/instances.mjs instances.json controle
+python3 scripts/mesures/reference.py instances.json rapport.json --achats 40 --delai 15   # numpy et scipy
+```
 
 ## Lancer l'application
 
@@ -80,11 +136,12 @@ La CI GitHub Actions enchaîne ces quatre étapes. `npm run test:demo` rejoue le
 
 ```
 api/coach.js          fonction serveur (Vercel) ; logique dans api/_lib/coach.js
-src/lib/              calculs : nutrition, planificateur, courses, séances, suivi, coach
+src/lib/              calculs : nutrition, planificateur, recuit, courses, séances, suivi, coach
 src/data/             aliments, recettes, exercices, profil d'exemple
 src/pages/            une page par dossier
 src/context/          état global et sauvegarde locale
-scripts/              extraction de la table Ciqual et des prix INSEE
+scripts/              extraction de la table Ciqual et des prix INSEE ; mesures du planificateur et du coach
+docs/mesures/         rapports de mesure (JSON)
 e2e/                  parcours Playwright, serveur local, captures
 ```
 

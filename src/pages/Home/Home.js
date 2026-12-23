@@ -14,7 +14,7 @@ const etapes = [
   },
   {
     titre: 'Ta semaine',
-    texte: 'Des repas d’étudiant qui tiennent dans ton budget, la liste de courses qui va avec et un programme adapté à ton matériel.',
+    texte: 'Des repas d’étudiant calés sur ton budget, la liste de courses avec le vrai total en caisse et un programme adapté à ton matériel.',
   },
   {
     titre: 'Tes ajustements',
@@ -35,7 +35,7 @@ function Home() {
     <div className="accueil">
       <section className="accueil-hero">
         <div className="accueil-texte">
-          <h1>Manger assez pour progresser, sans dépasser ton budget.</h1>
+          <h1>Manger assez pour progresser, avec un petit budget.</h1>
           <p className="accueil-chapo">
             NUTRI-MIND calcule tes besoins, compose une semaine de repas bon marché, sort la liste de
             courses et un programme de séances adapté à ton matériel.

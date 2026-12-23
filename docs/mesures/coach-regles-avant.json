@@ -1,0 +1,116 @@
+{
+  "voie": "regles",
+  "reglage": {
+    "justes": 29,
+    "total": 50,
+    "exclusions_attendues": 28,
+    "exclusions_manquees": 16,
+    "exclusions_en_trop": 3,
+    "reponses_avec_rejet": 0,
+    "erreurs": 0,
+    "ms_median": 0,
+    "ms_max": 0.8,
+    "categories": {
+      "exclusion": {
+        "justes": 6,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 0,
+        "total": 8
+      },
+      "regime": {
+        "justes": 1,
+        "total": 7
+      },
+      "budget": {
+        "justes": 5,
+        "total": 5
+      },
+      "negation": {
+        "justes": 5,
+        "total": 7
+      },
+      "preference": {
+        "justes": 4,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 5,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
+  "test": {
+    "justes": 23,
+    "total": 50,
+    "exclusions_attendues": 27,
+    "exclusions_manquees": 16,
+    "exclusions_en_trop": 3,
+    "reponses_avec_rejet": 0,
+    "erreurs": 0,
+    "ms_median": 0,
+    "ms_max": 0.3,
+    "categories": {
+      "exclusion": {
+        "justes": 6,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 0,
+        "total": 8
+      },
+      "regime": {
+        "justes": 1,
+        "total": 7
+      },
+      "budget": {
+        "justes": 4,
+        "total": 5
+      },
+      "negation": {
+        "justes": 3,
+        "total": 7
+      },
+      "preference": {
+        "justes": 2,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 4,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
+  "fautes_reglage": [
+    "stop au poulet",
+    "je mange de tout sauf du poisson",
+    "je suis allergique au lait",
+    "Je suis allergique aux œufs",
+    "intolérant au lactose",
+    "je suis coeliaque",
+    "J'ai une allergie aux arachides",
+    "allergie poisson",
+    "Je ne digère pas le gluten",
+    "je fais une allergie au soja et au gluten",
+    "je suis végétarien",
+    "je suis vegan",
+    "Je mange végétarien, avec un budget de 40 €",
+    "Je suis pescétarien",
+    "je mange halal",
+    "Régime sans gluten",
+    "je veux pas de poulet et du thon",
+    "Pas de viande sauf le poulet",
+    "moins de riz",
+    "pas trop de riz",
+    "Je préfère le salé le matin"
+  ]
+}

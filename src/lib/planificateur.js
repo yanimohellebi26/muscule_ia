@@ -1,4 +1,5 @@
 import { RECETTES, contientAliment, contientAllergene } from './recettes';
+import { chercherSousBudget, reduireAchats } from './recuit';
 
 // Planificateur de semaine, sans IA.
 //
@@ -12,12 +13,17 @@ import { RECETTES, contientAliment, contientAllergene } from './recettes';
 // 4. Réparations : tant que la semaine dépasse le budget, on remplace le repas dont l'échange fait
 //    gagner le plus d'argent ; tant que les protéines manquent, on fait l'échange qui en apporte le
 //    plus sans dépasser le budget. Puis on réajuste les portions.
-// 5. Si une contrainte reste impossible, le plan le plus proche est renvoyé avec un message clair.
+// 5. Paquets : à calories, protéines et budget tenus, on cherche la semaine dont les achats en paquets
+//    entiers coûtent le moins (src/lib/recuit.js). L'option paquets: false saute cette étape.
+// 6. Un échec du glouton ne prouve rien : avant de déclarer le budget trop bas, on essaie d'autres
+//    graines puis une recherche plus large (l'option insister: false garde le premier essai).
+// 7. Si une contrainte reste impossible, le plan le plus proche est renvoyé avec un message clair.
 
 export const MAX_REPETITIONS = 3;
 export const PORTION_MIN = 0.5;
 export const PORTION_MAX = 2.5;
 export const PAS_PORTION = 0.25;
+export const GRAINES_ESSAYEES = 8;
 export const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
 const CRENEAUX = {
@@ -85,7 +91,7 @@ export function recettesAutorisees(options) {
 
 // Réservoirs de recettes par ordre de préférence pour un type de créneau : quand le type voulu
 // est vide (allergies) ou épuisé (3 répétitions), on passe aux collations, puis aux plats.
-const ORDRE_REPLI = {
+export const ORDRE_REPLI = {
   plat: ['plat'],
   petit_dejeuner: ['petit_dejeuner', 'collation', 'plat'],
   collation: ['collation', 'petit_dejeuner', 'plat'],
@@ -147,8 +153,38 @@ function ajusterJour(repas, index, cible) {
   }
 }
 
+// Ce qui manque à une semaine pour tenir, en euros ou équivalent : sert à garder l'essai le plus proche.
+function manque(plan) {
+  return Math.max(0, plan.total.cout - plan.budget) + 0.15 * 7 * Math.max(0, 0.9 * plan.cibles.proteines - plan.moyenne.proteines);
+}
+
 export function planifier(options) {
-  const { cibles, budget, repas: nbRepas = 3, graine = 1, favoriserRecettes = [] } = options;
+  const { graine = 1, paquets = true, insister = true } = options;
+  let choix = { graine, etapes: [] };
+  let plan = composer(options, graine);
+  if (!plan.jours.length) return plan;
+  if (!plan.faisable && insister) {
+    for (let k = 1; k < GRAINES_ESSAYEES && !plan.faisable; k++) {
+      const autre = composer(options, graine + 1000 * k);
+      if (autre.faisable || manque(autre) < manque(plan) - 1e-9) {
+        plan = autre;
+        choix = { graine: graine + 1000 * k, etapes: [] };
+      }
+    }
+    if (!plan.faisable) {
+      const large = composer(options, choix.graine, [chercherSousBudget]);
+      if (large.faisable) {
+        plan = large;
+        choix.etapes = [chercherSousBudget];
+      }
+    }
+  }
+  return paquets ? composer(options, choix.graine, [...choix.etapes, reduireAchats]) : plan;
+}
+
+// Un essai du glouton pour une graine, suivi des étapes de recuit demandées.
+function composer(options, graine, etapes = []) {
+  const { cibles, budget, repas: nbRepas = 3, favoriserRecettes = [] } = options;
   const aleatoire = generateur(graine * 7919 + 17);
   const autorisees = recettesAutorisees(options);
   const index = new Map(RECETTES.map((r) => [r.id, r]));
@@ -346,6 +382,29 @@ export function planifier(options) {
     if (!meilleurs.length) break;
     appliquer(meilleurs[0]);
     if (!meilleurs[0].deplacement) ajusterTout();
+  }
+
+  // 5 et 6. Recuit
+  for (const etape of etapes) {
+    const semaine = etape({
+      creneaux: listeCreneaux,
+      jours: jours.map((j) => j.repas.map((x) => ({ r: index.get(x.recetteId), portions: x.portions }))),
+      recettes: autorisees,
+      cibles,
+      budget,
+      favoris: favoriserRecettes,
+      maxRepetitions: MAX_REPETITIONS,
+      portions: { pas: PAS_PORTION, arrondir: arrondiPortion },
+      aleatoire,
+    });
+    if (!semaine) continue;
+    for (const id of Object.keys(occurrences)) delete occurrences[id];
+    semaine.forEach((repas, ij) =>
+      repas.forEach(({ r, portions }, ir) => {
+        Object.assign(jours[ij].repas[ir], repasDe(r, portions));
+        occurrences[r.id] = (occurrences[r.id] ?? 0) + 1;
+      })
+    );
   }
 
   // Résultats
