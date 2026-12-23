@@ -3,10 +3,11 @@
 //   node --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs regles [rapport.json]
 // Gemini, avec la validation de api/_lib/coach.js (un appel par demande, clé lue dans .env, jamais affichée) :
 //   node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs gemini [rapport.json]
+// Les deux ensemble, comme sur le site : même commande avec « ensemble » au lieu de « gemini ».
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { ALIMENTS } from '../../src/lib/aliments.js';
-import { interpreterLocalement } from '../../src/lib/coach.js';
+import { completerParLesRegles, interpreterLocalement } from '../../src/lib/coach.js';
 import { RECETTES, contientAliment } from '../../src/lib/recettes.js';
 
 const LOTS = { r: 'reglage', t: 'test' };
@@ -95,11 +96,16 @@ function resume(lignes) {
 
 function choisirVoie(voie) {
   if (voie === 'regles') return interpreterLocalement;
-  if (voie !== 'gemini') throw new Error('Voie attendue : regles ou gemini.');
+  if (voie !== 'gemini' && voie !== 'ensemble') throw new Error('Voie attendue : regles, gemini ou ensemble.');
   const { configuration, traiter } = createRequire(import.meta.url)('../../api/_lib/coach.js');
   const config = configuration();
   if (!config) throw new Error('VERTEX_API_KEY et VERTEX_PROJECT sont nécessaires (fichier .env, ignoré par git).');
-  return (demande) => traiter({ action: 'modifier', demande }, config);
+  const demander = (demande) => traiter({ action: 'modifier', demande }, config);
+  if (voie === 'gemini') return demander;
+  return async (demande) => {
+    const r = await demander(demande);
+    return { ...r, modifications: completerParLesRegles(r.modifications, demande).modifications };
+  };
 }
 
 const voie = process.argv[2];

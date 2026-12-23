@@ -11,7 +11,7 @@ Web app for students who lift on a tight budget. From a profile (no account), it
 - Planner: deterministic greedy heuristic with repair steps, then simulated annealing to lower the checkout total (whole packs). Checked offline against an exact integer program (HiGHS): on a control grid of 960 profiles, wrongly refused budgets fell from 188 to 7.
 - The budget is compared with the food eaten; the checkout total, often higher, is shown next to it.
 - Free-text requests: a serverless function asks Gemini 3.5 Flash-Lite for structured edits, then validates them (known ids only, budget must appear in the request). No displayed number comes from the model.
-- The live demo has no API key: requests go through local rules, and the screen says so. The Gemini path is covered by tests with a simulated model only.
+- In the live demo Gemini reads the request, and local rules add any exclusion it missed. On 50 test requests, that leaves 1 missed exclusion out of 27, against 4 for the rules alone and 5 for Gemini alone. If the service is down, the rules work alone and the screen says so.
 - Data stays in the browser (localStorage). A visitor mode shows a full example without writing anything.
 
 ## Tech stack

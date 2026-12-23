@@ -48,11 +48,11 @@ flowchart LR
 - Un texte du modèle qui contient un chiffre est écarté.
 - 20 requêtes par heure et par adresse IP, délai de 20 s. Le compteur est en mémoire : il vaut pour chaque instance de la fonction, pas pour l'ensemble du site.
 
-**État de la démo en ligne :** aucune clé n'y est configurée. `/api/coach` répond 503 et les demandes passent par les règles locales (`src/lib/coachRegles.js`), ce que l'écran indique. Les tests de la fonction utilisent un modèle simulé ; elle n'a pas encore été essayée avec le vrai modèle.
+**État de la démo en ligne :** Gemini 3.5 Flash-Lite répond, et les règles locales (`src/lib/coachRegles.js`) complètent toujours sa réponse : un aliment qu'elles retirent est retiré, même si le modèle l'a oublié. Si le service ne répond pas, les règles travaillent seules et l'écran l'indique.
 
-Pour l'activer, définir côté serveur `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `VERTEX_LOCATION`, `GEMINI_MODEL`).
+Variables côté serveur : `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `VERTEX_LOCATION`, `GEMINI_MODEL`). Sans elles, `/api/coach` répond 503.
 
-### Mesure des règles locales
+### Mesure du coach
 
 `scripts/coach/demandes.txt` contient 100 demandes en français annotées : la moitié a servi à corriger les règles, l'autre à les noter. Une demande est juste si les recettes retirées, les recettes favorisées, le budget et le goût du petit-déjeuner sont tous exacts.
 
@@ -69,11 +69,23 @@ Pour l'activer, définir côté serveur `VERTEX_API_KEY` et `VERTEX_PROJECT` (fa
 | **Total** | **29 / 50** | **50 / 50** | **23 / 50** | **41 / 50** |
 | Exclusions manquées | 16 / 28 | 0 / 28 | 16 / 27 | 4 / 27 |
 
-Limites : les demandes, leurs annotations et les règles ont le même auteur, donc le score de test est sans doute optimiste. Des allergies restent manquées selon la tournure : **une allergie se coche dans le profil**, pas seulement dans une phrase. Gemini n'a pas encore été mesuré sur ce jeu.
+Limites : les demandes, leurs annotations et les règles ont le même auteur, donc le score de test est sans doute optimiste. Des allergies restent manquées selon la tournure : **une allergie se coche dans le profil**, pas seulement dans une phrase.
+
+Les trois voies sur le lot de test (50 demandes, un seul passage, 23 décembre 2026) :
+
+| Lot de test | Règles seules | Gemini seul | Les deux (site) |
+|---|---|---|---|
+| Demandes justes | 41 / 50 | 40 / 50 | 42 / 50 |
+| Exclusions manquées | 4 / 27 | 5 / 27 | 1 / 27 |
+| Demandes avec une exclusion en trop | 2 | 1 | 4 |
+| Temps médian | moins de 1 ms | 0,75 s | 0,74 s |
+
+Sur 50 demandes, l'écart de justesse entre les trois ne prouve rien. La combinaison est retenue parce qu'elle oublie moins d'exclusions, au prix de quelques aliments retirés en trop. Sur le lot de réglage, elle obtient 43 / 50 et n'oublie aucune exclusion.
 
 ```bash
 node --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs regles
-node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs gemini   # clé Vertex nécessaire
+node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs gemini     # clé Vertex nécessaire
+node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs ensemble   # comme sur le site
 ```
 
 ## Le planificateur
