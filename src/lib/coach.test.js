@@ -103,6 +103,23 @@ test('service disponible : la réponse du serveur est utilisée', async () => {
   expect(await demanderAuCoach('sans colin')).toEqual({ modifications, vide: false, explication: 'Sans colin.', source: 'gemini' });
 });
 
+test('une allergie oubliée par Gemini est retirée par les règles', async () => {
+  const oubli = { exclure_recettes: [], exclure_aliments: [], favoriser_recettes: [], budget_semaine: null, saveur_petit_dejeuner: null };
+  global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ modifications: oubli, explication: 'Compris.' }) }));
+  const r = await demanderAuCoach('je suis allergique au lait');
+  expect(r.modifications.exclure_aliments).toEqual(m('je suis allergique au lait').exclure_aliments);
+  expect(r.modifications.exclure_aliments.length).toBeGreaterThan(0);
+  expect(r.vide).toBe(false);
+  expect(r.explication).toMatch(/Retiré en plus par les règles/);
+  expect(r.explication).toMatch(/Coche aussi cette allergie/);
+});
+
+test('une recette favorisée par Gemini mais interdite par les règles n’est pas gardée', async () => {
+  const modifications = { ...m('x'), favoriser_recettes: ['dahl_lentilles'] };
+  global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ modifications, explication: 'Compris.' }) }));
+  expect((await demanderAuCoach('sans lentilles')).modifications.favoriser_recettes).toEqual([]);
+});
+
 test('explication locale du plan, avec les chiffres calculés', () => {
   const plan = planifier({ cibles: calculerCibles(profilExemple), budget: 35, repas: 4, graine: 1 });
   const texte = expliquerLocalement(plan, (id) => recette(id).nom);

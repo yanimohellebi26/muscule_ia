@@ -1,0 +1,102 @@
+{
+  "voie": "ensemble",
+  "reglage": {
+    "justes": 43,
+    "total": 50,
+    "exclusions_attendues": 28,
+    "exclusions_manquees": 0,
+    "exclusions_en_trop": 5,
+    "reponses_avec_rejet": 1,
+    "erreurs": 0,
+    "ms_median": 772.7,
+    "ms_max": 2424.3,
+    "categories": {
+      "exclusion": {
+        "justes": 8,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 6,
+        "total": 8
+      },
+      "regime": {
+        "justes": 7,
+        "total": 7
+      },
+      "budget": {
+        "justes": 5,
+        "total": 5
+      },
+      "negation": {
+        "justes": 6,
+        "total": 7
+      },
+      "preference": {
+        "justes": 3,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 5,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
+  "test": {
+    "justes": 42,
+    "total": 50,
+    "exclusions_attendues": 27,
+    "exclusions_manquees": 1,
+    "exclusions_en_trop": 4,
+    "reponses_avec_rejet": 1,
+    "erreurs": 0,
+    "ms_median": 744,
+    "ms_max": 1596.1,
+    "categories": {
+      "exclusion": {
+        "justes": 8,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 6,
+        "total": 8
+      },
+      "regime": {
+        "justes": 6,
+        "total": 7
+      },
+      "budget": {
+        "justes": 5,
+        "total": 5
+      },
+      "negation": {
+        "justes": 4,
+        "total": 7
+      },
+      "preference": {
+        "justes": 5,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 5,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
+  "fautes_reglage": [
+    "je suis coeliaque",
+    "Je ne digère pas le gluten",
+    "je veux pas de poulet et du thon",
+    "moins de riz",
+    "pas trop de riz",
+    "Pas de petit-déjeuner sucré",
+    "Davantage de plats végétariens"
+  ]
+}

@@ -1,5 +1,7 @@
+import { ALIMENTS } from './aliments';
 import { estVide, interpreterLocalement } from './coachRegles';
 import { euros } from './format';
+import { RECETTES, contientAliment } from './recettes';
 
 // Coach côté navigateur : appelle /api/coach (Gemini) et, si le service ne répond pas,
 // interprète la demande avec les règles de coachRegles.js. Les deux voies rendent le même format.
@@ -27,15 +29,37 @@ async function appelerApi(corps) {
   }
 }
 
+// Gemini oublie parfois une allergie ou un régime que les règles reconnaissent : ce que les règles
+// retirent s'ajoute toujours à sa réponse. L'inverse n'est pas vrai, elles ne lui enlèvent rien.
+export function completerParLesRegles(modifications, demande) {
+  const regles = interpreterLocalement(demande);
+  const ajoutes = regles.modifications.exclure_aliments.filter((id) => !modifications.exclure_aliments.includes(id));
+  if (!ajoutes.length) return { modifications, ajoutes };
+  const exclure = [...modifications.exclure_aliments, ...ajoutes];
+  return {
+    modifications: {
+      ...modifications,
+      exclure_aliments: exclure,
+      favoriser_recettes: modifications.favoriser_recettes.filter(
+        (id) => !contientAliment(RECETTES.find((r) => r.id === id), exclure)
+      ),
+    },
+    ajoutes,
+  };
+}
+
 export async function demanderAuCoach(demande) {
   const r = await appelerApi({ action: 'modifier', demande });
   if (r?.modifications) {
-    return {
-      modifications: r.modifications,
-      vide: estVide(r.modifications),
-      explication: r.explication || 'Ta demande est prise en compte.',
-      source: 'gemini',
-    };
+    const { modifications, ajoutes } = completerParLesRegles(r.modifications, demande);
+    const phrases = [r.explication || 'Ta demande est prise en compte.'];
+    if (ajoutes.length) {
+      phrases.push(`Retiré en plus par les règles : ${ajoutes.map((id) => ALIMENTS.find((a) => a.id === id).nom).join(', ')}.`);
+    }
+    if (/allerg|intol[ée]ran|c(?:œ|oe)liaque/i.test(demande)) {
+      phrases.push('Coche aussi cette allergie dans ton profil et lis les étiquettes.');
+    }
+    return { modifications, vide: estVide(modifications), explication: phrases.join(' '), source: 'gemini' };
   }
   return interpreterLocalement(demande);
 }
