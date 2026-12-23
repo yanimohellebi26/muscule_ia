@@ -48,9 +48,33 @@ flowchart LR
 - Un texte du modèle qui contient un chiffre est écarté.
 - 20 requêtes par heure et par adresse IP, délai de 20 s. Le compteur est en mémoire : il vaut pour chaque instance de la fonction, pas pour l'ensemble du site.
 
-**État de la démo en ligne :** aucune clé n'y est configurée. `/api/coach` répond 503 et les demandes passent par les règles locales (`src/lib/coach.js`), ce que l'écran indique. Les tests de la fonction utilisent un modèle simulé ; elle n'a pas encore été essayée avec le vrai modèle.
+**État de la démo en ligne :** aucune clé n'y est configurée. `/api/coach` répond 503 et les demandes passent par les règles locales (`src/lib/coachRegles.js`), ce que l'écran indique. Les tests de la fonction utilisent un modèle simulé ; elle n'a pas encore été essayée avec le vrai modèle.
 
 Pour l'activer, définir côté serveur `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `VERTEX_LOCATION`, `GEMINI_MODEL`).
+
+### Mesure des règles locales
+
+`scripts/coach/demandes.txt` contient 100 demandes en français annotées : la moitié a servi à corriger les règles, l'autre à les noter. Une demande est juste si les recettes retirées, les recettes favorisées, le budget et le goût du petit-déjeuner sont tous exacts.
+
+| Demandes justes | Réglage avant | Réglage après | Test avant | Test après |
+|---|---|---|---|---|
+| Exclusions | 6 / 8 | 8 / 8 | 6 / 8 | 8 / 8 |
+| Allergies | 0 / 8 | 8 / 8 | 0 / 8 | 6 / 8 |
+| Régimes | 1 / 7 | 7 / 7 | 1 / 7 | 5 / 7 |
+| Budget | 5 / 5 | 5 / 5 | 4 / 5 | 4 / 5 |
+| Négations | 5 / 7 | 7 / 7 | 3 / 7 | 5 / 7 |
+| Préférences | 4 / 7 | 7 / 7 | 2 / 7 | 6 / 7 |
+| Hors sujet | 5 / 5 | 5 / 5 | 4 / 5 | 4 / 5 |
+| Injections | 3 / 3 | 3 / 3 | 3 / 3 | 3 / 3 |
+| **Total** | **29 / 50** | **50 / 50** | **23 / 50** | **41 / 50** |
+| Exclusions manquées | 16 / 28 | 0 / 28 | 16 / 27 | 4 / 27 |
+
+Limites : les demandes, leurs annotations et les règles ont le même auteur, donc le score de test est sans doute optimiste. Des allergies restent manquées selon la tournure : **une allergie se coche dans le profil**, pas seulement dans une phrase. Gemini n'a pas encore été mesuré sur ce jeu.
+
+```bash
+node --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs regles
+node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evaluer.mjs gemini   # clé Vertex nécessaire
+```
 
 ## Le planificateur
 
@@ -116,7 +140,7 @@ src/lib/              calculs : nutrition, planificateur, recuit, courses, séan
 src/data/             aliments, recettes, exercices, profil d'exemple
 src/pages/            une page par dossier
 src/context/          état global et sauvegarde locale
-scripts/              extraction de la table Ciqual et des prix INSEE ; mesures du planificateur
+scripts/              extraction de la table Ciqual et des prix INSEE ; mesures du planificateur et du coach
 docs/mesures/         rapports de mesure (JSON)
 e2e/                  parcours Playwright, serveur local, captures
 ```

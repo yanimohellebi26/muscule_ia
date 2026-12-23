@@ -16,7 +16,8 @@ registerHooks({
     return suite(cible, contexte);
   },
   load(url, contexte, suite) {
-    if (!url.startsWith(racine)) return suite(url, contexte);
+    // api/ lit les mêmes JSON par require : Node sait déjà le faire.
+    if (!url.startsWith(racine) || contexte.conditions?.includes('require')) return suite(url, contexte);
     const source = readFileSync(new URL(url), 'utf8');
     return {
       format: 'module',
