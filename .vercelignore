@@ -1,0 +1,6 @@
+.env
+.env.*
+.travail
+.telechargements
+test-results
+playwright-report

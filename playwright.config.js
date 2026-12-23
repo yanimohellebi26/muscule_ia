@@ -11,6 +11,6 @@ module.exports = defineConfig({
   webServer: enLigne ? undefined : { command: 'node e2e/serveur.mjs 5055', url: 'http://127.0.0.1:5055' },
   projects: [
     { name: 'ordinateur', use: { viewport: { width: 1280, height: 860 } } },
-    { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome' } },
+    { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, channel: 'chrome' } },
   ],
 });

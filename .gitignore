@@ -28,6 +28,9 @@ yarn-error.log*
 .telechargements/
 __pycache__/
 
+# Captures et clips de travail
+/.travail/
+
 # Playwright
 /test-results/
 /playwright-report/

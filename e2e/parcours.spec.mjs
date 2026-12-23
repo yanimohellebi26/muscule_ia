@@ -15,7 +15,8 @@ test.beforeEach(({ page }) => {
 test.afterEach(() => expect(erreurs).toEqual([]));
 
 async function sansDebordement(page) {
-  const trop = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  // clientWidth et non innerWidth : sur mobile, innerWidth s'élargit avec le contenu et cache le débordement.
+  const trop = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(trop).toBeLessThanOrEqual(0);
 }
 
