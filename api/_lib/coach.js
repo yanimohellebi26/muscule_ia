@@ -194,16 +194,28 @@ async function traiter(corps, config, options) {
   throw new ErreurCoach(400, 'action_inconnue');
 }
 
-/* Fenêtre glissante en mémoire : la limite vaut pour chaque instance de la fonction. */
-function creerLimiteur({ max = 20, fenetre = 3600000, maintenant = Date.now } = {}) {
+/*
+ * Deux limites en mémoire, valables pour chaque instance de la fonction : par adresse (fenêtre
+ * glissante d'une heure) et pour tout le monde (par jour UTC), afin de borner la facture.
+ */
+function creerLimiteur({ max = 20, fenetre = 3600000, maxJour = 300, maintenant = Date.now } = {}) {
+  const JOUR = 86400000;
   const passages = new Map();
+  let jour = null;
+  let total = 0;
   return (ip) => {
     const t = maintenant();
+    if (Math.floor(t / JOUR) !== jour) {
+      jour = Math.floor(t / JOUR);
+      total = 0;
+    }
+    if (total >= maxJour) return { ok: false, attente: Math.ceil(((jour + 1) * JOUR - t) / 1000) };
     if (passages.size > 5000) {
       for (const [k, v] of passages) if (t - v[v.length - 1] >= fenetre) passages.delete(k);
     }
     const recents = (passages.get(ip) || []).filter((x) => t - x < fenetre);
     if (recents.length >= max) return { ok: false, attente: Math.ceil((recents[0] + fenetre - t) / 1000) };
+    total += 1;
     recents.push(t);
     passages.set(ip, recents);
     return { ok: true };

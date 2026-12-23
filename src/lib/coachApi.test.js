@@ -122,3 +122,13 @@ test('limite : 20 requêtes par heure et par adresse', async () => {
   t = 3600000;
   expect(limiteur('a').ok).toBe(true);
 });
+
+test('plafond quotidien, toutes adresses confondues, remis à zéro le lendemain', () => {
+  let t = 0;
+  const limiteur = creerLimiteur({ maxJour: 3, maintenant: () => t });
+  for (const ip of ['a', 'b', 'c']) expect(limiteur(ip).ok).toBe(true);
+  t = 86400000 - 60000;
+  expect(limiteur('d')).toEqual({ ok: false, attente: 60 });
+  t = 86400000;
+  expect(limiteur('d').ok).toBe(true);
+});

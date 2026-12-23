@@ -46,7 +46,7 @@ flowchart LR
 - Un identifiant de recette ou d'aliment absent de la base est rejeté.
 - Un budget n'est accepté que s'il figure dans la phrase de l'utilisateur et se situe entre 15 et 150 €.
 - Un texte du modèle qui contient un chiffre est écarté.
-- 20 requêtes par heure et par adresse IP, délai de 20 s. Le compteur est en mémoire : il vaut pour chaque instance de la fonction, pas pour l'ensemble du site.
+- 20 requêtes par heure et par adresse IP, 300 par jour au total, délai de 20 s. Les compteurs sont en mémoire : ils valent pour chaque instance de la fonction, pas pour l'ensemble du site. Au-delà, les règles locales prennent le relais.
 
 **État de la démo en ligne :** Gemini 3.5 Flash-Lite répond, et les règles locales (`src/lib/coachRegles.js`) complètent toujours sa réponse : un aliment qu'elles retirent est retiré, même si le modèle l'a oublié. Si le service ne répond pas, les règles travaillent seules et l'écran l'indique.
 

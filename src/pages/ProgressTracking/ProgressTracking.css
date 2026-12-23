@@ -65,7 +65,9 @@
   margin: 0.75rem 0 0;
 }
 
+/* position : le titre caché de la dernière colonne est en absolu, sans repère ici il élargit la page. */
 .suivi-tableau {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -103,5 +105,31 @@
 
   .suivi-champs .bouton {
     margin-top: 0;
+  }
+}
+
+/* Sur téléphone, le tableau tient en entier : colonnes resserrées, en-têtes sur deux lignes. */
+@media (max-width: 480px) {
+  .suivi-tableau table {
+    font-size: 0.88rem;
+  }
+
+  .suivi-tableau th,
+  .suivi-tableau td {
+    padding-right: 0.5rem;
+  }
+
+  .suivi-tableau th:last-child,
+  .suivi-tableau td:last-child {
+    padding-right: 0;
+  }
+
+  .suivi-tableau thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  .suivi-tableau button {
+    font-size: 0.85rem;
   }
 }
