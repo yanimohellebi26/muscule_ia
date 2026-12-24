@@ -71,3 +71,18 @@ test('une demande au coach recalcule la semaine, sans service IA', async () => {
   await u.click(screen.getByRole('button', { name: /annuler tous les ajustements/i }));
   expect(JSON.parse(localStorage.getItem(CLE_STOCKAGE)).coach.exclureAliments).toEqual([]);
 });
+
+test('un plat ouvre sa recette sous l’étagère, puis la referme en rendant le focus', async () => {
+  const u = userEvent.setup();
+  rendre({ profil: profilExemple, graine: 1 });
+  const lundi = within(screen.getByRole('region', { name: 'Lundi' }));
+  const plat = lundi.getByRole('button', { name: /pancakes à la banane/i });
+  expect(plat).toHaveAttribute('aria-expanded', 'false');
+  await u.click(plat);
+  expect(plat).toHaveAttribute('aria-expanded', 'true');
+  expect(lundi.getByRole('heading', { name: 'Ingrédients' })).toBeInTheDocument();
+  expect(lundi.getByText('Farine de blé T65')).toBeInTheDocument();
+  await u.click(lundi.getByRole('button', { name: 'Fermer la recette' }));
+  expect(lundi.queryByRole('heading', { name: 'Ingrédients' })).not.toBeInTheDocument();
+  expect(plat).toHaveFocus();
+});

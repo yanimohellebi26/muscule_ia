@@ -76,18 +76,17 @@ function Coach({ plan }) {
             {occupe ? 'En cours…' : 'Appliquer'}
           </button>
         </div>
+        <div className="coach-exemples" role="group" aria-label="Exemples de demandes">
+          {EXEMPLES.map((x) => (
+            <button key={x} type="button" onClick={() => setDemande(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
         <p id="coach-aide" className="note">
           Ta phrase est envoyée au serveur du site, puis à Gemini si le service est actif. N’y mets rien de personnel.
         </p>
       </form>
-      <div className="coach-exemples">
-        {EXEMPLES.map((x) => (
-          <button key={x} type="button" onClick={() => setDemande(x)}>
-            {x}
-          </button>
-        ))}
-      </div>
-
       <div role="status">
         {retour && (
           <div className="info coach-retour">

@@ -1,7 +1,7 @@
 // Formats d'affichage en français.
 
 export function euros(x) {
-  return `${x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  return `${x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
 }
 
 export function entier(x) {

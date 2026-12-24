@@ -11,9 +11,9 @@ const principaux = [
   { to: '/suivi', libelle: 'Suivi', icone: 'suivi' },
 ];
 const autres = [
-  { to: '/recettes', libelle: 'Recettes' },
-  { to: '/tableau', libelle: 'Tableau de bord' },
-  { to: '/profil', libelle: 'Profil' },
+  { to: '/recettes', libelle: 'Recettes', aide: 'Trente plats, leur prix et leur préparation' },
+  { to: '/tableau', libelle: 'Tableau de bord', aide: 'Le menu du jour, tes cibles, la prochaine séance' },
+  { to: '/profil', libelle: 'Profil', aide: 'Poids, budget, matériel, allergies' },
 ];
 
 const actif = ({ isActive }) => (isActive ? 'actif' : undefined);
@@ -74,6 +74,9 @@ function Navigation() {
           <li key={l.to}>
             <NavLink to={l.to} className={actif} onClick={() => setOuvert(false)}>
               {l.libelle}
+              <span className="navigation-aide" aria-hidden="true">
+                {l.aide}
+              </span>
             </NavLink>
           </li>
         ))}
@@ -82,9 +85,11 @@ function Navigation() {
   );
 }
 
+// Façade verte dans l'application, en-tête clair au-dessus de la photo de l'accueil.
 function Header() {
+  const { pathname } = useLocation();
   return (
-    <header className="entete">
+    <header className={`entete${pathname === '/' ? '' : ' entete-app'}`}>
       <div className="entete-interieur">
         <Link to="/" className="marque" aria-label="NUTRI-MIND, accueil">
           NUTRI-MIND

@@ -1,27 +1,48 @@
-.courses-actions {
-  margin-bottom: 1.5rem;
-}
-
 .courses-corps {
   display: grid;
-  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
-  gap: 1.5rem 4rem;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
   align-items: start;
 }
 
-.courses-notes {
-  max-width: 26rem;
+.courses-rayon {
   position: sticky;
-  top: 100px;
+  top: 84px;
 }
 
-@media (max-width: 820px) {
+.courses-notes {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+}
+
+.courses-notes p {
+  margin-bottom: 0.6em;
+}
+
+/* Écran étroit : le rayon d'abord, puis le ticket ; le tapis reste collé au-dessus du menu. */
+@media (max-width: 899px) {
   .courses-corps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .courses-rayon {
+    display: contents;
+  }
+
+  .courses .gondole {
+    order: -1;
   }
 
   .courses-corps .ticket {
     justify-self: center;
+  }
+
+  .courses .tapis {
+    position: sticky;
+    bottom: calc(61px + env(safe-area-inset-bottom));
+    z-index: 4;
+    margin: 0 -1.25rem;
+    border-radius: 0;
   }
 }
 
@@ -31,7 +52,6 @@
   }
 
   .courses .page-entete,
-  .courses-actions,
   .courses-notes .note,
   .bandeau-exemple {
     display: none !important;

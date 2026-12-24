@@ -5,7 +5,8 @@ import { sommeCochee } from '../../../hooks/useDonnees';
 import './Ticket.css';
 
 // La liste de courses sous la forme d'un ticket de caisse : on raye un article en le mettant au panier.
-function Ticket({ liste, coches, onCocher, niveau = 2, court = false }) {
+// prefixe donne un id à chaque case, pour qu'un dessin ailleurs dans la page puisse la cocher.
+function Ticket({ liste, coches, onCocher, niveau = 2, court = false, prefixe }) {
   const Titre = `h${niveau}`;
   const nbCoches = liste.rayons.reduce((n, r) => n + r.articles.filter((a) => coches[a.id]).length, 0);
   const depasse = liste.ecart > 0.005;
@@ -24,7 +25,12 @@ function Ticket({ liste, coches, onCocher, niveau = 2, court = false }) {
               return (
                 <li key={a.id} className={coche ? 'coche' : undefined}>
                   <label>
-                    <input type="checkbox" checked={coche} onChange={() => onCocher(a.id)} />
+                    <input
+                      type="checkbox"
+                      id={prefixe ? `${prefixe}${a.id}` : undefined}
+                      checked={coche}
+                      onChange={() => onCocher(a.id)}
+                    />
                     <span className="ticket-article">
                       <span className="ticket-nom">{a.nom}</span>
                       {!court && <span className="ticket-quantite">{libelleQuantite(a)}</span>}

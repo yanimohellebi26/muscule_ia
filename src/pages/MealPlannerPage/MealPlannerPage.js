@@ -2,13 +2,12 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
-import { DetailRecette } from '../../components/specific/Recette/Recette';
+import Etagere from '../../components/specific/Etagere/Etagere';
 import Coach from '../../components/specific/Coach/Coach';
 import { ResumeSemaine, SEMAINES, TicketEtBudget } from '../../components/specific/Budget/Budget';
 import { usePlan } from '../../hooks/useDonnees';
 import { achatsSuccessifs } from '../../lib/courses';
-import { recette } from '../../lib/recettes';
-import { decimal, entier, euros } from '../../lib/format';
+import { entier, euros } from '../../lib/format';
 import './MealPlannerPage.css';
 
 function ecartPourcent(kcal, cible) {
@@ -24,20 +23,17 @@ function MealPlannerPage() {
 
   return (
     <div className="page repas">
-      <div className="page-entete">
-        <h1>Repas de la semaine</h1>
-        <p>
-          Sept jours de {etat.profil.repas} repas calés sur tes cibles et ton budget. Une recette revient au plus trois
-          fois ; ouvre un plat pour voir ses ingrédients et sa préparation.
-        </p>
+      <div className="page-entete page-entete-actions">
+        <div>
+          <h1>Repas de la semaine</h1>
+          <p>
+            {etat.profil.repas} repas par jour, calés sur tes cibles et ton budget. Choisis un plat pour voir sa recette.
+          </p>
+        </div>
+        <button type="button" className="bouton" onClick={() => envoyer({ type: 'plan/autreSemaine' })}>
+          Proposer une autre semaine
+        </button>
       </div>
-
-      {achats && (
-        <>
-          <ResumeSemaine plan={plan} achats={achats} />
-          <TicketEtBudget plan={plan} achats={achats} />
-        </>
-      )}
 
       {plan.avertissements.length > 0 && (
         <div className="alerte repas-alertes" role="status">
@@ -47,58 +43,52 @@ function MealPlannerPage() {
         </div>
       )}
 
-      <Coach plan={plan} />
-
-      <div className="boutons repas-actions">
-        <button type="button" className="bouton bouton-second" onClick={() => envoyer({ type: 'plan/autreSemaine' })}>
-          Proposer une autre semaine
-        </button>
-        <Link to="/courses" className="bouton bouton-second">
-          Voir la liste de courses
-        </Link>
-      </div>
-
-      <div className="semaine">
+      <nav className="repas-raccourcis" aria-label="Dans cette page">
         {plan.jours.map((j) => (
-          <section key={j.nom} className="jour" aria-labelledby={`jour-${j.nom}`}>
-            <header className="jour-entete">
-              <h2 id={`jour-${j.nom}`}>{j.nom}</h2>
-              <p className="chiffres">
-                {entier(j.total.kcal)} kcal ({ecartPourcent(j.total.kcal, plan.cibles.calories)}),{' '}
-                {entier(j.total.proteines)} g de protéines, <span className="prix">{euros(j.total.cout)}</span>
-              </p>
-            </header>
-            <ul className="jour-repas">
-              {j.repas.map((x) => {
-                const r = recette(x.recetteId);
-                return (
-                  <li key={x.creneau}>
-                    <details>
-                      <summary>
-                        <span className="jour-creneau">{x.creneau}</span>
-                        <span className="jour-plat">
-                          {r.nom}
-                          {x.portions !== 1 && <span className="jour-portions"> × {decimal(x.portions, 2)}</span>}
-                        </span>
-                        <span className="jour-chiffres chiffres">
-                          {entier(x.kcal)} kcal, {entier(x.proteines)} g de protéines
-                        </span>
-                        <span className="prix">{euros(x.cout)}</span>
-                      </summary>
-                      <DetailRecette r={r} portions={x.portions} />
-                    </details>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          <a key={j.nom} href={`#jour-${j.nom}`} aria-label={j.nom}>
+            {j.nom.slice(0, 3)}
+          </a>
         ))}
-      </div>
+        <a href="#titre-coach">Ajuster</a>
+      </nav>
 
-      <p className="note">
-        Le coût de chaque repas et de chaque jour compte les quantités mangées. Le total à payer, paquets entiers
-        compris, est détaillé dans la liste de courses.
-      </p>
+      <div className="repas-corps">
+        <div className="semaine">
+          {plan.jours.map((j) => (
+            <section key={j.nom} className="jour" aria-labelledby={`jour-${j.nom}`}>
+              <header className="jour-entete">
+                <h2 id={`jour-${j.nom}`}>{j.nom}</h2>
+                <p className="chiffres">
+                  <strong>{euros(j.total.cout)}</strong> pour {entier(j.total.kcal)} kcal (
+                  {ecartPourcent(j.total.kcal, plan.cibles.calories)}) et {entier(j.total.proteines)} g de protéines
+                </p>
+              </header>
+              <Etagere
+                key={etat.graine}
+                className={`etagere-jour etagere-jour-${j.repas.length}`}
+                articles={j.repas.map((x) => ({ ...x, cle: x.creneau }))}
+              />
+            </section>
+          ))}
+          {plan.jours.length > 0 && (
+            <p className="note">
+              Le prix d’un repas compte les quantités mangées. Une recette revient au plus trois fois dans la semaine.
+            </p>
+          )}
+        </div>
+
+        <aside className="repas-cote" aria-label="Budget et réglages de la semaine">
+          {achats && (
+            <section className="repas-budget" aria-labelledby="titre-budget">
+              <h2 id="titre-budget">Le ticket</h2>
+              <ResumeSemaine plan={plan} achats={achats} />
+              <TicketEtBudget plan={plan} achats={achats} />
+              <Link to="/courses">Voir la liste de courses</Link>
+            </section>
+          )}
+          <Coach plan={plan} />
+        </aside>
+      </div>
     </div>
   );
 }

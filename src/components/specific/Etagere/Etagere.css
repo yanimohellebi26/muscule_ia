@@ -1,0 +1,190 @@
+/* grid-auto-flow: dense laisse la fiche ouverte passer sous la rangée entière sans y creuser de trou. */
+.etagere {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes, auto-fill), minmax(var(--largeur-case, 0px), 1fr));
+  grid-auto-flow: dense;
+  background: var(--mur);
+}
+
+.etagere-case {
+  display: flex;
+  min-width: 0;
+}
+
+.etagere-case > button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.etagere-case > button:focus-visible {
+  outline-offset: -3px;
+}
+
+.etagere-mur {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 1.1rem 0.9rem 0;
+}
+
+.etagere-mur .plat {
+  width: min(100%, var(--taille-plat, 172px));
+  margin-bottom: -3px;
+  transition: transform 0.18s ease-in;
+  transform-origin: 50% 100%;
+}
+
+.etagere-case > button:hover .plat,
+.etagere-case.ouverte .plat {
+  transform: translateY(-7px);
+}
+
+/* La réglette porte les plats ; l'étiquette y est accrochée et pend en dessous. */
+.etagere-reglette {
+  position: relative;
+  z-index: 1;
+  height: 15px;
+  background: var(--reglette);
+  border-top: 3px solid #7fb497;
+}
+
+.etagere-etiquette {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: -6px 0.45rem 0.9rem;
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  border-radius: 3px;
+  padding: 0.65rem 0.7rem 0.7rem;
+  line-height: 1.25;
+}
+
+.etagere-case.ouverte .etagere-etiquette {
+  outline: 3px solid var(--action);
+}
+
+.etagere-creneau {
+  font-size: 0.88rem;
+  color: var(--encre-douce);
+  margin-bottom: 0.1rem;
+}
+
+.jour-plat {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 0.65rem;
+}
+
+.etagere-case > button:hover .jour-plat {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.etagere-portions {
+  font-weight: 500;
+  color: var(--encre-douce);
+  white-space: nowrap;
+}
+
+.etagere-bas {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.etagere-chiffres {
+  font-size: 0.86rem;
+  line-height: 1.25;
+  color: var(--encre-douce);
+}
+
+.prix-rayon {
+  flex: none;
+  display: inline-block;
+  background: var(--etiquette);
+  color: var(--encre);
+  border-radius: 2px;
+  padding: 0.12rem 0.4rem 0.16rem;
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.prix-rayon small {
+  font-size: 0.56em;
+  vertical-align: 0.55em;
+  letter-spacing: -0.01em;
+}
+
+.etagere-fiche {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  padding: 1.4rem 1.4rem 1.5rem;
+}
+
+@media (max-width: 560px) {
+  .etagere-mur {
+    padding: 0.9rem 0.5rem 0;
+  }
+
+  .etagere-etiquette {
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+    padding: 0.5rem 0.55rem 0.6rem;
+  }
+
+  .etagere-bas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .etagere-fiche {
+    padding: 1.1rem 0.9rem 1.2rem;
+  }
+}
+
+/* Une journée tient sur une étagère : autant de colonnes que de repas, deux sur téléphone. */
+.etagere-jour {
+  --colonnes: 4;
+}
+
+.etagere-jour-2 {
+  --colonnes: 2;
+}
+
+.etagere-jour-3,
+.etagere-jour-5,
+.etagere-jour-6 {
+  --colonnes: 3;
+}
+
+@media (max-width: 860px) {
+  .etagere-jour .etagere-bas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .etagere-jour {
+    --colonnes: 2;
+  }
+}

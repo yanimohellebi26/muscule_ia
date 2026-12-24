@@ -1,0 +1,275 @@
+.gondole {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  /* la réglette court jusqu'au bout, même sous une rangée incomplète */
+  background: linear-gradient(var(--mur) 92px, #7fb497 92px 95px, var(--reglette) 95px) 0 0 / 100% 120px;
+}
+
+.gondole label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.gondole .produit {
+  height: 92px;
+  width: 100%;
+  padding: 0.6rem 0.4rem 0;
+  box-sizing: border-box;
+  transition: transform 0.18s ease-in;
+  transform-origin: 50% 100%;
+}
+
+.gondole label:hover .produit {
+  transform: translateY(-5px);
+}
+
+/* L'article quitte le rayon ; il reste sa place, en creux. */
+.gondole .pris .produit {
+  animation: prendre 0.32s ease-in both;
+}
+
+.gondole .pris:hover .produit {
+  transform: none;
+}
+
+@keyframes prendre {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-12px) rotate(-4deg);
+    opacity: 1;
+  }
+  99% {
+    transform: translateY(34px) rotate(6deg);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 0.13;
+    filter: grayscale(1);
+  }
+}
+
+.gondole-prix {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--reglette);
+  border-top: 3px solid #7fb497;
+  font-size: 0.85rem;
+  font-weight: 750;
+  line-height: 1;
+  color: var(--encre);
+  z-index: 0;
+}
+
+.gondole-prix::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px 7px;
+  background: var(--etiquette);
+  border-radius: 2px;
+}
+
+.gondole .pris .gondole-prix::before {
+  background: #7fb497;
+}
+
+/* Le tapis : caoutchouc noir entre deux rails de métal. */
+.tapis {
+  --pas: 34px;
+  margin-top: 1.5rem;
+  background: var(--caoutchouc);
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tapis-bande {
+  position: relative;
+  height: 128px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 1rem 1rem;
+  border-top: 7px solid #8fa79b;
+  border-bottom: 7px solid #8fa79b;
+  overflow: hidden;
+}
+
+.tapis-lattes {
+  position: absolute;
+  inset: 0 calc(var(--pas) * -1) 0 0;
+  background: repeating-linear-gradient(to right, var(--caoutchouc-clair) 0 2px, transparent 2px var(--pas));
+  animation: rouler 0.45s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes rouler {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--pas) * -1));
+  }
+}
+
+.tapis-bande p {
+  position: relative;
+  align-self: center;
+  margin: 0;
+  color: var(--sur-sombre);
+}
+
+/* Les articles se serrent à mesure que le tapis se remplit. */
+.tapis-articles {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.tapis-articles > span {
+  flex: 0 1 70px;
+  min-width: 0;
+  animation: poser 0.42s 0.12s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+.tapis-articles > span:last-child {
+  flex-shrink: 0;
+}
+
+.tapis-articles .produit {
+  display: block;
+  width: 66px;
+}
+
+@keyframes poser {
+  from {
+    transform: translate(70px, -46px) rotate(9deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.tapis-barre {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin: 0.4rem 0 -0.4rem 0.6rem;
+  padding: 0.5rem 0.4rem;
+  writing-mode: vertical-rl;
+  background: #fff;
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 3px;
+  justify-content: center;
+}
+
+.tapis .tapis-compte {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  max-width: none;
+  padding: 0.55rem 1rem 0.65rem;
+}
+
+.tapis-compte strong {
+  font-size: var(--t-3);
+}
+
+@media (max-width: 899px) {
+  .gondole {
+    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    background: linear-gradient(var(--mur) 68px, #7fb497 68px 71px, var(--reglette) 71px) 0 0 / 100% 92px;
+  }
+
+  .gondole .produit {
+    height: 68px;
+  }
+
+  .gondole-prix {
+    height: 24px;
+    font-size: 0.76rem;
+  }
+
+  .gondole-prix::before {
+    inset: 2px 4px;
+  }
+
+  .tapis {
+    margin: 0;
+    display: flex;
+    align-items: stretch;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .tapis-bande {
+    flex: 1;
+    min-width: 0;
+    height: 74px;
+    padding: 0 0.6rem 0.4rem;
+    border-width: 4px 0;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .tapis-articles > span {
+    flex-basis: 46px;
+  }
+
+  .tapis-articles .produit {
+    width: 44px;
+  }
+
+  .tapis-barre {
+    font-size: 0.7rem;
+    line-height: 1;
+    margin: 0.15rem 0 -0.15rem 0.3rem;
+    padding: 0.2rem;
+    white-space: normal;
+  }
+
+  .tapis .tapis-compte {
+    flex: none;
+    min-width: 5.6rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0.3rem 0.9rem;
+    line-height: 1.25;
+    font-size: 0.9rem;
+  }
+
+  .tapis-compte strong {
+    font-size: var(--t-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gondole .pris .produit {
+    opacity: 0.13;
+    filter: grayscale(1);
+  }
+}
+
+@media print {
+  .gondole,
+  .tapis {
+    display: none;
+  }
+}

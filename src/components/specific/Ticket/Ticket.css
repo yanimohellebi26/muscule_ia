@@ -64,7 +64,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin: 0.1rem 0 0;
-  accent-color: var(--encre);
+  accent-color: var(--stylo);
 }
 
 .ticket-article {
@@ -77,22 +77,23 @@
   transition: color 0.2s;
 }
 
-/* Le coup de stylo : il part du nom et va jusqu'au prix. */
+/* Le coup de stylo bleu : il part du nom et file jusqu'au prix. */
 .ticket-rayon label::after {
   content: '';
   position: absolute;
-  left: 1.7rem;
-  right: -0.3rem;
-  top: 0.88rem;
-  height: 2px;
-  background: var(--encre);
-  transform: rotate(-0.4deg) scaleX(0);
-  transform-origin: left;
-  transition: transform 0.22s ease-out;
+  left: 1.6rem;
+  right: -0.4rem;
+  top: 0.5rem;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.5C40 4 74 8.5 118 6S196 8 236 5s46 1 62-1.5' fill='none' stroke='%232443a6' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.12s ease-in;
+  pointer-events: none;
 }
 
 .ticket-rayon li.coche label::after {
-  transform: rotate(-0.4deg) scaleX(1);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.3s cubic-bezier(0.3, 0.1, 0.2, 1);
 }
 
 .ticket-rayon li.coche .ticket-nom,
@@ -167,7 +168,7 @@
   }
 
   .ticket-court .ticket-rayon label::after {
-    top: 0.82rem;
+    top: 0.45rem;
   }
 }
 
@@ -180,7 +181,7 @@
 
 @media print {
   .ticket {
-    max-width: none;
+    max-width: 480px;
     padding: 0;
     -webkit-mask: none;
     mask: none;

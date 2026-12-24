@@ -1,0 +1,81 @@
+.nutrition {
+  background: var(--surface);
+  border: 2px solid var(--encre);
+  padding: 0.9rem 1rem 0.8rem;
+}
+
+.nutrition p {
+  margin: 0;
+}
+
+.nutrition-energie {
+  border-bottom: 9px solid var(--encre);
+  padding-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.nutrition-energie strong {
+  font-size: 3.1rem;
+  letter-spacing: -0.02em;
+}
+
+.nutrition-energie span {
+  white-space: nowrap;
+}
+
+.nutrition dl {
+  margin: 0;
+}
+
+.nutrition dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  padding: 0.6rem 0 0.65rem;
+  border-bottom: 1px solid var(--encre);
+}
+
+.nutrition dt {
+  font-weight: 700;
+}
+
+.nutrition dd {
+  margin: 0;
+}
+
+.nutrition dd span {
+  display: inline-block;
+  min-width: 2.7rem;
+  text-align: right;
+  color: var(--encre-douce);
+}
+
+.nutrition .nutrition-part {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: var(--papier);
+}
+
+.nutrition .nutrition-part span {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.nutrition-proteines {
+  background: var(--proteines);
+}
+
+.nutrition-glucides {
+  background: var(--glucides);
+}
+
+.nutrition-lipides {
+  background: var(--lipides);
+}
+
+.nutrition .nutrition-note {
+  padding-top: 0.5rem;
+  color: var(--encre-douce);
+  font-size: 0.88rem;
+}

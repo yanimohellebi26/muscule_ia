@@ -1,7 +1,9 @@
 .biblio-filtres {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 2rem;
   margin-bottom: 1.25rem;
 }
 
@@ -13,124 +15,101 @@
 
 .biblio-recherche input {
   width: 100%;
-  max-width: 420px;
+  min-height: 50px;
   font: inherit;
-  padding: 0.6rem 0.8rem;
+  padding: 0.6rem 0.9rem;
   border: 1.5px solid var(--trait-fort);
   border-radius: var(--rayon);
   background: var(--surface);
   color: var(--encre);
 }
 
-.biblio-recherche input:focus {
-  outline: none;
-  border-color: var(--action);
-  box-shadow: 0 0 0 3px var(--action-pale);
+.biblio-recherche input::placeholder {
+  color: var(--encre-douce);
 }
 
 .biblio-groupe {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .biblio-groupe button {
   font: inherit;
   font-weight: 600;
-  font-size: 0.95rem;
   min-height: 44px;
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--rayon);
+  padding: 0.4rem 1rem;
+  border-radius: 22px;
   border: 1.5px solid var(--trait-fort);
-  background: var(--surface);
+  background: transparent;
   color: var(--encre);
   cursor: pointer;
+  transition: background-color 0.15s ease-in;
+}
+
+.biblio-groupe button:hover {
+  background: var(--mur);
 }
 
 .biblio-groupe button[aria-pressed='true'] {
-  background: var(--encre);
-  border-color: var(--encre);
+  background: var(--action);
+  border-color: var(--action);
   color: #fff;
+}
+
+.biblio-filtres .choix-segment button {
+  flex: 1 1 auto;
 }
 
 .biblio-compte {
   color: var(--encre-douce);
   font-weight: 600;
+  margin-bottom: 0.6rem;
 }
 
-.biblio-liste {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 3px solid var(--encre);
+.etagere-biblio {
+  --colonnes: 5;
+  --taille-plat: 178px;
 }
 
-.biblio-liste > li {
-  border-bottom: 1px solid var(--trait);
-}
-
-.biblio-recette summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.9rem 0.25rem;
-  cursor: pointer;
-  list-style: none;
-}
-
-.biblio-recette summary::-webkit-details-marker {
-  display: none;
-}
-
-.biblio-recette summary:hover strong {
-  color: var(--action);
-}
-
-.biblio-nom {
-  display: flex;
-  flex-direction: column;
-}
-
-.biblio-nom strong {
-  font-size: var(--t-2);
-  font-weight: 700;
-}
-
-.biblio-nom strong::before {
-  content: '+';
-  display: inline-block;
-  width: 1.1em;
-  color: var(--action);
-}
-
-.biblio-recette[open] .biblio-nom strong::before {
-  content: '−';
-}
-
-.biblio-nom .note {
-  padding-left: 1.4em;
-}
-
-.biblio-recette[open] {
-  padding-bottom: 1.25rem;
-}
-
-@media (min-width: 721px) {
-  .biblio-recette .recette-chiffres {
-    display: grid;
-    grid-template-columns: 5rem 4.6rem 4.4rem 4rem 5rem;
-    gap: 0 1rem;
+@media (max-width: 1150px) {
+  .etagere-biblio {
+    --colonnes: 4;
   }
 }
 
-@media (max-width: 720px) {
-  .biblio-recette summary {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
+@media (max-width: 860px) {
+  .etagere-biblio {
+    --colonnes: 3;
   }
 
-  .biblio-recette .recette-chiffres {
-    padding-left: 1.4em;
+  .biblio-filtres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .etagere-biblio {
+    --colonnes: 2;
+  }
+
+  .biblio-filtres .choix-segment button {
+    flex: 1 1 auto;
+    padding: 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  /* une ligne de filtres qui défile, au lieu de trois rangées de boutons */
+  .biblio-groupe {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -1.25rem;
+    padding: 3px 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .biblio-groupe button {
+    flex: none;
   }
 }

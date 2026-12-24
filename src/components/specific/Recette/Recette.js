@@ -1,7 +1,9 @@
 import { aliment, coutGrammes } from '../../../lib/aliments';
+import Produit from '../../dessins/Produit';
+import Nutrition from '../Nutrition/Nutrition';
 import { calculerRecette, TYPES } from '../../../lib/recettes';
 import { ALLERGENES } from '../../../lib/profil';
-import { decimal, entier, euros, grammes } from '../../../lib/format';
+import { decimal, euros, grammes } from '../../../lib/format';
 import './Recette.css';
 
 const libelleAllergene = (id) => ALLERGENES.find((a) => a.id === id)?.libelle ?? id;
@@ -17,52 +19,24 @@ function quantite(a, g) {
   return grammes(g);
 }
 
-// Résumé chiffré d'une recette (pour un nombre de portions donné).
-export function ChiffresRecette({ r, portions = 1 }) {
-  const c = calculerRecette(r, portions);
-  return (
-    <dl className="recette-chiffres chiffres">
-      <div>
-        <dt>Énergie</dt>
-        <dd>{entier(c.kcal)} kcal</dd>
-      </div>
-      <div>
-        <dt>Protéines</dt>
-        <dd>{entier(c.proteines)} g</dd>
-      </div>
-      <div>
-        <dt>Glucides</dt>
-        <dd>{entier(c.glucides)} g</dd>
-      </div>
-      <div>
-        <dt>Lipides</dt>
-        <dd>{entier(c.lipides)} g</dd>
-      </div>
-      <div>
-        <dt>Coût</dt>
-        <dd>
-          <span className="prix">{euros(c.cout)}</span>
-        </dd>
-      </div>
-    </dl>
-  );
-}
-
 // Ingrédients, étapes et informations pratiques.
-export function DetailRecette({ r, portions = 1 }) {
+export function DetailRecette({ r, portions = 1, titre: Titre = 'h3' }) {
   const c = calculerRecette(r, portions);
   return (
     <div className="recette-detail">
       <div>
-        <h4>Ingrédients{portions !== 1 ? ` pour ${decimal(portions, 2)} portions` : ''}</h4>
+        <Titre>Ingrédients{portions !== 1 ? ` pour ${decimal(portions, 2)} portion${portions >= 2 ? 's' : ''}` : ''}</Titre>
         <ul className="recette-ingredients">
           {r.ingredients.map((i) => {
             const a = aliment(i.aliment);
             const g = i.g * portions;
             return (
               <li key={i.aliment}>
-                <span>{a.nom}</span>
-                <span className="chiffres">{quantite(a, g)}</span>
+                <Produit id={a.id} />
+                <span>
+                  {a.nom}
+                  <span className="recette-quantite chiffres">{quantite(a, g)}</span>
+                </span>
                 <span className="chiffres recette-cout-ligne">{euros(coutGrammes(a, g))}</span>
               </li>
             );
@@ -78,13 +52,20 @@ export function DetailRecette({ r, portions = 1 }) {
         )}
       </div>
       <div>
-        <h4>Préparation</h4>
+        <Titre>Préparation</Titre>
         <ol className="recette-etapes">
           {r.etapes.map((e) => (
             <li key={e}>{e}</li>
           ))}
         </ol>
       </div>
+      <Nutrition
+        kcal={c.kcal}
+        unite={portions === 1 ? 'la portion' : `pour ${decimal(portions, 2)} portion${portions >= 2 ? 's' : ''}`}
+        proteines={c.proteines}
+        glucides={c.glucides}
+        lipides={c.lipides}
+      />
     </div>
   );
 }

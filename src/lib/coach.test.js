@@ -123,7 +123,7 @@ test('une recette favorisée par Gemini mais interdite par les règles n’est p
 test('explication locale du plan, avec les chiffres calculés', () => {
   const plan = planifier({ cibles: calculerCibles(profilExemple), budget: 35, repas: 4, graine: 1 });
   const texte = expliquerLocalement(plan, (id) => recette(id).nom);
-  expect(texte).toMatch(/pour un budget de 35,00 €/);
+  expect(texte).toMatch(/pour un budget de 35,00\s€/);
   expect(texte).toMatch(/moins de 10 %/);
 });
 

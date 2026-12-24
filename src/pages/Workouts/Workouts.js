@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
+import Mouvement from '../../components/dessins/Mouvement';
 import {
   DUREE_CYCLE,
   GROUPES,
@@ -16,6 +17,18 @@ import './Workouts.css';
 
 const MATERIEL = { aucun: 'sans matériel', maison: 'avec haltères et élastique', salle: 'en salle' };
 const SEMAINES = Array.from({ length: DUREE_CYCLE }, (_, i) => i + 1);
+
+// Les séries de la semaine en disques enfilés sur une barre : un disque par série, un petit pour une demi-série.
+function Barre({ series }) {
+  return (
+    <span className="barre" aria-hidden="true">
+      {Array.from({ length: Math.floor(series) }, (_, i) => (
+        <i key={i} />
+      ))}
+      {series % 1 > 0 && <i className="demi" />}
+    </span>
+  );
+}
 
 function Workouts() {
   const { etat } = useApp();
@@ -36,9 +49,9 @@ function Workouts() {
         </p>
       </div>
 
-      <section className="panneau seances-semaine" aria-labelledby="titre-progression">
+      <section className="seances-semaine" aria-labelledby="titre-progression">
         <h2 id="titre-progression">Progression</h2>
-        <div className="seances-choix" role="group" aria-label="Semaine du cycle">
+        <div className="choix-segment" role="group" aria-label="Semaine du cycle">
           {SEMAINES.map((s) => (
             <button key={s} type="button" aria-pressed={s === semaine} onClick={() => setSemaine(s)}>
               Semaine {s}
@@ -52,25 +65,24 @@ function Workouts() {
 
       <div className="seances-liste">
         {programme.seances.map((s) => (
-          <section key={s.id} aria-labelledby={`seance-${s.id}`}>
+          <section key={s.id} className="seance" aria-labelledby={`seance-${s.id}`}>
             <header className="seance-entete">
               <h2 id={`seance-${s.id}`}>
                 {s.jour} : {s.nom}
               </h2>
-              <p className="chiffres">environ {s.duree} min, échauffement compris</p>
+              <p className="chiffres">Environ {s.duree} min, échauffement compris</p>
             </header>
             <ol>
               {s.exercices.map((e) => (
                 <li key={e.id}>
-                  <div>
-                    <h3>{e.nom}</h3>
-                    <p>{e.consigne}</p>
-                    <p className="note">{e.groupes.map((g) => GROUPES[g]).join(', ')}</p>
-                  </div>
+                  <Mouvement exercice={e.id} muscles={e.groupes} />
                   <p className="seance-dose chiffres">
                     <strong>{libellePrescription(e)}</strong>
                     <span>repos {e.repos} s</span>
                   </p>
+                  <h3>{e.nom}</h3>
+                  <p className="seance-consigne">{e.consigne}</p>
+                  <p className="seance-muscles">{e.groupes.map((g) => GROUPES[g]).join(', ')}</p>
                 </li>
               ))}
             </ol>
@@ -80,15 +92,18 @@ function Workouts() {
 
       <section className="seances-volume" aria-labelledby="titre-volume">
         <h2 id="titre-volume">Séries par groupe musculaire</h2>
-        <p className="note">
-          Sur la semaine affichée. Un muscle d’appui compte pour une demi-série : les triceps pendant les pompes, par
-          exemple.
+        <p>
+          Sur la semaine affichée, un disque par série. Un muscle d’appui compte pour une demi-série : les triceps
+          pendant les pompes, par exemple.
         </p>
         <dl className="chiffres">
           {Object.entries(GROUPES).map(([id, nom]) => (
             <div key={id}>
               <dt>{nom}</dt>
-              <dd>{decimal(volume[id])}</dd>
+              <dd>
+                <Barre series={volume[id]} />
+                {decimal(volume[id])}
+              </dd>
             </div>
           ))}
         </dl>
