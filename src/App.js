@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard/Dashboard';
 import MealPlannerPage from './pages/MealPlannerPage/MealPlannerPage';
 import RecipeLibrary from './pages/RecipeLibrary/RecipeLibrary';
 import ShoppingListPage from './pages/ShoppingListPage/ShoppingListPage';
+import Exercises from './pages/Exercises/Exercises';
 import Workouts from './pages/Workouts/Workouts';
 import ProgressTracking from './pages/ProgressTracking/ProgressTracking';
 import Credits from './pages/Credits/Credits';
@@ -42,6 +43,7 @@ export function Routage() {
           <Route path="/recettes" element={<RecipeLibrary />} />
           <Route path="/courses" element={<ShoppingListPage />} />
           <Route path="/seances" element={<Workouts />} />
+          <Route path="/exercices" element={<Exercises />} />
           <Route path="/suivi" element={<ProgressTracking />} />
           <Route path="/credits" element={<Credits />} />
           <Route path="/signup" element={<Navigate to="/profil" replace />} />

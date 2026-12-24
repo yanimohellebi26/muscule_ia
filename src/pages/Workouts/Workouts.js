@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
-import Mouvement from '../../components/dessins/Mouvement';
+import Corps from '../../components/specific/Corps/Corps';
+import Demonstration from '../../components/specific/Demonstration/Demonstration';
 import {
   DUREE_CYCLE,
   GROUPES,
@@ -11,6 +12,7 @@ import {
   libellePrescription,
   volumeParGroupe,
 } from '../../lib/seances';
+import { photoDe } from '../../lib/exercices';
 import { libelleChoix } from '../../lib/profil';
 import { decimal } from '../../lib/format';
 import './Workouts.css';
@@ -37,6 +39,8 @@ function Workouts() {
   const programme = useMemo(() => (profil ? genererProgramme(profil, semaine) : null), [profil, semaine]);
   if (!profil) return <BesoinProfil titre="Séances" />;
   const volume = volumeParGroupe(programme);
+  const plusGrand = Math.max(...Object.values(volume));
+  const intensites = Object.fromEntries(Object.keys(GROUPES).map((g) => [g, volume[g] / plusGrand]));
 
   return (
     <div className="page seances">
@@ -45,7 +49,7 @@ function Workouts() {
         <p>
           {profil.seances} séance{profil.seances > 1 ? 's' : ''} par semaine {MATERIEL[profil.materiel]}, niveau{' '}
           {libelleChoix('niveau', profil.niveau).toLowerCase()} : {programme.structure}.{' '}
-          <Link to="/profil">Modifier</Link>
+          <Link to="/profil">Modifier</Link> ou <Link to="/exercices">voir tous les exercices</Link>
         </p>
       </div>
 
@@ -75,14 +79,20 @@ function Workouts() {
             <ol>
               {s.exercices.map((e) => (
                 <li key={e.id}>
-                  <Mouvement exercice={e.id} muscles={e.groupes} />
+                  <Demonstration exercice={e} />
                   <p className="seance-dose chiffres">
                     <strong>{libellePrescription(e)}</strong>
                     <span>repos {e.repos} s</span>
                   </p>
                   <h3>{e.nom}</h3>
                   <p className="seance-consigne">{e.consigne}</p>
-                  <p className="seance-muscles">{e.groupes.map((g) => GROUPES[g]).join(', ')}</p>
+                  <p className="seance-muscles">
+                    <span className="principal">{e.groupes.map((g) => GROUPES[g]).join(', ')}</span>
+                    {e.secondaires.length > 0 && (
+                      <span className="appui">{e.secondaires.map((g) => GROUPES[g]).join(', ')}</span>
+                    )}
+                  </p>
+                  {photoDe(e.id).variante && <p className="seance-variante">La photo montre une variante proche.</p>}
                 </li>
               ))}
             </ol>
@@ -93,10 +103,12 @@ function Workouts() {
       <section className="seances-volume" aria-labelledby="titre-volume">
         <h2 id="titre-volume">Séries par groupe musculaire</h2>
         <p>
-          Sur la semaine affichée, un disque par série. Un muscle d’appui compte pour une demi-série : les triceps
+          Plus un muscle est rouge, plus il travaille. Sur la semaine affichée, un disque par série. Un muscle d’appui compte pour une demi-série : les triceps
           pendant les pompes, par exemple.
         </p>
-        <dl className="chiffres">
+        <div className="seances-bilan">
+          <Corps intensites={intensites} />
+          <dl className="chiffres">
           {Object.entries(GROUPES).map(([id, nom]) => (
             <div key={id}>
               <dt>{nom}</dt>
@@ -106,7 +118,8 @@ function Workouts() {
               </dd>
             </div>
           ))}
-        </dl>
+          </dl>
+        </div>
       </section>
 
       <p className="note">

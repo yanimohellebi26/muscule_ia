@@ -12,14 +12,15 @@ const principaux = [
 ];
 const autres = [
   { to: '/recettes', libelle: 'Recettes', aide: 'Trente plats, leur prix et leur préparation' },
+  { to: '/exercices', libelle: 'Exercices', aide: 'Les mouvements en photo, muscle par muscle' },
   { to: '/tableau', libelle: 'Tableau de bord', aide: 'Le menu du jour, tes cibles, la prochaine séance' },
   { to: '/profil', libelle: 'Profil', aide: 'Poids, budget, matériel, allergies' },
 ];
 
 const actif = ({ isActive }) => (isActive ? 'actif' : undefined);
 
-// Ordinateur : sept liens en ligne. Téléphone et tablette : barre fixe en bas, les quatre pages de
-// la semaine et un bouton Menu qui ouvre les trois autres.
+// Ordinateur : huit liens en ligne. Téléphone et tablette : barre fixe en bas, les quatre pages de
+// la semaine et un bouton Menu qui ouvre les quatre autres.
 function Navigation() {
   const [ouvert, setOuvert] = useState(false);
   const bouton = useRef(null);

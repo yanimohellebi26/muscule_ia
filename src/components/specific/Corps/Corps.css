@@ -1,0 +1,27 @@
+.corps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.corps-vue {
+  position: relative;
+  overflow: hidden;
+}
+
+.corps-vue img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.corps-vue .corps-muscle {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.18s ease-in;
+}
+
+.corps-zone {
+  position: absolute;
+  cursor: pointer;
+}

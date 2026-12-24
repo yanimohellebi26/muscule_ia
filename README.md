@@ -8,11 +8,11 @@ Application web pour les étudiants qui font de la musculation avec un petit bud
 
 ![Accueil : la semaine d'exemple posée sur des rayonnages, avec le prix et les protéines de chaque plat](docs/captures/semaine.png)
 
-![Repas de la semaine : chaque journée sur une étagère, plats dessinés au-dessus de leur étiquette de prix](docs/captures/repas.png)
+![Repas de la semaine : chaque journée sur une étagère, la photo de chaque plat au-dessus de son étiquette de prix](docs/captures/repas.png)
 
 | Liste de courses | Séances |
 |---|---|
-| ![Liste de courses : ticket rayé au stylo, rayon et tapis de caisse](docs/captures/courses.png) | ![Séances sans matériel, un schéma de mouvement par exercice](docs/captures/seances.png) |
+| ![Liste de courses : ticket rayé au stylo, rayon et tapis de caisse](docs/captures/courses.png) | ![Séances sans matériel, muscles travaillés colorés sur les photos](docs/captures/seances.png) |
 | **Suivi** | **Tableau de bord** |
 | ![Courbe de poids et dépenses comparées au budget](docs/captures/suivi.png) | ![Menu du jour, cibles, prochaine séance et courses](docs/captures/tableau.png) |
 
@@ -24,9 +24,10 @@ Application web pour les étudiants qui font de la musculation avec un petit bud
 | Accueil | Une semaine d'exemple complète, calculée par le même code, et son ticket de caisse à rayer |
 | Tableau de bord | Le menu du jour avec prix et protéines, la prochaine séance et les courses à faire ; calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
 | Repas | Sept jours composés parmi 30 recettes, chaque plat ouvrant sa fiche ; coût des quantités mangées sous le budget et prix à payer en caisse côte à côte, sans les allergènes déclarés ; ajustement par une phrase libre |
-| Recettes | 30 plats dessinés, avec recherche et filtres ; macros et coût calculés depuis la base d'aliments |
+| Recettes | 30 plats en photo, avec recherche et filtres ; macros et coût calculés depuis la base d'aliments |
 | Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression ; un article rayé sur le ticket ou touché en rayon passe sur le tapis de caisse et s'ajoute au panier |
-| Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices avec leur schéma de mouvement, progression sur quatre semaines |
+| Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices avec leurs photos de départ et d'arrivée, muscles colorés, progression sur quatre semaines |
+| Exercices | 144 exercices en photo, à chercher par muscle (sur un corps de face et de dos), par matériel ou par nom |
 | Suivi | Poids et dépenses par semaine, courbes, écart au budget ; les cibles suivent la dernière pesée |
 
 Le ticket de la semaine et le budget restent visibles dans l'en-tête de toutes les pages. Les données restent dans le `localStorage` du navigateur. En mode exemple, rien n'est écrit.
@@ -54,6 +55,12 @@ flowchart LR
 **État de la démo en ligne :** Gemini 3.5 Flash-Lite répond, et les règles locales (`src/lib/coachRegles.js`) complètent toujours sa réponse : un aliment qu'elles retirent est retiré, même si le modèle l'a oublié. Si le service ne répond pas, les règles travaillent seules et l'écran l'indique.
 
 Variables côté serveur : `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `VERTEX_LOCATION`, `GEMINI_MODEL`). Sans elles, `/api/coach` répond 503.
+
+### Muscles coloriés sur les photos
+
+Les photos viennent de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), qui les distribue sous Unlicense. Un réseau de vision, [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose) (R101-FPN), associe chaque pixel de la personne à un point de la surface du corps. Chaque muscle est défini une seule fois sur cette surface (`scripts/exercices/peindre.py`), puis reporté sur toutes les photos. Aucune image n'est générée : la photo passe en gris et le muscle est colorié par-dessus.
+
+Les muscles principaux et secondaires viennent de la base ; les 17 exercices dont la photo cachait le muscle principal ont été écartés. Quand le programme propose un mouvement sans photo exacte (avec un sac à dos, par exemple), la fiche dit que la photo montre une variante proche. Les noms et consignes en français ont été écrits pour l'application.
 
 ### Mesure du coach
 
@@ -152,7 +159,7 @@ La CI GitHub Actions enchaîne ces quatre étapes. `npm run test:demo` rejoue le
 ```
 api/coach.js          fonction serveur (Vercel) ; logique dans api/_lib/coach.js
 src/lib/              calculs : nutrition, planificateur, recuit, courses, séances, suivi, coach
-src/components/       éléments d'interface ; dessins/ contient les plats, produits et mouvements en SVG
+src/components/       éléments d'interface
 src/data/             aliments, recettes, exercices, profil d'exemple
 src/pages/            une page par dossier
 src/context/          état global et sauvegarde locale
@@ -168,9 +175,9 @@ e2e/                  parcours Playwright, serveur local, captures
 - Les prix INSEE des fruits et légumes sont au kilo acheté ; une part comestible approximative (65 % pour la banane, 90 % pour la carotte…) les ramène au poids réellement mangé.
 - Les allergènes sont indicatifs (huit familles) : vérifier l'étiquette du produit acheté.
 
-## Dessins
+## Photos des plats
 
-Les 30 plats, les produits et les 45 schémas de mouvement sont des SVG originaux écrits dans `src/components/dessins/`. Un plat ne montre que des ingrédients de sa recette. Les mouvements viennent d'un squelette articulé dont les membres gardent leur longueur ; les muscles travaillés sont en orange. Un test vérifie que chaque recette, aliment et exercice a son dessin.
+Les 30 photos viennent de Wikimedia Commons, sous licence libre (CC0, CC BY ou CC BY-SA) : aucune n'est générée. Elles sont recadrées en 4:3, réduites, et légèrement corrigées en lumière et en couleur. Auteur, licence et page d'origine sont dans `src/data/photos-plats.json`, dans la fiche de chaque plat et sur la page Crédits. Une photo montre le plat, pas la recette exacte : certaines ont un accompagnement différent. Les articles des courses n'ont pas encore de photo : leur nom est écrit à la place. Un test vérifie que chaque recette a sa photo et un crédit complet, et que chaque exercice a ses photos.
 
 ## Technologies
 
