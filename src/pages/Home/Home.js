@@ -8,7 +8,7 @@ import { creerEtatExemple } from '../../data/exemple';
 import { optionsPlan, semainePour, useListe } from '../../hooks/useDonnees';
 import { achatsSuccessifs } from '../../lib/courses';
 import { calculerCibles } from '../../lib/nutrition';
-import photo from '../../assets/images/accueil-entrainement.webp';
+import photo from '../../assets/images/accueil-repas.webp';
 import './Home.css';
 
 // La semaine montrée à l'accueil est celle de « Voir un exemple », calculée par le même code.
@@ -35,9 +35,9 @@ function Home() {
         <img
           className="accueil-photo"
           src={photo}
-          alt="Un étudiant fait des curls avec un haltère, une amie sourit derrière lui"
-          width="1536"
-          height="1024"
+          alt="Assis sur un banc de musculation, un étudiant mange du riz, des pois chiches, du brocoli et un œuf dans une boîte"
+          width="1800"
+          height="1195"
         />
         <div className="accueil-texte">
           <h1>Manger assez pour progresser, avec un petit budget.</h1>
