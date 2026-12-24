@@ -58,7 +58,7 @@ Variables côté serveur : `VERTEX_API_KEY` et `VERTEX_PROJECT` (facultatif : `V
 
 ### Muscles coloriés sur les photos
 
-Les photos viennent de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), qui les distribue sous Unlicense. Un réseau de vision, [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose) (R101-FPN), associe chaque pixel de la personne à un point de la surface du corps. Chaque muscle est défini une seule fois sur cette surface (`scripts/exercices/peindre.py`), puis reporté sur toutes les photos. Aucune image n'est générée : la photo passe en gris et le muscle est colorié par-dessus.
+Les photos viennent de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), qui les distribue sous Unlicense. Certaines portent le logo Bodybuilding.com, sans lien avec ce projet ; une photo sera retirée sur simple demande. Un réseau de vision, [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose) (R101-FPN), associe chaque pixel de la personne à un point de la surface du corps. Chaque muscle est défini une seule fois sur cette surface (`scripts/exercices/peindre.py`), puis reporté sur toutes les photos. Aucune image n'est générée : la photo passe en gris et le muscle est colorié par-dessus.
 
 Les muscles principaux et secondaires viennent de la base ; les 17 exercices dont la photo cachait le muscle principal ont été écartés. Quand le programme propose un mouvement sans photo exacte (avec un sac à dos, par exemple), la fiche dit que la photo montre une variante proche. Les noms et consignes en français ont été écrits pour l'application.
 

@@ -43,6 +43,7 @@ function Credits() {
 
       <nav className="credits-sommaire" aria-label="Dans cette page">
         <a href="#credits-plats">Photos des plats</a>
+        <a href="#credits-exercices">Photos des exercices</a>
         {produits.length > 0 && <a href="#credits-produits">Photos des produits</a>}
         {adaptees.length > 0 && <a href="#credits-recettes">Sources des recettes</a>}
       </nav>
@@ -50,6 +51,16 @@ function Credits() {
       <section aria-labelledby="credits-plats">
         <h2 id="credits-plats">Photos des plats</h2>
         <Liste photos={PHOTOS_PLATS} noms={RECETTES.map((r) => [r.id, r.nom])} Image={PhotoPlat} className="credits-plats" />
+      </section>
+
+      <section aria-labelledby="credits-exercices">
+        <h2 id="credits-exercices">Photos des exercices</h2>
+        <p>
+          Elles viennent de <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a>, publiée sous licence
+          Unlicense. Certaines portent le logo Bodybuilding.com, qui appartient à son propriétaire : cette application n’a aucun
+          lien avec ce site. Les muscles ont été coloriés pour l’application. Pour faire retirer une photo, ouvrez une{' '}
+          <a href="https://github.com/yanimohellebi26/muscule_ia/issues">demande sur GitHub</a>.
+        </p>
       </section>
 
       {produits.length > 0 && <section aria-labelledby="credits-produits">
