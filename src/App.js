@@ -12,6 +12,7 @@ import RecipeLibrary from './pages/RecipeLibrary/RecipeLibrary';
 import ShoppingListPage from './pages/ShoppingListPage/ShoppingListPage';
 import Workouts from './pages/Workouts/Workouts';
 import ProgressTracking from './pages/ProgressTracking/ProgressTracking';
+import Credits from './pages/Credits/Credits';
 
 function RemonterEnHaut() {
   const { pathname } = useLocation();
@@ -42,6 +43,7 @@ export function Routage() {
           <Route path="/courses" element={<ShoppingListPage />} />
           <Route path="/seances" element={<Workouts />} />
           <Route path="/suivi" element={<ProgressTracking />} />
+          <Route path="/credits" element={<Credits />} />
           <Route path="/signup" element={<Navigate to="/profil" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

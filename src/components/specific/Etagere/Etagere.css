@@ -33,24 +33,19 @@
 
 .etagere-mur {
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  padding: 1.1rem 0.9rem 0;
+  padding: 0.45rem 0.45rem 0;
+  overflow: hidden;
 }
 
-.etagere-mur .plat {
-  width: min(100%, var(--taille-plat, 172px));
-  margin-bottom: -3px;
-  transition: transform 0.18s ease-in;
-  transform-origin: 50% 100%;
+.etagere-mur .photo-plat {
+  transition: filter 0.18s ease-in;
 }
 
-.etagere-case > button:hover .plat,
-.etagere-case.ouverte .plat {
-  transform: translateY(-7px);
+.etagere-case > button:hover .photo-plat {
+  filter: brightness(1.07);
 }
 
-/* La réglette porte les plats ; l'étiquette y est accrochée et pend en dessous. */
+/* La réglette court sous les photos ; l'étiquette y est accrochée et pend en dessous. */
 .etagere-reglette {
   position: relative;
   z-index: 1;
@@ -140,7 +135,7 @@
 
 @media (max-width: 560px) {
   .etagere-mur {
-    padding: 0.9rem 0.5rem 0;
+    padding: 0.25rem 0.25rem 0;
   }
 
   .etagere-etiquette {

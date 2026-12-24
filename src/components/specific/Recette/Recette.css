@@ -27,9 +27,20 @@
   line-height: 1.3;
 }
 
-.recette-ingredients .produit {
-  height: 2.7rem;
-  width: 100%;
+.recette-ingredients .photo-produit {
+  display: block;
+}
+
+.recette-credits {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  max-width: none;
+}
+
+.recette-ingredients li:not(:has(.photo-produit)) {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .recette-quantite {

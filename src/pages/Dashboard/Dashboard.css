@@ -114,10 +114,10 @@
   background: var(--mur);
 }
 
-.tableau-courses-rayon .produit {
+.tableau-courses-rayon .photo-produit {
   height: 92px;
-  width: 100%;
-  padding: 0.7rem 0.4rem 0;
+  background: none;
+  padding: 4px 3px 0;
   box-sizing: border-box;
   border-bottom: 11px solid var(--reglette);
 }

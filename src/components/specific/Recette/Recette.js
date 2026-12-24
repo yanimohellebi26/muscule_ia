@@ -1,5 +1,5 @@
 import { aliment, coutGrammes } from '../../../lib/aliments';
-import Produit from '../../dessins/Produit';
+import { CreditPlat, PhotoProduit } from '../../common/Photo/Photo';
 import Nutrition from '../Nutrition/Nutrition';
 import { calculerRecette, TYPES } from '../../../lib/recettes';
 import { ALLERGENES } from '../../../lib/profil';
@@ -32,7 +32,7 @@ export function DetailRecette({ r, portions = 1, titre: Titre = 'h3' }) {
             const g = i.g * portions;
             return (
               <li key={i.aliment}>
-                <Produit id={a.id} />
+                <PhotoProduit id={a.id} />
                 <span>
                   {a.nom}
                   <span className="recette-quantite chiffres">{quantite(a, g)}</span>
@@ -66,6 +66,17 @@ export function DetailRecette({ r, portions = 1, titre: Titre = 'h3' }) {
         glucides={c.glucides}
         lipides={c.lipides}
       />
+      <p className="recette-credits note">
+        {r.source && (
+          <span>
+            Recette adaptée de « <a href={r.source.url}>{r.source.titre}</a> » ({r.source.site}, {r.source.licence}) :{' '}
+            {r.source.changements}.
+          </span>
+        )}
+        <span>
+          <CreditPlat id={r.id} />
+        </span>
+      </p>
     </div>
   );
 }

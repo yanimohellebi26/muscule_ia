@@ -169,9 +169,8 @@
   line-height: 1.2;
 }
 
-.choix-allergenes .produit {
-  height: 58px;
-  width: auto;
+.choix-allergenes .photo-produit {
+  width: 72px;
 }
 
 .choix-option span:hover {

@@ -1,0 +1,29 @@
+.photo-plat {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--metal);
+}
+
+.photo-produit {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--metal);
+}
+
+.photo-produit.sans-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: auto;
+}

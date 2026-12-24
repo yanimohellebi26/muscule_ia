@@ -1,4 +1,4 @@
-import Produit from '../../dessins/Produit';
+import { PhotoProduit } from '../../common/Photo/Photo';
 import { euros } from '../../../lib/format';
 import './Gondole.css';
 
@@ -11,7 +11,7 @@ export function Gondole({ liste, coches, prefixe }) {
     <div className="gondole" aria-hidden="true">
       {articlesDe(liste).map((a) => (
         <label key={a.id} htmlFor={`${prefixe}${a.id}`} className={coches[a.id] ? 'pris' : undefined} title={a.nom}>
-          <Produit id={a.id} />
+          <PhotoProduit id={a.id} nom={a.nom} />
           <span className="gondole-prix chiffres">{euros(a.cout)}</span>
         </label>
       ))}
@@ -34,7 +34,7 @@ export function Tapis({ liste, coches, somme }) {
         <div className="tapis-articles">
           {poses.map((a) => (
             <span key={a.id}>
-              <Produit id={a.id} />
+              <PhotoProduit id={a.id} nom={a.nom} />
             </span>
           ))}
         </div>

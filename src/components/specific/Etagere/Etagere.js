@@ -1,5 +1,5 @@
 import { Fragment, useId, useRef, useState } from 'react';
-import Plat from '../../dessins/Plat';
+import { PhotoPlat } from '../../common/Photo/Photo';
 import { DetailRecette } from '../Recette/Recette';
 import { recette } from '../../../lib/recettes';
 import { decimal, entier, euros } from '../../../lib/format';
@@ -16,7 +16,7 @@ export function PrixRayon({ montant }) {
   );
 }
 
-// Des plats posés sur une étagère, chacun au-dessus de son étiquette. Choisir un plat ouvre sa fiche
+// Des plats en rayon : la photo de chacun au-dessus de son étiquette. Choisir un plat ouvre sa fiche
 // sous l'étagère, avec des titres de niveau titreFiche (h3 par défaut). articles : { cle, recetteId, portions, creneau, kcal, proteines, cout }
 function Etagere({ articles, colonnes, titreFiche, className = '' }) {
   const [ouvert, setOuvert] = useState(null);
@@ -46,7 +46,7 @@ function Etagere({ articles, colonnes, titreFiche, className = '' }) {
                 onClick={() => setOuvert(actif ? null : x.cle)}
               >
                 <span className="etagere-mur">
-                  <Plat id={r.id} />
+                  <PhotoPlat id={r.id} />
                 </span>
                 <span className="etagere-reglette" />
                 <span className="etagere-etiquette">

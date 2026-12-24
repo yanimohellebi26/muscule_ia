@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Produit from '../../components/dessins/Produit';
+import { PhotoProduit } from '../../components/common/Photo/Photo';
 import { useApp } from '../../context/AppContext';
 import { poidsActuel } from '../../hooks/useDonnees';
 import {
@@ -21,7 +21,7 @@ const PRODUIT_ALLERGENE = {
   oeuf: 'oeufs',
   poisson: 'sardines',
   arachide: 'beurre_cacahuete',
-  fruits_a_coque: 'noix',
+  fruits_a_coque: 'noisettes',
   soja: 'sauce_soja',
   sesame: 'sesame',
 };
@@ -234,7 +234,7 @@ function Profile() {
                     onChange={changer}
                   />
                   <span>
-                    <Produit id={PRODUIT_ALLERGENE[a.id]} />
+                    <PhotoProduit id={PRODUIT_ALLERGENE[a.id]} />
                     {a.libelle}
                   </span>
                 </label>

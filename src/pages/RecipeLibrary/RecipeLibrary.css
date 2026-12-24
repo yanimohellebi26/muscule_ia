@@ -69,14 +69,7 @@
 }
 
 .etagere-biblio {
-  --colonnes: 5;
-  --taille-plat: 178px;
-}
-
-@media (max-width: 1150px) {
-  .etagere-biblio {
-    --colonnes: 4;
-  }
+  --colonnes: 4;
 }
 
 @media (max-width: 860px) {

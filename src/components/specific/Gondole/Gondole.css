@@ -1,6 +1,6 @@
 .gondole {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   /* la réglette court jusqu'au bout, même sous une rangée incomplète */
   background: linear-gradient(var(--mur) 92px, #7fb497 92px 95px, var(--reglette) 95px) 0 0 / 100% 120px;
 }
@@ -12,26 +12,22 @@
   cursor: pointer;
 }
 
-.gondole .produit {
+.gondole .photo-produit {
   height: 92px;
   width: 100%;
-  padding: 0.6rem 0.4rem 0;
+  padding: 4px 3px 0;
+  background: none;
   box-sizing: border-box;
-  transition: transform 0.18s ease-in;
-  transform-origin: 50% 100%;
+  transition: filter 0.18s ease-in;
 }
 
-.gondole label:hover .produit {
-  transform: translateY(-5px);
+.gondole label:hover .photo-produit {
+  filter: brightness(1.08);
 }
 
 /* L'article quitte le rayon ; il reste sa place, en creux. */
-.gondole .pris .produit {
+.gondole .pris .photo-produit {
   animation: prendre 0.32s ease-in both;
-}
-
-.gondole .pris:hover .produit {
-  transform: none;
 }
 
 @keyframes prendre {
@@ -146,7 +142,7 @@
   flex-shrink: 0;
 }
 
-.tapis-articles .produit {
+.tapis-articles .photo-produit {
   display: block;
   width: 66px;
 }
@@ -194,11 +190,11 @@
 
 @media (max-width: 899px) {
   .gondole {
-    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
     background: linear-gradient(var(--mur) 68px, #7fb497 68px 71px, var(--reglette) 71px) 0 0 / 100% 92px;
   }
 
-  .gondole .produit {
+  .gondole .photo-produit {
     height: 68px;
   }
 
@@ -232,7 +228,7 @@
     flex-basis: 46px;
   }
 
-  .tapis-articles .produit {
+  .tapis-articles .photo-produit {
     width: 44px;
   }
 
@@ -261,7 +257,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gondole .pris .produit {
+  .gondole .pris .photo-produit {
     opacity: 0.13;
     filter: grayscale(1);
   }

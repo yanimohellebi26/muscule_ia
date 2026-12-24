@@ -2,9 +2,9 @@ import donnees from '../data/recettes.json';
 import { aliment, existeAliment } from './aliments';
 import { FILTRES, RECETTES, TYPES, calculerRecette, filtrerRecettes, recette } from './recettes';
 
-test('25 à 30 recettes, identifiants uniques, les trois types représentés', () => {
-  expect(RECETTES.length).toBeGreaterThanOrEqual(25);
-  expect(RECETTES.length).toBeLessThanOrEqual(30);
+test('30 recettes, identifiants uniques, les trois types représentés', () => {
+  expect(RECETTES.length).toBeGreaterThanOrEqual(30);
+  expect(RECETTES.length).toBeLessThanOrEqual(80);
   expect(new Set(RECETTES.map((r) => r.id)).size).toBe(RECETTES.length);
   for (const t of Object.keys(TYPES)) expect(RECETTES.some((r) => r.type === t)).toBe(true);
 });
@@ -71,4 +71,21 @@ test('les filtres se cumulent', () => {
     expect.arrayContaining(['couscous_pois_chiches', 'houmous_carottes'])
   );
   for (const f of FILTRES) expect(filtrerRecettes(RECETTES, { filtres: [f.id] }).length).toBeGreaterThan(0);
+});
+
+test('chaque recette adaptée cite sa source, son adresse, sa licence et ce qui a changé', () => {
+  const adaptees = donnees.recettes.filter((r) => 'source' in r);
+  for (const { source } of adaptees) {
+    expect(source.titre).toMatch(/\S/);
+    expect(source.url).toMatch(/^https:\/\/(fr|en)\.wikibooks\.org\/wiki\//);
+    expect(source.licence).toBe('CC BY-SA 4.0');
+    expect(source.changements).toMatch(/\S/);
+  }
+});
+
+test('la recherche ignore les accents et l’ordre des mots', () => {
+  const ids = (texte) => filtrerRecettes(RECETTES, { texte }).map((r) => r.id);
+  expect(ids('oeufs epinards')).toContain('pates_epinards_oeuf');
+  expect(ids('Œufs épinards')).toEqual(ids('oeufs epinards'));
+  expect(ids('zzz')).toEqual([]);
 });

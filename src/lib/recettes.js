@@ -28,6 +28,14 @@ export function calculerRecette(r, portions = 1) {
   return { ...total, allergenes: [...allergenes].sort(), categories: [...categories] };
 }
 
+const sansAccent = (s) =>
+  s
+    .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/’/g, "'")
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
 function enrichir(r) {
   const c = calculerRecette(r);
   const vegetarien = !c.categories.includes('viande') && !c.categories.includes('poisson');
@@ -38,7 +46,8 @@ function enrichir(r) {
     sans_gluten: !c.allergenes.includes('gluten'),
     vegetarien,
   };
-  return { ...r, par_portion: c, etiquettes };
+  const recherche = sansAccent([r.nom, ...r.ingredients.map((i) => aliment(i.aliment).nom)].join(' | '));
+  return { ...r, par_portion: c, etiquettes, recherche };
 }
 
 export const RECETTES = donnees.recettes.map(enrichir);
@@ -63,16 +72,15 @@ export const FILTRES = [
   { id: 'vegetarien', libelle: 'Végétarien' },
 ];
 
+// Chaque mot tapé doit se trouver dans le nom ou les ingrédients, avec ou sans accents.
 // filtres : liste d'identifiants d'étiquettes, tous exigés ; type : '' ou un type de TYPES
 export function filtrerRecettes(liste, { filtres = [], type = '', texte = '' } = {}) {
-  const t = texte.trim().toLowerCase();
+  const mots = sansAccent(texte).split(/\s+/).filter(Boolean);
   return liste.filter(
     (r) =>
       (!type || r.type === type) &&
       filtres.every((f) => r.etiquettes[f]) &&
-      (!t ||
-        r.nom.toLowerCase().includes(t) ||
-        r.ingredients.some((i) => aliment(i.aliment).nom.toLowerCase().includes(t)))
+      mots.every((m) => r.recherche.includes(m))
   );
 }
 

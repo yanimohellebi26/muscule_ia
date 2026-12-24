@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
 import Mouvement from '../../components/dessins/Mouvement';
-import Produit from '../../components/dessins/Produit';
+import { PhotoProduit } from '../../components/common/Photo/Photo';
 import Etagere from '../../components/specific/Etagere/Etagere';
 import Nutrition from '../../components/specific/Nutrition/Nutrition';
 import { sommeCochee, useCibles, useListe, usePlan } from '../../hooks/useDonnees';
@@ -80,7 +80,7 @@ function Courses({ liste, coches }) {
       </p>
       <div className="tableau-courses-rayon" aria-hidden="true">
         {(restants.length ? restants : articles).slice(0, 12).map((a) => (
-          <Produit key={a.id} id={a.id} />
+          <PhotoProduit key={a.id} id={a.id} nom={a.nom} />
         ))}
       </div>
       <dl className="chiffres">

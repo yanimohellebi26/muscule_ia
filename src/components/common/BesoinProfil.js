@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import Produit from '../dessins/Produit';
+import { PhotoPlat } from './Photo/Photo';
 import './BesoinProfil.css';
 
-const RAYON = ['pates', 'lentilles_vertes', 'oeufs', 'lait', 'banane', 'tomates_pelees', 'flocons_avoine', 'carotte'];
+const RAYON = ['porridge_banane', 'chili_sin_carne', 'dahl_lentilles', 'wraps_poulet', 'pancakes_banane'];
 
 // Écran affiché par les pages qui ont besoin d'un profil quand il n'y en a pas encore.
 function BesoinProfil({ titre }) {
@@ -24,7 +24,7 @@ function BesoinProfil({ titre }) {
       </div>
       <div className="rayon-vide" aria-hidden="true">
         {RAYON.map((id) => (
-          <Produit key={id} id={id} />
+          <PhotoPlat key={id} id={id} />
         ))}
       </div>
     </div>
