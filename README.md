@@ -8,13 +8,13 @@ Application web pour les étudiants qui font de la musculation avec un petit bud
 
 ![Accueil : la semaine d'exemple posée sur des rayonnages, avec le prix et les protéines de chaque plat](docs/captures/semaine.png)
 
-![Repas de la semaine : coût des quantités mangées et ticket de caisse, comparés au budget](docs/captures/repas.png)
+![Repas de la semaine : chaque journée sur une étagère, plats dessinés au-dessus de leur étiquette de prix](docs/captures/repas.png)
 
 | Liste de courses | Séances |
 |---|---|
-| ![Liste de courses en ticket de caisse, articles rayés](docs/captures/courses.png) | ![Programme de trois séances sans matériel](docs/captures/seances.png) |
+| ![Liste de courses : ticket rayé au stylo, rayon et tapis de caisse](docs/captures/courses.png) | ![Séances sans matériel, un schéma de mouvement par exercice](docs/captures/seances.png) |
 | **Suivi** | **Tableau de bord** |
-| ![Courbe de poids et dépenses comparées au budget](docs/captures/suivi.png) | ![Cibles et détail du calcul](docs/captures/tableau.png) |
+| ![Courbe de poids et dépenses comparées au budget](docs/captures/suivi.png) | ![Menu du jour, cibles, prochaine séance et courses](docs/captures/tableau.png) |
 
 ## Ce que fait l'application
 
@@ -22,11 +22,11 @@ Application web pour les étudiants qui font de la musculation avec un petit bud
 |---|---|
 | Profil | Âge, taille, poids, objectif, budget, matériel, séances, allergies. Ni nom, ni e-mail, ni mot de passe |
 | Accueil | Une semaine d'exemple complète, calculée par le même code, et son ticket de caisse à rayer |
-| Tableau de bord | Le menu du jour avec prix et protéines ; calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
-| Repas | Sept jours composés parmi 30 recettes, coût des quantités mangées sous le budget et prix à payer en caisse côte à côte, sans les allergènes déclarés ; ajustement par une phrase libre |
-| Recettes | Bibliothèque avec filtres ; macros et coût calculés depuis la base d'aliments |
-| Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression ; un article rayé s'ajoute au panier, suivi en haut de l'écran |
-| Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices, progression sur quatre semaines |
+| Tableau de bord | Le menu du jour avec prix et protéines, la prochaine séance et les courses à faire ; calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
+| Repas | Sept jours composés parmi 30 recettes, chaque plat ouvrant sa fiche ; coût des quantités mangées sous le budget et prix à payer en caisse côte à côte, sans les allergènes déclarés ; ajustement par une phrase libre |
+| Recettes | 30 plats dessinés, avec recherche et filtres ; macros et coût calculés depuis la base d'aliments |
+| Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression ; un article rayé sur le ticket ou touché en rayon passe sur le tapis de caisse et s'ajoute au panier |
+| Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices avec leur schéma de mouvement, progression sur quatre semaines |
 | Suivi | Poids et dépenses par semaine, courbes, écart au budget ; les cibles suivent la dernière pesée |
 
 Le ticket de la semaine et le budget restent visibles dans l'en-tête de toutes les pages. Les données restent dans le `localStorage` du navigateur. En mode exemple, rien n'est écrit.
@@ -152,6 +152,7 @@ La CI GitHub Actions enchaîne ces quatre étapes. `npm run test:demo` rejoue le
 ```
 api/coach.js          fonction serveur (Vercel) ; logique dans api/_lib/coach.js
 src/lib/              calculs : nutrition, planificateur, recuit, courses, séances, suivi, coach
+src/components/       éléments d'interface ; dessins/ contient les plats, produits et mouvements en SVG
 src/data/             aliments, recettes, exercices, profil d'exemple
 src/pages/            une page par dossier
 src/context/          état global et sauvegarde locale
@@ -166,6 +167,10 @@ e2e/                  parcours Playwright, serveur local, captures
 - **Prix** : 12 prix viennent des [prix moyens de vente au détail de l'INSEE](https://bdm.insee.fr/series/sdmx/data/IPC-PM-2015) (métropole, novembre 2026 ; `scripts/prix_insee.py` les relit). L'INSEE ne publie pas de prix moyen pour le riz, les pâtes, les œufs ou le lait : les 43 autres prix sont des **estimations non vérifiées** d'un produit premier prix, datées de décembre 2026, et l'application les affiche comme telles.
 - Les prix INSEE des fruits et légumes sont au kilo acheté ; une part comestible approximative (65 % pour la banane, 90 % pour la carotte…) les ramène au poids réellement mangé.
 - Les allergènes sont indicatifs (huit familles) : vérifier l'étiquette du produit acheté.
+
+## Dessins
+
+Les 30 plats, les produits et les 45 schémas de mouvement sont des SVG originaux écrits dans `src/components/dessins/`. Un plat ne montre que des ingrédients de sa recette. Les mouvements viennent d'un squelette articulé dont les membres gardent leur longueur ; les muscles travaillés sont en orange. Un test vérifie que chaque recette, aliment et exercice a son dessin.
 
 ## Technologies
 
