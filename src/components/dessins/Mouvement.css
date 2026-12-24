@@ -1,0 +1,81 @@
+.mvt {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mvt path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mvt .mvt-sol {
+  stroke: #41584d;
+  stroke-width: 3;
+}
+
+.mvt .mvt-corps {
+  stroke: #f3f6f0;
+}
+
+.mvt .mvt-plein {
+  fill: #f3f6f0;
+}
+
+.mvt .mvt-bord {
+  stroke: #1a2b24;
+}
+
+.mvt .mvt-loin {
+  stroke: #8ea197;
+}
+
+.mvt-tete {
+  fill: #f3f6f0;
+}
+
+.mvt .mvt-muscle {
+  stroke: #ff8a4c;
+}
+
+.mvt .mvt-fer {
+  stroke: #5f7a6d;
+}
+
+.mvt .mvt-bloc {
+  fill: #5f7a6d;
+}
+
+.mvt .mvt-cable {
+  stroke: #8ea197;
+  stroke-width: 2;
+}
+
+.mvt .mvt-charge {
+  stroke: #7fc49b;
+}
+
+.mvt-disque,
+.mvt .mvt-sac {
+  fill: #7fc49b;
+}
+
+.mvt-disque-creux {
+  fill: #5a9c76;
+}
+
+.mvt-axe {
+  fill: #f3f6f0;
+}
+
+.mvt .mvt-sac-trait {
+  stroke: #3f7a58;
+  stroke-width: 3;
+}
+
+.mvt .mvt-fleche {
+  stroke: #8ea197;
+  stroke-width: 3;
+}
