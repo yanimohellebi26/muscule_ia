@@ -50,13 +50,13 @@
   align-items: stretch;
   background: var(--surface);
   border: 1.5px solid var(--trait-fort);
-  border-radius: 8px;
+  border-radius: var(--rayon);
   overflow: hidden;
 }
 
 .champ-saisie:focus-within {
-  border-color: var(--bleu);
-  box-shadow: 0 0 0 3px var(--bleu-pale);
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px var(--action-pale);
 }
 
 .champ-saisie input {
@@ -65,7 +65,6 @@
   border: 0;
   font: inherit;
   font-size: var(--t-2);
-  font-variant-numeric: tabular-nums;
   padding: 0.55rem 0.75rem;
   background: transparent;
   color: var(--encre);
@@ -126,20 +125,20 @@
   display: inline-block;
   padding: 0.5rem 0.95rem;
   border: 1.5px solid var(--trait-fort);
-  border-radius: 999px;
+  border-radius: var(--rayon);
   background: var(--surface);
   cursor: pointer;
   user-select: none;
 }
 
 .choix-option input:checked + span {
-  background: var(--bleu);
-  border-color: var(--bleu);
+  background: var(--action);
+  border-color: var(--action);
   color: #fff;
 }
 
 .choix-option input:focus-visible + span {
-  outline: 3px solid var(--bleu);
+  outline: 3px solid var(--action);
   outline-offset: 2px;
 }
 

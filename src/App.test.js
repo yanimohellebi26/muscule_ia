@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import App, { Routage } from './App';
@@ -54,6 +54,45 @@ test('l’en-tête et le pied de page sont communs à toutes les pages', () => {
   rendreA('/recettes');
   expect(screen.getByRole('navigation', { name: /navigation principale/i })).toBeInTheDocument();
   expect(screen.getByText(/pas un avis de professionnel de santé/i)).toBeInTheDocument();
+});
+
+describe('accueil et mesure du budget', () => {
+  test('la semaine d’exemple est affichée avec prix et protéines, sans profil ni écriture', async () => {
+    rendreA('/');
+    const semaine = screen.getByRole('table', { name: /prix et protéines/i });
+    expect(within(semaine).getAllByText(/^\d+ g de prot\.$/)).toHaveLength(28);
+    await userEvent.click(screen.getByRole('checkbox', { name: /bananes/i }));
+    expect(screen.getByText(/^1 \/ 25 articles dans le panier$/)).toBeInTheDocument();
+    expect(localStorage).toHaveLength(0);
+  });
+
+  test.each(['/', '/tableau', '/repas', '/recettes', '/courses', '/seances', '/suivi', '/profil'])(
+    'le budget de la semaine est dans l’en-tête de %s',
+    (chemin) => {
+      localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ profil: profilExemple }));
+      rendreA(chemin);
+      expect(within(screen.getAllByRole('banner')[0]).getByRole('link', { name: /pour 35 €$/ })).toBeInTheDocument();
+    }
+  );
+
+  test('sur la page Courses, la mesure de l’en-tête suit les articles rayés', async () => {
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ profil: profilExemple }));
+    rendreA('/courses');
+    const mesure = within(screen.getAllByRole('banner')[0]).getByRole('link', { name: /pour 35 €$/ });
+    expect(mesure).toHaveTextContent('Panier 0,00 €');
+    await userEvent.click(screen.getByRole('checkbox', { name: /bananes/i }));
+    expect(mesure).toHaveTextContent('Panier 2,52 €');
+  });
+
+  test('le menu s’ouvre, se ferme avec Échap et rend le focus', async () => {
+    rendreA('/');
+    const menu = screen.getByRole('button', { name: 'Menu' });
+    await userEvent.click(menu);
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{Escape}');
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveFocus();
+  });
 });
 
 describe('état global', () => {

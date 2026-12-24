@@ -34,7 +34,7 @@
   font: inherit;
   padding: 0 0.8rem;
   border: 1.5px solid var(--trait-fort);
-  border-radius: 8px;
+  border-radius: var(--rayon);
   background: var(--surface);
   color: var(--encre);
 }

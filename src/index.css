@@ -1,39 +1,39 @@
-/* Système visuel de NUTRI-MIND.
-   Un carnet d'étudiant : papier gris-bleu, encre bleue de stylo bille,
-   et une seule couleur vive, le jaune des étiquettes de prix, réservée à l'argent. */
+/* Système visuel de NUTRI-MIND : le supermarché.
+   Carrelage gris, papier de ticket, tablettes en métal et encre. Le jaune des étiquettes est réservé
+   aux prix, le rouge à ce qui dépasse le budget et aux erreurs. */
 
 :root {
-  --papier: #eef1f3;
+  --papier: #e8ebea;
   --surface: #ffffff;
-  --encre: #1b2433;
-  --encre-douce: #4a5568;
-  --trait: #d3d9e0;
-  --trait-fort: #a9b3bf;
-  --bleu: #2445c4;
-  --bleu-fonce: #1a3399;
-  --bleu-pale: #e4e9fb;
+  --metal: #c9d0cd;
+  --encre: #1c2120;
+  --encre-douce: #4d5654;
+  --trait: #d2d8d5;
+  --trait-fort: #8f9b97;
+  --action: #1c2120;
+  --action-fonce: #3a4442;
+  --action-pale: #dde2e0;
   --etiquette: #ffd84d;
-  --vert: #1e7d55;
-  --vert-pale: #e2f3ea;
-  --rouge: #b42318;
-  --rouge-pale: #fdecea;
-  --proteines: #2445c4;
+  --vert: #1e6e4c;
+  --rouge: #b8301c;
+  --rouge-pale: #f8e4e0;
+  --proteines: #3f6078;
   --glucides: #d89a00;
-  --lipides: #3a9c83;
+  --lipides: #87938f;
 
-  --police: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --etroit: 72%;
+  --police: 'Radio Canada Big Variable', 'Radio Canada Big', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-ticket: 'Sometype Mono Variable', 'Sometype Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --t-0: 0.8rem;
+  --t-0: 0.85rem;
   --t-1: 1rem;
-  --t-2: 1.25rem;
-  --t-3: 1.563rem;
-  --t-4: 1.953rem;
-  --t-5: 2.441rem;
-  --t-6: 3.4rem;
+  --t-2: 1.2rem;
+  --t-3: 1.45rem;
+  --t-4: 1.75rem;
+  --t-5: 2.2rem;
+  --t-6: 3.5rem;
 
-  --rayon: 10px;
-  --largeur: 1120px;
+  --rayon: 4px;
+  --largeur-page: 1280px;
 }
 
 *,
@@ -60,11 +60,11 @@ h1,
 h2,
 h3,
 h4 {
-  font-stretch: var(--etroit);
-  font-weight: 800;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
   margin: 0 0 0.5em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 h1 {
@@ -77,7 +77,7 @@ h2 {
 
 h3 {
   font-size: var(--t-2);
-  font-weight: 750;
+  font-weight: 700;
 }
 
 p {
@@ -86,16 +86,16 @@ p {
 }
 
 a {
-  color: var(--bleu);
+  color: var(--action);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--bleu-fonce);
+  color: var(--action-fonce);
 }
 
 :focus-visible {
-  outline: 3px solid var(--bleu);
+  outline: 3px solid var(--action);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -114,7 +114,7 @@ table {
   left: 1rem;
   top: -4rem;
   z-index: 20;
-  background: var(--bleu);
+  background: var(--action);
   color: #fff;
   padding: 0.6rem 1rem;
   border-radius: 6px;
@@ -129,10 +129,6 @@ main {
   min-height: 70vh;
 }
 
-.chiffres {
-  font-variant-numeric: tabular-nums;
-}
-
 .visuellement-cache {
   position: absolute;
   width: 1px;
@@ -145,7 +141,7 @@ main {
 /* Mise en page */
 
 .page {
-  max-width: var(--largeur);
+  max-width: var(--largeur-page);
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
 }
@@ -162,7 +158,6 @@ main {
 
 .panneau {
   background: var(--surface);
-  border: 1px solid var(--trait);
   border-radius: var(--rayon);
   padding: 1.5rem;
 }
@@ -194,9 +189,9 @@ main {
   font-size: var(--t-1);
   line-height: 1.2;
   padding: 0.8em 1.3em;
-  border-radius: 8px;
-  border: 2px solid var(--bleu);
-  background: var(--bleu);
+  border-radius: var(--rayon);
+  border: 2px solid var(--action);
+  background: var(--action);
   color: #fff;
   text-decoration: none;
   cursor: pointer;
@@ -204,8 +199,8 @@ main {
 }
 
 .bouton:hover {
-  background: var(--bleu-fonce);
-  border-color: var(--bleu-fonce);
+  background: var(--action-fonce);
+  border-color: var(--action-fonce);
   color: #fff;
 }
 
@@ -216,12 +211,12 @@ main {
 
 .bouton-second {
   background: transparent;
-  color: var(--bleu);
+  color: var(--action);
 }
 
 .bouton-second:hover {
-  background: var(--bleu-pale);
-  color: var(--bleu-fonce);
+  background: var(--action-pale);
+  color: var(--action-fonce);
 }
 
 .bouton-discret {
@@ -250,8 +245,7 @@ main {
 
 .prix {
   display: inline-block;
-  font-variant-numeric: tabular-nums;
-  font-weight: 750;
+  font-weight: 700;
   white-space: nowrap;
   background: var(--etiquette);
   color: var(--encre);
@@ -267,7 +261,7 @@ main {
   font-size: var(--t-0);
   font-weight: 650;
   padding: 0.2em 0.7em;
-  border-radius: 999px;
+  border-radius: var(--rayon);
   background: var(--papier);
   border: 1px solid var(--trait);
   color: var(--encre-douce);
@@ -276,10 +270,9 @@ main {
 /* Messages */
 
 .alerte {
-  border-left: 4px solid var(--rouge);
   background: var(--rouge-pale);
   padding: 0.9rem 1.1rem;
-  border-radius: 0 var(--rayon) var(--rayon) 0;
+  border-radius: var(--rayon);
 }
 
 .alerte p:last-child {
@@ -287,10 +280,9 @@ main {
 }
 
 .info {
-  border-left: 4px solid var(--bleu);
-  background: var(--bleu-pale);
+  background: var(--action-pale);
   padding: 0.9rem 1.1rem;
-  border-radius: 0 var(--rayon) var(--rayon) 0;
+  border-radius: var(--rayon);
 }
 
 .info p:last-child {
@@ -299,9 +291,9 @@ main {
 
 @media (max-width: 640px) {
   :root {
-    --t-5: 2rem;
-    --t-4: 1.7rem;
-    --t-6: 2.5rem;
+    --t-5: 1.75rem;
+    --t-4: 1.5rem;
+    --t-6: 2.15rem;
   }
 
   .page {

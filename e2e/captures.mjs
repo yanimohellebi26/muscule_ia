@@ -15,6 +15,7 @@ const pages = [
   ['courses', 'Courses'],
   ['seances', 'Séances'],
   ['suivi', 'Suivi'],
+  ['profil', 'Profil'],
 ];
 
 const navigateur = await chromium.launch({ channel: 'chrome', headless: true });
@@ -29,10 +30,14 @@ for (const [largeur, hauteur, suffixe] of [
   page.on('pageerror', (e) => erreurs.push(String(e)));
   await page.goto(base + '/');
   await page.screenshot({ path: `${dossier}/accueil${suffixe}.png` });
+  await page.locator('.accueil-section').first().screenshot({ path: `${dossier}/semaine${suffixe}.png` });
   await page.getByRole('button', { name: 'Voir un exemple' }).click();
   for (const [nom, lien] of pages) {
-    await page.getByRole('navigation').getByRole('link', { name: lien, exact: true }).click();
-    await page.waitForTimeout(200);
+    const cible = page.getByRole('navigation').getByRole('link', { name: lien, exact: true });
+    if (!(await cible.isVisible())) await page.getByRole('button', { name: 'Menu' }).click();
+    await cible.click();
+    if (nom === 'courses') for (const i of [0, 1, 3]) await page.getByRole('checkbox').nth(i).click();
+    await page.waitForTimeout(400);
     await page.screenshot({ path: `${dossier}/${nom}${suffixe}.png`, fullPage: process.env.PLEINE_PAGE === '1' });
   }
   if (erreurs.length) console.log(`Erreurs console (${largeur}px) :`, erreurs);

@@ -31,29 +31,33 @@
 .courbe-axe {
   fill: var(--encre-douce);
   font-size: 12px;
-  font-variant-numeric: tabular-nums;
 }
 
 .courbe-ligne {
   fill: none;
-  stroke: var(--bleu);
+  stroke: var(--action);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .courbe-point {
-  fill: var(--bleu);
+  fill: var(--action);
   stroke: var(--surface);
   stroke-width: 2;
 }
 
 .courbe-barre {
-  fill: var(--bleu);
+  fill: var(--action);
 }
 
 .courbe-barre.actif {
-  fill: var(--bleu-fonce);
+  fill: var(--action-fonce);
+}
+
+/* La part d'une barre au-dessus du budget. */
+.courbe-trop {
+  fill: var(--rouge);
 }
 
 .courbe-reference {

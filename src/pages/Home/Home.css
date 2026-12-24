@@ -1,113 +1,178 @@
-.accueil {
-  max-width: var(--largeur);
-  margin: 0 auto;
-  padding: 0 1.25rem 4rem;
+/* La photo a un bord gauche presque noir : le bandeau prend cette teinte et la prolonge. */
+.accueil-hero {
+  --nuit: #08120d;
+  position: relative;
+  background: var(--nuit);
+  color: #fff;
+  overflow: hidden;
 }
 
-.accueil-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-  padding: 3.5rem 0 3rem;
+.accueil-photo {
+  position: absolute;
+  top: 0;
+  right: max(0px, calc((100% - 1600px) / 2));
+  height: 100%;
+  width: auto;
+  -webkit-mask: linear-gradient(to right, #0000, #000 28%);
+  mask: linear-gradient(to right, #0000, #000 28%);
+}
+
+.accueil-texte {
+  position: relative;
+  max-width: var(--largeur-page);
+  min-height: min(620px, calc(100vh - 64px));
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .accueil-texte h1 {
   font-size: var(--t-6);
-  font-stretch: 66%;
-  font-weight: 850;
-  line-height: 1;
-  letter-spacing: -0.015em;
+  line-height: 1.06;
+  max-width: 11.5em;
   margin-bottom: 0.45em;
 }
 
-.accueil-chapo {
-  font-size: var(--t-2);
-  line-height: 1.45;
-  color: var(--encre-douce);
-  max-width: 40ch;
+.accueil-texte p {
+  max-width: 31rem;
+  font-size: 1.15rem;
   margin-bottom: 1.75rem;
 }
 
-.accueil-texte .note {
-  margin-top: 1rem;
+.accueil-texte .accueil-donnees {
+  font-size: 1rem;
+  margin: 1.1rem 0 0;
+  color: #c9d0cd;
 }
 
-.accueil-photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: var(--rayon);
+.accueil-hero .bouton {
+  background: #fff;
+  border-color: #fff;
+  color: var(--encre);
 }
 
-.accueil-etapes {
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--trait);
+.accueil-hero .bouton:hover {
+  background: var(--metal);
+  border-color: var(--metal);
 }
 
-.accueil-etapes ol {
-  list-style: none;
-  counter-reset: etape;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+.accueil-hero .bouton-second {
+  background: transparent;
+  color: #fff;
 }
 
-.accueil-etapes li {
-  counter-increment: etape;
-  border-top: 3px solid var(--encre);
-  padding-top: 0.9rem;
+.accueil-hero .bouton-second:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--encre);
 }
 
-.accueil-etapes li::before {
-  content: counter(etape);
-  display: block;
-  font-stretch: 62%;
-  font-weight: 900;
+.accueil-hero :focus-visible {
+  outline-color: #fff;
+}
+
+.accueil-section {
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 0;
+}
+
+.accueil-section h2 {
   font-size: var(--t-5);
-  line-height: 1;
-  color: var(--bleu);
-  margin-bottom: 0.4rem;
 }
 
-.accueil-etapes p {
-  color: var(--encre-douce);
+.accueil-section:last-child {
+  padding-bottom: 5rem;
+}
+
+.accueil-intro {
+  margin-bottom: 2rem;
+}
+
+.accueil-ouvrir {
+  margin-top: 1.75rem;
+}
+
+.accueil-courses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 4rem;
+  align-items: start;
+}
+
+.accueil-courses-texte {
+  position: sticky;
+  top: 100px;
+}
+
+.accueil-courses-texte h2 {
+  margin-bottom: 0.9em;
 }
 
 .accueil-ia {
-  padding: 2.5rem 0 0;
-  border-top: 1px solid var(--trait);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 4rem;
 }
 
-.accueil-ia .grille-2 {
-  margin-top: 1.25rem;
-}
-
-.accueil-ia p {
-  color: var(--encre-douce);
-}
-
-@media (max-width: 900px) {
-  .accueil-hero {
+@media (max-width: 1099px) {
+  .accueil-courses {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding-top: 1.75rem;
+    gap: 1.5rem;
   }
 
-  .accueil-photo {
-    order: -1;
+  .accueil-courses-texte {
+    position: static;
   }
 
-  .accueil-etapes ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .accueil-courses .ticket {
+    justify-self: center;
   }
 }
 
-@media (max-width: 560px) {
-  .accueil-etapes ol {
+/* Écran moyen : bandeau plus bas, texte étroit, pour laisser l'haltère dégagé. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .accueil-texte {
+    min-height: 0;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .accueil-texte h1 {
+    font-size: 2.9rem;
+  }
+
+  .accueil-texte p {
+    max-width: 25rem;
+  }
+}
+
+/* Texte sous la photo : entière, d'un bord à l'autre. */
+@media (max-width: 899px) {
+  .accueil-photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    -webkit-mask: linear-gradient(to top, #0000, #000 22%);
+    mask: linear-gradient(to top, #0000, #000 22%);
+  }
+
+  .accueil-texte {
+    min-height: 0;
+    padding: 0 1.25rem 2.5rem;
+  }
+
+  .accueil-texte p {
+    margin-bottom: 1.4rem;
+  }
+
+  .accueil-section {
+    padding-top: 3rem;
+  }
+
+  .accueil-ia {
     grid-template-columns: 1fr;
   }
 }

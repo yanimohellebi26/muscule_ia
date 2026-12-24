@@ -64,12 +64,15 @@ function Courbe({ titre, type, points, format, reference }) {
             const sommet = y(p.valeur);
             const r = Math.min(4, base - sommet);
             const g = x(i) - epaisseur / 2;
+            const limite = reference ? y(reference.valeur) : sommet;
             return (
-              <path
-                key={p.semaine}
-                className={`courbe-barre${actif === i ? ' actif' : ''}`}
-                d={`M${g} ${base}V${sommet + r}q0 ${-r} ${r} ${-r}h${epaisseur - 2 * r}q${r} 0 ${r} ${r}V${base}Z`}
-              />
+              <g key={p.semaine}>
+                <path
+                  className={`courbe-barre${actif === i ? ' actif' : ''}`}
+                  d={`M${g} ${base}V${sommet + r}q0 ${-r} ${r} ${-r}h${epaisseur - 2 * r}q${r} 0 ${r} ${r}V${base}Z`}
+                />
+                {limite > sommet && <rect className="courbe-trop" x={g} y={sommet} width={epaisseur} height={limite - sommet} />}
+              </g>
             );
           })}
         {type === 'ligne' && (

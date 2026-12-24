@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
 import Macros from '../../components/specific/Macros/Macros';
-import { useCibles } from '../../hooks/useDonnees';
+import Rayonnage from '../../components/specific/Rayonnage/Rayonnage';
+import { useCibles, usePlan } from '../../hooks/useDonnees';
 import { expliquerCalcul } from '../../lib/nutrition';
 import { resumeProfil } from '../../lib/profil';
 import './Dashboard.css';
@@ -12,6 +13,7 @@ const nf = (x) => Math.round(x).toLocaleString('fr-FR');
 function Dashboard() {
   const { etat } = useApp();
   const cibles = useCibles();
+  const plan = usePlan();
   if (!etat.profil) return <BesoinProfil titre="Tableau de bord" />;
   const etapes = expliquerCalcul(etat.profil, cibles);
 
@@ -24,16 +26,25 @@ function Dashboard() {
         </p>
       </div>
 
-      <section className="tableau-cibles panneau" aria-labelledby="titre-cibles">
-        <h2 id="titre-cibles">Tes cibles par jour</h2>
-        <div className="tableau-cibles-grille">
-          <p className="tableau-kcal chiffres">
-            <strong>{nf(cibles.calories)}</strong>
-            <span>kcal par jour</span>
-          </p>
-          <Macros proteines={cibles.proteines} glucides={cibles.glucides} lipides={cibles.lipides} />
-        </div>
-      </section>
+      <div className="tableau-haut">
+        {plan.jours.length > 0 && (
+          <section className="tableau-menu" aria-labelledby="titre-menu">
+            <h2 id="titre-menu">Au menu</h2>
+            <Rayonnage plan={plan} jourInitial={(new Date().getDay() + 6) % 7} />
+          </section>
+        )}
+
+        <section className="tableau-cibles panneau" aria-labelledby="titre-cibles">
+          <h2 id="titre-cibles">Tes cibles par jour</h2>
+          <div className="tableau-cibles-grille">
+            <p className="tableau-kcal chiffres">
+              <strong>{nf(cibles.calories)}</strong>
+              <span>kcal par jour</span>
+            </p>
+            <Macros proteines={cibles.proteines} glucides={cibles.glucides} lipides={cibles.lipides} />
+          </div>
+        </section>
+      </div>
 
       <section className="tableau-calcul" aria-labelledby="titre-calcul">
         <h2 id="titre-calcul">D’où viennent ces chiffres</h2>

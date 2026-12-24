@@ -4,7 +4,7 @@
 }
 
 .bandeau-exemple-interieur {
-  max-width: var(--largeur);
+  max-width: var(--largeur-page);
   margin: 0 auto;
   padding: 0.35rem 1.25rem;
   display: flex;
@@ -33,4 +33,10 @@
 
 .bandeau-exemple :focus-visible {
   outline-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .bandeau-exemple p {
+    flex-basis: 100%;
+  }
 }

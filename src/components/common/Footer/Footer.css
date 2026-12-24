@@ -6,7 +6,7 @@
 }
 
 .pied-interieur {
-  max-width: var(--largeur);
+  max-width: var(--largeur-page);
   margin: 0 auto;
   padding: 2rem 1.25rem 2.5rem;
 }

@@ -1,14 +1,24 @@
+.tableau-haut {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1100px) {
+  .tableau-haut {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+}
+
+.tableau-menu h2,
 .tableau-cibles h2,
-.tableau-calcul h2,
-.tableau-bloc h2 {
+.tableau-calcul h2 {
   font-size: var(--t-3);
 }
 
 .tableau-cibles-grille {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: center;
+  gap: 1.5rem;
 }
 
 .tableau-kcal {
@@ -19,9 +29,8 @@
 }
 
 .tableau-kcal strong {
-  font-size: 4.2rem;
-  font-stretch: 62%;
-  font-weight: 900;
+  font-size: 3.4rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -38,23 +47,15 @@
   margin: 1rem 0 1.25rem;
   padding: 0;
   list-style: none;
-  counter-reset: calcul;
   border-top: 1px solid var(--trait);
 }
 
 .calcul-etapes li {
-  counter-increment: calcul;
   display: grid;
-  grid-template-columns: 2rem minmax(12rem, 16rem) minmax(0, 1fr);
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.7rem 0;
   border-bottom: 1px solid var(--trait);
-}
-
-.calcul-etapes li::before {
-  content: counter(calcul);
-  font-weight: 800;
-  color: var(--bleu);
 }
 
 .calcul-titre {
@@ -65,29 +66,9 @@
   color: var(--encre-douce);
 }
 
-.tableau-blocs {
-  margin-top: 2.5rem;
-}
-
-.tableau-bloc h2 {
-  margin-bottom: 0.6rem;
-}
-
-.tableau-bloc p:last-child {
-  margin-bottom: 0;
-}
-
 @media (max-width: 720px) {
-  .tableau-cibles-grille {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
   .calcul-etapes li {
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-  }
-
-  .calcul-detail {
-    grid-column: 2;
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
   }
 }

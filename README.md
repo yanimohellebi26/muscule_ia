@@ -6,11 +6,13 @@
 
 Application web pour les étudiants qui font de la musculation avec un petit budget. À partir d'un profil, elle calcule les besoins, compose une semaine de repas calée sur le budget, en tire la liste de courses et propose un programme de séances adapté au matériel.
 
-![Semaine de repas de l'exemple, avec coût, calories et protéines](docs/captures/repas.png)
+![Accueil : la semaine d'exemple posée sur des rayonnages, avec le prix et les protéines de chaque plat](docs/captures/semaine.png)
+
+![Repas de la semaine : coût des quantités mangées et ticket de caisse, comparés au budget](docs/captures/repas.png)
 
 | Liste de courses | Séances |
 |---|---|
-| ![Liste de courses par rayon](docs/captures/courses.png) | ![Programme de trois séances sans matériel](docs/captures/seances.png) |
+| ![Liste de courses en ticket de caisse, articles rayés](docs/captures/courses.png) | ![Programme de trois séances sans matériel](docs/captures/seances.png) |
 | **Suivi** | **Tableau de bord** |
 | ![Courbe de poids et dépenses comparées au budget](docs/captures/suivi.png) | ![Cibles et détail du calcul](docs/captures/tableau.png) |
 
@@ -19,14 +21,15 @@ Application web pour les étudiants qui font de la musculation avec un petit bud
 | Page | Contenu |
 |---|---|
 | Profil | Âge, taille, poids, objectif, budget, matériel, séances, allergies. Ni nom, ni e-mail, ni mot de passe |
-| Tableau de bord | Calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
+| Accueil | Une semaine d'exemple complète, calculée par le même code, et son ticket de caisse à rayer |
+| Tableau de bord | Le menu du jour avec prix et protéines ; calories et macros par jour, avec chaque étape du calcul (Mifflin-St Jeor) |
 | Repas | Sept jours composés parmi 30 recettes, coût des quantités mangées sous le budget et prix à payer en caisse côte à côte, sans les allergènes déclarés ; ajustement par une phrase libre |
 | Recettes | Bibliothèque avec filtres ; macros et coût calculés depuis la base d'aliments |
-| Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression |
+| Courses | Ingrédients regroupés par rayon, arrondis aux paquets du commerce, total comparé au budget, impression ; un article rayé s'ajoute au panier, suivi en haut de l'écran |
 | Séances | Corps entier (1 à 3 séances), haut/bas (4), push/pull/legs puis haut/bas (5), push/pull/legs deux fois (6), 45 exercices, progression sur quatre semaines |
 | Suivi | Poids et dépenses par semaine, courbes, écart au budget ; les cibles suivent la dernière pesée |
 
-Les données restent dans le `localStorage` du navigateur. En mode exemple, rien n'est écrit.
+Le ticket de la semaine et le budget restent visibles dans l'en-tête de toutes les pages. Les données restent dans le `localStorage` du navigateur. En mode exemple, rien n'est écrit.
 
 ## Où est l'IA, et où elle n'est pas
 
@@ -166,7 +169,7 @@ e2e/                  parcours Playwright, serveur local, captures
 
 ## Technologies
 
-React 19, React Router 7, Create React App, CSS sans framework, graphiques en SVG, fonction Vercel (Node.js), Jest, Playwright, GitHub Actions.
+React 19, React Router 7, Create React App, CSS sans framework, graphiques en SVG, polices [Radio Canada Big](https://fontsource.org/fonts/radio-canada-big) et [Sometype Mono](https://fontsource.org/fonts/sometype-mono) (OFL), icônes [Phosphor](https://phosphoricons.com) (MIT), fonction Vercel (Node.js), Jest, Playwright, GitHub Actions.
 
 ## Limites
 
