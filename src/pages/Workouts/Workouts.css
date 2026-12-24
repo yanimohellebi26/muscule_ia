@@ -21,15 +21,15 @@
   min-height: 44px;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--trait-fort);
-  border-radius: 8px;
+  border-radius: var(--rayon);
   background: var(--surface);
   color: var(--encre);
   cursor: pointer;
 }
 
 .seances-choix button[aria-pressed='true'] {
-  background: var(--bleu);
-  border-color: var(--bleu);
+  background: var(--action);
+  border-color: var(--action);
   color: #fff;
 }
 
@@ -46,8 +46,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  border-bottom: 3px solid var(--encre);
-  padding-bottom: 0.35rem;
+  background: var(--metal);
+  border-top: 5px solid var(--surface);
+  padding: 0.5rem 0.9rem;
 }
 
 .seance-entete h2,
@@ -56,7 +57,6 @@
 }
 
 .seance-entete p {
-  color: var(--encre-douce);
   font-size: 0.92rem;
 }
 
@@ -70,13 +70,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1rem;
-  padding: 0.85rem 0.25rem;
+  padding: 0.85rem 0.9rem;
   border-bottom: 1px solid var(--trait);
 }
 
 .seances-liste h3 {
   font-size: var(--t-1);
-  font-stretch: 100%;
   margin-bottom: 0.2rem;
 }
 
@@ -116,7 +115,7 @@
 
 .seances-volume dd {
   margin: 0;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 @media (max-width: 560px) {

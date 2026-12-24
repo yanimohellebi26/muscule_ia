@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useApp } from '../context/AppContext';
+import { listeDeCourses } from '../lib/courses';
 import { calculerCibles } from '../lib/nutrition';
 import { planifier } from '../lib/planificateur';
 
@@ -35,8 +36,31 @@ export function optionsPlan(etat, cibles) {
   };
 }
 
+// L'en-tête, l'accueil et les pages lisent la même semaine : le planificateur étant déterministe,
+// on garde ses derniers résultats au lieu de recalculer dans chaque composant.
+const semaines = new Map();
+
+export function semainePour(options) {
+  const cle = JSON.stringify(options);
+  if (!semaines.has(cle)) {
+    if (semaines.size >= 4) semaines.delete(semaines.keys().next().value);
+    semaines.set(cle, planifier(options));
+  }
+  return semaines.get(cle);
+}
+
 export function usePlan() {
   const { etat } = useApp();
   const cibles = useCibles();
-  return useMemo(() => (etat.profil ? planifier(optionsPlan(etat, cibles)) : null), [etat, cibles]);
+  return etat.profil ? semainePour(optionsPlan(etat, cibles)) : null;
+}
+
+// Liste de courses d'une semaine, ou null si la semaine est vide.
+export function useListe(plan) {
+  return useMemo(() => (plan && plan.jours.length ? listeDeCourses(plan) : null), [plan]);
+}
+
+// Prix des articles déjà rayés sur la liste.
+export function sommeCochee(liste, coches) {
+  return liste.rayons.reduce((s, r) => s + r.articles.reduce((t, a) => t + (coches[a.id] ? a.cout : 0), 0), 0);
 }

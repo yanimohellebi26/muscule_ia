@@ -48,7 +48,6 @@
 
 .macros-legende dd strong {
   font-size: var(--t-2);
-  font-stretch: var(--etroit);
 }
 
 .macros-legende dd span {

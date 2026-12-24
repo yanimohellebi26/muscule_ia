@@ -1,0 +1,130 @@
+.jauge {
+  display: block;
+  position: relative;
+  height: 10px;
+  background: var(--trait);
+}
+
+.jauge-dans,
+.jauge-trop,
+.jauge-repere {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.jauge-dans {
+  left: 0;
+  background: var(--encre);
+  transition: width 0.25s ease-out;
+}
+
+.jauge-trop {
+  background: var(--rouge);
+}
+
+/* Le trait du budget dépasse de la barre, comme un repère sur une règle. */
+.jauge-repere {
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -3px;
+  background: var(--encre);
+}
+
+.budget-entete {
+  display: block;
+  flex: 0 1 13.5rem;
+  min-width: 0;
+  padding: 0.5rem 0 0.65rem;
+  color: var(--encre-douce);
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.budget-entete-texte {
+  display: block;
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+}
+
+.budget-entete strong {
+  color: var(--encre);
+  font-size: 1rem;
+}
+
+.budget-entete .jauge {
+  height: 6px;
+}
+
+.semaine-resume {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 2.5rem;
+  max-width: 760px;
+  margin: 0 0 1.5rem;
+}
+
+.semaine-resume .mesure {
+  grid-column: 1 / -1;
+}
+
+.semaine-resume dt {
+  color: var(--encre-douce);
+  font-size: 0.95rem;
+}
+
+.semaine-resume dd {
+  margin: 0.15rem 0 0;
+  font-size: var(--t-2);
+  font-weight: 700;
+}
+
+.semaine-resume .mesure dd {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.mesure .prix {
+  justify-self: start;
+}
+
+.mesure .jauge {
+  height: 16px;
+}
+
+.semaine-resume dd .note {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.mesure .note {
+  width: 10.5rem;
+}
+
+.repas-ticket {
+  max-width: 65ch;
+  margin: 0 0 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .semaine-resume .mesure dd {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .mesure .jauge {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .mesure .note {
+    width: auto;
+  }
+
+  .semaine-resume div:not(.mesure) .note {
+    display: block;
+  }
+}

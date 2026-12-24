@@ -29,7 +29,7 @@ test('la semaine affiche sept jours et un résumé chiffré', () => {
   }
   expect(screen.getByText('Quantités mangées')).toBeInTheDocument();
   const lundi = screen.getByRole('region', { name: 'Lundi' });
-  expect(within(lundi).getAllByText(/kcal, \d+ g P/)).toHaveLength(4);
+  expect(within(lundi).getAllByText(/kcal, \d+ g de protéines/)).toHaveLength(4);
 });
 
 test('le ticket de caisse est affiché à côté du coût mangé, et le dépassement est chiffré', () => {

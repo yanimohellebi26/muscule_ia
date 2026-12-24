@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
 import { DetailRecette } from '../../components/specific/Recette/Recette';
 import Coach from '../../components/specific/Coach/Coach';
+import { ResumeSemaine, SEMAINES, TicketEtBudget } from '../../components/specific/Budget/Budget';
 import { usePlan } from '../../hooks/useDonnees';
 import { achatsSuccessifs } from '../../lib/courses';
 import { recette } from '../../lib/recettes';
@@ -13,59 +14,6 @@ import './MealPlannerPage.css';
 function ecartPourcent(kcal, cible) {
   const e = Math.round(((kcal - cible) / cible) * 100);
   return `${e > 0 ? '+' : e < 0 ? '−' : '±'}${Math.abs(e)} %`;
-}
-
-const SEMAINES = 4;
-
-export function ResumeSemaine({ plan, achats }) {
-  const { cibles, moyenne, total, budget } = plan;
-  return (
-    <dl className="semaine-resume chiffres">
-      <div>
-        <dt>Quantités mangées</dt>
-        <dd>
-          <span className="prix">{euros(total.cout)}</span> <span className="note">pour {euros(budget)} de budget</span>
-        </dd>
-      </div>
-      <div>
-        <dt>À payer en caisse</dt>
-        <dd>
-          <span className="prix">{euros(achats[0])}</span> <span className="note">en paquets entiers</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Calories par jour</dt>
-        <dd>
-          {entier(moyenne.kcal)} kcal <span className="note">cible {entier(cibles.calories)}</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Protéines par jour</dt>
-        <dd>
-          {entier(moyenne.proteines)} g <span className="note">cible {entier(cibles.proteines)}</span>
-        </dd>
-      </div>
-    </dl>
-  );
-}
-
-function TicketEtBudget({ plan, achats }) {
-  const ecart = achats[0] - plan.budget;
-  if (ecart <= 0.005) {
-    return (
-      <p className="repas-ticket">
-        Les courses de la semaine, paquets entiers compris, tiennent dans ton budget : il reste {euros(-ecart)}.
-      </p>
-    );
-  }
-  const moyenne = achats.reduce((s, x) => s + x, 0) / achats.length;
-  return (
-    <p className="repas-ticket">
-      <strong>En caisse, tu dépasses ton budget de {euros(ecart)}.</strong> Le budget est comparé à ce que tu
-      manges, mais le magasin vend des paquets entiers. Si tu refais cette semaine {SEMAINES} fois en finissant les restes, les courses
-      reviennent à {euros(moyenne)} par semaine en moyenne.
-    </p>
-  );
 }
 
 function MealPlannerPage() {
@@ -79,8 +27,8 @@ function MealPlannerPage() {
       <div className="page-entete">
         <h1>Repas de la semaine</h1>
         <p>
-          Sept jours de {etat.profil.repas} repas, choisis pour approcher tes cibles : ce que tu manges doit tenir dans
-          ton budget, avec le moins de paquets entamés possible. Une recette revient au plus trois fois.
+          Sept jours de {etat.profil.repas} repas calés sur tes cibles et ton budget. Une recette revient au plus trois
+          fois ; ouvre un plat pour voir ses ingrédients et sa préparation.
         </p>
       </div>
 
@@ -133,8 +81,9 @@ function MealPlannerPage() {
                           {x.portions !== 1 && <span className="jour-portions"> × {decimal(x.portions, 2)}</span>}
                         </span>
                         <span className="jour-chiffres chiffres">
-                          {entier(x.kcal)} kcal, {entier(x.proteines)} g P, {euros(x.cout)}
+                          {entier(x.kcal)} kcal, {entier(x.proteines)} g de protéines
                         </span>
+                        <span className="prix">{euros(x.cout)}</span>
                       </summary>
                       <DetailRecette r={r} portions={x.portions} />
                     </details>

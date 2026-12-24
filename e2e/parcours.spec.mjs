@@ -20,20 +20,29 @@ async function sansDebordement(page) {
   expect(trop).toBeLessThanOrEqual(0);
 }
 
+// Sur téléphone, Recettes, Tableau de bord et Profil s'ouvrent par le bouton Menu.
+async function ouvrir(page, nom) {
+  const menu = page.getByRole('navigation', { name: 'Navigation principale' });
+  const lien = menu.getByRole('link', { name: nom, exact: true });
+  if (!(await lien.isVisible())) await menu.getByRole('button', { name: 'Menu' }).click();
+  await lien.click();
+}
+
 test('visiteur : toutes les pages de l’exemple, sans rien enregistrer', async ({ page }) => {
   await page.goto('/');
   await sansDebordement(page);
   await page.getByRole('button', { name: 'Voir un exemple' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Tableau de bord' })).toBeVisible();
-  const menu = page.getByRole('navigation', { name: 'Navigation principale' });
   for (const [lien, titre] of [
     ['Repas', 'Repas de la semaine'],
     ['Recettes', /recettes/i],
     ['Courses', 'Liste de courses'],
     ['Séances', 'Séances'],
     ['Suivi', 'Suivi'],
+    ['Profil', 'Mon profil'],
+    ['Tableau de bord', 'Tableau de bord'],
   ]) {
-    await menu.getByRole('link', { name: lien, exact: true }).click();
+    await ouvrir(page, lien);
     await expect(page.getByRole('heading', { level: 1, name: titre })).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Mode exemple' })).toBeVisible();
     await sansDebordement(page);

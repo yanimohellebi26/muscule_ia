@@ -1,17 +1,14 @@
-import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
-import { usePlan } from '../../hooks/useDonnees';
-import { libelleQuantite, listeDeCourses } from '../../lib/courses';
-import { aliment, libelleSourcePrix } from '../../lib/aliments';
+import Ticket from '../../components/specific/Ticket/Ticket';
+import { useListe, usePlan } from '../../hooks/useDonnees';
 import { euros } from '../../lib/format';
 import './ShoppingListPage.css';
 
 function ShoppingListPage() {
   const { etat, envoyer } = useApp();
-  const plan = usePlan();
-  const liste = useMemo(() => (plan && plan.jours.length ? listeDeCourses(plan) : null), [plan]);
+  const liste = useListe(usePlan());
 
   if (!etat.profil) return <BesoinProfil titre="Liste de courses" />;
   if (!liste) {
@@ -34,7 +31,8 @@ function ShoppingListPage() {
       <div className="page-entete">
         <h1>Liste de courses</h1>
         <p>
-          Tout ce qu’il faut pour la semaine de la page Repas, rangé par rayon et arrondi aux paquets du commerce.
+          Tout ce qu’il faut pour la semaine de la page Repas, rangé par rayon et arrondi aux paquets du commerce. Raye un
+          article en le mettant au panier : le total se met à jour en haut de l’écran.
         </p>
       </div>
 
@@ -49,72 +47,21 @@ function ShoppingListPage() {
         )}
       </div>
 
-      <div className="ticket">
-        <p className="ticket-titre">NUTRI-MIND, courses de la semaine</p>
-        <p className="ticket-avancement" aria-live="polite">
-          {nbCoches} / {liste.nbArticles} articles dans le panier
-        </p>
+      <div className="courses-corps">
+        <Ticket liste={liste} coches={etat.coches} onCocher={(id) => envoyer({ type: 'courses/cocher', id })} />
 
-        {liste.rayons.map((r) => (
-          <section key={r.rayon} className="ticket-rayon" aria-labelledby={`rayon-${r.rayon}`}>
-            <h2 id={`rayon-${r.rayon}`}>{r.rayon}</h2>
-            <ul>
-              {r.articles.map((a) => {
-                const coche = Boolean(etat.coches[a.id]);
-                const source = libelleSourcePrix(aliment(a.id));
-                return (
-                  <li key={a.id} className={coche ? 'coche' : undefined}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={coche}
-                        onChange={() => envoyer({ type: 'courses/cocher', id: a.id })}
-                      />
-                      <span className="ticket-article">
-                        <span className="ticket-nom">{a.nom}</span>
-                        <span className="ticket-quantite">{libelleQuantite(a)}</span>
-                      </span>
-                      <span className="ticket-prix chiffres" title={`Prix : ${source}`}>
-                        {euros(a.cout)}
-                        {a.prixSource === 'estimation' && <span className="ticket-estime"> est.</span>}
-                      </span>
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-
-        <dl className="ticket-totaux chiffres">
-          <div className="ticket-total">
-            <dt>Total estimé</dt>
-            <dd>
-              <span className="prix">{euros(liste.total)}</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Budget de la semaine</dt>
-            <dd>{euros(liste.budget)}</dd>
-          </div>
-          <div className={depasse ? 'ticket-depasse' : 'ticket-ok'}>
-            <dt>{depasse ? 'Dépassement' : 'Reste'}</dt>
-            <dd>{euros(Math.abs(liste.ecart))}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className="courses-notes">
-        {depasse && (
-          <p>
-            Les paquets entiers coûtent plus que ce que tu manges cette semaine ({euros(liste.totalConsomme)} de
-            quantités consommées) : les restes de riz, de pâtes ou d’huile resservent la semaine suivante.
+        <div className="courses-notes">
+          {depasse && (
+            <p>
+              Les paquets entiers coûtent plus que ce que tu manges cette semaine ({euros(liste.totalConsomme)} de
+              quantités consommées) : les restes de riz, de pâtes ou d’huile resservent la semaine suivante.
+            </p>
+          )}
+          <p className="note">
+            « est. » : prix estimé faute de source publique (décembre 2026). Les autres viennent des prix moyens de
+            l’INSEE (novembre 2026). Les prix réels varient selon l’enseigne.
           </p>
-        )}
-        <p className="note">
-          « est. » : prix estimé faute de source publique (décembre 2026). Les autres viennent des prix moyens de
-          l’INSEE (novembre 2026). Les prix réels varient selon l’enseigne.
-        </p>
+        </div>
       </div>
     </div>
   );

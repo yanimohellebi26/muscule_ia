@@ -8,7 +8,6 @@
 
 .coach h3 {
   font-size: var(--t-1);
-  font-stretch: 100%;
 }
 
 .coach label {
@@ -27,7 +26,7 @@
   font: inherit;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--trait-fort);
-  border-radius: 8px;
+  border-radius: var(--rayon);
   background: var(--surface);
   color: var(--encre);
 }
@@ -42,17 +41,17 @@
 .coach-exemples button {
   font: inherit;
   font-size: 0.92rem;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.35rem 0.85rem;
   border: 1px solid var(--trait);
-  border-radius: 8px;
+  border-radius: var(--rayon);
   background: var(--papier);
   color: var(--encre);
   cursor: pointer;
 }
 
 .coach-exemples button:hover {
-  border-color: var(--bleu);
+  border-color: var(--action);
 }
 
 .coach-retour,
