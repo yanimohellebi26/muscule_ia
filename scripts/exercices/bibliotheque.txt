@@ -1,0 +1,99 @@
+Front_Squat_Clean_Grip|Squat avant à la barre|Barre posée sur l'avant des épaules, coudes hauts, buste droit pendant toute la descente.
+Hack_Squat|Hack squat à la machine|Dos plaqué au dossier, descends jusqu'à la cuisse parallèle, pousse dans les talons.
+Leg_Extensions|Extension de jambes à la machine|Tends les jambes sans à-coup, marque un temps en haut, redescends en trois secondes.
+Barbell_Lunge|Fente à la barre|Grand pas en avant, genou arrière près du sol, buste droit.
+Dumbbell_Step_Ups|Montée sur banc avec haltères|Pose tout le pied sur le banc et monte sans pousser avec la jambe restée au sol.
+Barbell_Step_Ups|Montée sur banc à la barre|Barre sur le haut du dos, monte en poussant dans le talon, redescends en contrôlant.
+Dumbbell_Squat|Squat avec haltères|Haltères le long du corps, descends en gardant le dos droit et les talons au sol.
+Plie_Dumbbell_Squat|Squat sumo avec haltère|Pieds larges et pointes ouvertes, haltère entre les jambes, genoux dans l'axe des pieds.
+Freehand_Jump_Squat|Squat sauté|Descends à mi-cuisse, saute, puis amortis la réception genoux souples.
+Smith_Machine_Squat|Squat au cadre guidé|Pieds légèrement en avant de la barre, descends cuisses parallèles au sol.
+Narrow_Stance_Leg_Press|Presse à cuisses, pieds serrés|Pieds à largeur de hanches, garde le bas du dos collé au dossier.
+Wide_Stance_Barbell_Squat|Squat à la barre, pieds larges|Pieds plus larges que les épaules, pousse les genoux vers l'extérieur.
+Seated_Leg_Curl|Leg curl assis|Cale les cuisses, ramène les talons sous le siège, freine le retour.
+Standing_Leg_Curl|Leg curl debout, une jambe|Garde le bassin immobile et ramène le talon vers la fesse.
+Good_Morning|Good morning à la barre|Barre sur le dos, recule les hanches et penche le buste, genoux à peine fléchis.
+Barbell_Deadlift|Soulevé de terre|Barre contre les tibias, dos plat, pousse le sol puis verrouille les hanches.
+Single_Leg_Glute_Bridge|Pont fessier sur une jambe|Une jambe en l'air, pousse dans l'autre talon sans laisser tomber le bassin.
+Glute_Kickback|Extension de hanche à quatre pattes|Pousse le talon vers le plafond sans creuser le bas du dos.
+One-Legged_Cable_Kickback|Extension de hanche à la poulie|Cheville attachée, tends la jambe vers l'arrière, buste immobile.
+Pull_Through|Tirage entre les jambes à la poulie|Dos à la poulie, recule les hanches puis reviens debout en serrant les fessiers.
+Seated_Calf_Raise|Mollets assis à la machine|Descends bien les talons, monte sur la pointe et tiens une seconde.
+Barbell_Seated_Calf_Raise|Mollets assis à la barre|Barre posée sur les cuisses, pointes de pieds sur une cale.
+Calf_Press_On_The_Leg_Press_Machine|Mollets à la presse|Jambes presque tendues, pousse avec la pointe des pieds seulement.
+Smith_Machine_Calf_Raise|Mollets au cadre guidé|Corps droit, pointes sur une cale, amplitude complète.
+Barbell_Incline_Bench_Press_-_Medium_Grip|Développé incliné à la barre|Banc à 30 degrés environ, barre vers le haut de la poitrine.
+Decline_Barbell_Bench_Press|Développé décliné à la barre|Jambes bien calées, barre vers le bas de la poitrine.
+Incline_Dumbbell_Press|Développé incliné avec haltères|Descends les haltères de chaque côté de la poitrine, coudes à 45 degrés.
+Decline_Dumbbell_Bench_Press|Développé décliné avec haltères|Même trajet qu'au développé couché, poignets droits.
+Dumbbell_Flyes|Écarté couché avec haltères|Coudes légèrement fléchis, ouvre les bras jusqu'à hauteur d'épaules.
+Incline_Dumbbell_Flyes|Écarté incliné avec haltères|Garde le même angle de coude du début à la fin.
+Butterfly|Butterfly à la machine|Dos collé au dossier, rapproche les bras sans avancer les épaules.
+Cable_Crossover|Vis-à-vis à la poulie|Un pied devant, buste un peu penché, ramène les mains devant toi.
+Low_Cable_Crossover|Vis-à-vis, poulies basses|Pars de poulies basses et monte les mains à hauteur de poitrine.
+Machine_Bench_Press|Développé à la machine|Règle le siège pour que les poignées soient au milieu de la poitrine.
+Smith_Machine_Bench_Press|Développé couché au cadre guidé|Barre au milieu de la poitrine, omoplates serrées sur le banc.
+Straight-Arm_Dumbbell_Pullover|Pull-over avec haltère|Bras presque tendus, descends l'haltère derrière la tête sans cambrer.
+Push-Up_Wide|Pompes mains écartées|Mains plus larges que les épaules, corps droit de la tête aux talons.
+Dumbbell_Bench_Press_with_Neutral_Grip|Développé couché, prise neutre|Paumes face à face, coudes près du corps.
+Close-Grip_Barbell_Bench_Press|Développé couché prise serrée|Mains à largeur d'épaules, coudes le long du buste.
+Bench_Dips|Dips sur banc|Descends jusqu'à 90 degrés aux coudes, épaules basses.
+Dips_-_Triceps_Version|Dips aux barres|Buste droit, descends jusqu'à 90 degrés, remonte sans élan.
+EZ-Bar_Skullcrusher|Barre au front|Seuls les avant-bras bougent, descends la barre vers le front.
+Lying_Dumbbell_Tricep_Extension|Extension couchée avec haltères|Bras verticaux, plie les coudes pour descendre de chaque côté de la tête.
+Tricep_Dumbbell_Kickback|Kickback avec haltère|Buste penché, bras collé au corps, tends l'avant-bras vers l'arrière.
+Triceps_Pushdown_-_Rope_Attachment|Extension à la corde|Écarte la corde en bas, coudes fixes contre le corps.
+Triceps_Overhead_Extension_with_Rope|Extension à la corde au-dessus de la tête|Dos à la poulie, tends les bras vers l'avant et le haut.
+Seated_Triceps_Press|Extension assise à deux mains|Un haltère tenu à deux mains, descends derrière la tête, coudes serrés.
+Standing_One-Arm_Dumbbell_Triceps_Extension|Extension à un bras|Coude pointé vers le plafond, l'autre main peut le soutenir.
+Barbell_Curl|Curl à la barre|Coudes fixes, monte sans balancer le buste.
+EZ-Bar_Curl|Curl à la barre EZ|La prise coudée soulage les poignets ; garde les coudes immobiles.
+Hammer_Curls|Curl marteau|Paumes face à face pendant tout le mouvement.
+Alternate_Hammer_Curl|Curl marteau alterné|Un bras après l'autre, sans hausser l'épaule.
+Incline_Dumbbell_Curl|Curl incliné avec haltères|Assis sur un banc incliné, laisse les bras pendre derrière le buste.
+Concentration_Curls|Curl concentré|Assis, coude calé contre la cuisse, monte lentement.
+Preacher_Curl|Curl au pupitre|Bras posés sur le pupitre, ne tends pas le coude d'un coup en bas.
+Machine_Preacher_Curls|Curl au pupitre à la machine|Aligne les coudes avec l'axe de la machine.
+Standing_Biceps_Cable_Curl|Curl à la poulie basse|Recule d'un pas, garde les coudes devant les hanches.
+Cable_Hammer_Curls_-_Rope_Attachment|Curl marteau à la corde|Paumes face à face, monte la corde vers les épaules.
+Reverse_Barbell_Curl|Curl inversé à la barre|Paumes vers le sol, charge plus légère qu'en curl classique.
+Zottman_Curl|Curl Zottman|Monte paumes vers le haut, tourne, redescends paumes vers le bas.
+Barbell_Shoulder_Press|Développé épaules assis à la barre|Barre devant le visage, pousse à la verticale sans cambrer.
+Arnold_Dumbbell_Press|Développé Arnold|Pars paumes vers toi et tourne les mains pendant la montée.
+Machine_Shoulder_Military_Press|Développé épaules à la machine|Dos collé au dossier, poignées au niveau des épaules.
+Smith_Machine_Overhead_Shoulder_Press|Développé épaules au cadre guidé|Banc droit, barre juste devant le visage.
+Front_Dumbbell_Raise|Élévation frontale avec haltères|Monte jusqu'à hauteur d'yeux, sans élan.
+Front_Cable_Raise|Élévation frontale à la poulie|Dos à la poulie, bras presque tendu.
+Seated_Side_Lateral_Raise|Élévations latérales assis|Assis, plus question de s'aider des jambes ; monte à hauteur d'épaules.
+Cable_Seated_Lateral_Raise|Élévations latérales à la poulie|Mouvement lent, coude légèrement plié.
+Reverse_Flyes|Oiseau sur banc incliné|Poitrine contre le banc, ouvre les bras en serrant les omoplates.
+Seated_Bent-Over_Rear_Delt_Raise|Oiseau assis|Buste penché sur les cuisses, coudes légèrement pliés.
+Reverse_Machine_Flyes|Oiseau à la machine|Face au dossier, ouvre les bras à hauteur d'épaules.
+Face_Pull|Face pull à la corde|Tire la corde vers le visage, coudes hauts.
+Upright_Barbell_Row|Tirage menton à la barre|Monte la barre le long du corps, coudes au plus à hauteur d'épaules.
+Shoulder_Press_-_With_Bands|Développé épaules à l'élastique|Pieds sur l'élastique, pousse au-dessus de la tête.
+Lateral_Raise_-_With_Bands|Élévations latérales à l'élastique|Pieds sur l'élastique, monte les bras sur les côtés.
+Band_Pull_Apart|Écarté à l'élastique|Bras tendus devant toi, ouvre l'élastique jusqu'à la poitrine.
+Double_Kettlebell_Push_Press|Push press avec deux kettlebells|Petite flexion des genoux, puis pousse les charges au-dessus de la tête.
+Chin-Up|Tractions en supination|Paumes vers toi, monte le menton au-dessus de la barre.
+V-Bar_Pullup|Tractions prise serrée|Poignée en V, tire la poitrine vers les mains.
+Close-Grip_Front_Lat_Pulldown|Tirage vertical prise serrée|Tire vers le haut de la poitrine, coudes vers le sol.
+Underhand_Cable_Pulldowns|Tirage vertical en supination|Paumes vers toi, garde le buste presque immobile.
+V-Bar_Pulldown|Tirage vertical, poignée en V|Tire vers le haut de la poitrine, épaules basses.
+Straight-Arm_Pulldown|Tirage bras tendus|Bras presque tendus, amène la barre jusqu'aux cuisses.
+Bent_Over_Two-Arm_Long_Bar_Row|Rowing à la barre en T|Dos plat, tire la barre vers le ventre.
+Dumbbell_Incline_Row|Rowing sur banc incliné|Poitrine contre le banc, tire les coudes vers le plafond.
+Seated_One-arm_Cable_Pulley_Rows|Tirage horizontal à un bras|Tire le coude vers l'arrière sans tourner le buste.
+Leverage_High_Row|Tirage haut à la machine|Cale les cuisses, tire les coudes vers le bas et l'arrière.
+One-Arm_Kettlebell_Row|Rowing à un bras, kettlebell|Une main en appui sur la cuisse, tire le coude vers la hanche.
+Rack_Pulls|Soulevé de terre partiel|Pars d'une barre posée à hauteur de genoux, dos plat.
+Crunches|Crunch|Décolle seulement les omoplates, menton loin de la poitrine.
+Cross-Body_Crunch|Crunch croisé|Rapproche le coude du genou opposé, sans tirer sur la nuque.
+Air_Bike|Crunch bicyclette|Alterne lentement coude et genou opposés.
+Cable_Crunch|Crunch à la poulie|À genoux, enroule le buste ; les hanches ne bougent pas.
+Russian_Twist|Rotation russe|Buste incliné, tourne les épaules d'un côté puis de l'autre.
+Seated_Leg_Tucks|Rentré de genoux assis|Assis au bord d'un banc, ramène genoux et buste l'un vers l'autre.
+Barbell_Ab_Rollout|Roulette avec une barre|Avance tant que le dos ne se creuse pas, puis reviens.
+Oblique_Crunches_-_On_The_Floor|Crunch oblique au sol|Allongé sur le côté, monte l'épaule vers la hanche.
+Pallof_Press|Pallof press|Tends les bras devant toi en empêchant le buste de tourner.
+Standing_Cable_Wood_Chop|Bûcheron à la poulie|Tire en diagonale, la rotation vient du buste.

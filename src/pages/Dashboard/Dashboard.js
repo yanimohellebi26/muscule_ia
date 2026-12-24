@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import BesoinProfil from '../../components/common/BesoinProfil';
-import Mouvement from '../../components/dessins/Mouvement';
+import Demonstration from '../../components/specific/Demonstration/Demonstration';
 import Produit from '../../components/dessins/Produit';
 import Etagere from '../../components/specific/Etagere/Etagere';
 import Nutrition from '../../components/specific/Nutrition/Nutrition';
@@ -54,7 +54,7 @@ function ProchaineSeance({ profil, aujourdhui }) {
       <ul>
         {s.exercices.map((e) => (
           <li key={e.id}>
-            <Mouvement exercice={e.id} muscles={e.groupes} />
+            <Demonstration exercice={e} decoratif />
             <strong className="chiffres">{libellePrescription(e)}</strong>
             <span>{e.nom}</span>
           </li>

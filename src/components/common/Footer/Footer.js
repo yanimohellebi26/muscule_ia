@@ -11,7 +11,7 @@ function Footer() {
         </p>
         <p>
           Valeurs nutritionnelles : table Ciqual de l'ANSES. Prix : estimations datées, voir la
-          page Courses. Tes données restent dans ton navigateur.
+          page Courses. Photos d’exercices : Free Exercise DB. Tes données restent dans ton navigateur.
         </p>
         <p>
           <a href="https://github.com/yanimohellebi26/muscule_ia">Code source sur GitHub</a>
