@@ -1,6 +1,6 @@
 /* La photo a un bord gauche presque noir : le bandeau prend cette teinte et la prolonge. */
 .accueil-hero {
-  --nuit: #08120d;
+  --nuit: #0b080b;
   position: relative;
   background: var(--nuit);
   color: #fff;
@@ -10,7 +10,7 @@
 .accueil-photo {
   position: absolute;
   top: 0;
-  right: max(0px, calc((100% - 1600px) / 2));
+  right: 0;
   height: 100%;
   width: auto;
   -webkit-mask: linear-gradient(to right, #0000, #000 28%);
