@@ -1,5 +1,7 @@
 # NUTRI-MIND (Muscle IA)
 
+> **In English.** A week of meals, the shopping list and the workouts, for a student with a weekly budget. A deterministic planner does the calculation, from a public food table and indicative prices; a language model only reads free-text requests such as "no fish this week". On the test requests, 1 exclusion out of 27 is missed, against 5 for the model alone. An allergy must therefore be ticked in the profile, never only typed. [See an example week](https://muscule-ia.vercel.app).
+
 **Démo : [muscule-ia.vercel.app](https://muscule-ia.vercel.app)** (bouton « Voir un exemple », sans compte)
 
 [![CI](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/muscule_ia/actions/workflows/ci.yml)
