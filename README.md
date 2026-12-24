@@ -104,7 +104,7 @@ node --env-file=.env --import ./scripts/mesures/charger.mjs scripts/coach/evalue
 
 ### Budget et ticket de caisse
 
-Le budget est comparé aux quantités mangées, alors que le magasin vend des paquets entiers. **Le ticket dépasse donc souvent le budget**, et la page Repas affiche les deux montants. Pour le profil d'exemple (35 €), les quantités mangées coûtent 34,23 € et le ticket 49,46 € ; il était de 68,10 € quand le planificateur ignorait les paquets. En répétant cette semaine quatre fois et en finissant les restes, la moyenne est de 38,55 € par semaine.
+Le budget est comparé aux quantités mangées, alors que le magasin vend des paquets entiers. **Le ticket dépasse donc souvent le budget**, et la page Repas affiche les deux montants. Pour le profil d'exemple (50 €), les quantités mangées coûtent 35,48 € et le ticket 48,90 €, sous le budget ; sans l'étape des paquets, il serait de 80,10 €. En répétant cette semaine quatre fois et en finissant les restes, la moyenne est de 39,71 € par semaine. Avec 35 €, ce même profil (2 962 kcal par jour) mangerait pour 34,23 €, mais paierait 49,46 € en caisse la première semaine.
 
 Rapport entre le ticket et le budget, sur les profils dont la semaine était déjà faisable avant :
 

@@ -28,10 +28,10 @@ test('saisir une semaine l’enregistre, trace les courbes et recalcule les cibl
   await u.type(screen.getByLabelText(/^Poids/), '75');
   await u.type(screen.getByLabelText(/^Dépenses/), '38,50');
   await u.click(screen.getByRole('button', { name: 'Enregistrer' }));
-  expect(lu().suivi).toEqual([{ semaine: lundiDe(), poids: 75, depenses: 38.5, budget: 35 }]);
+  expect(lu().suivi).toEqual([{ semaine: lundiDe(), poids: 75, depenses: 38.5, budget: 50 }]);
   expect(screen.getByText(/3\s014 kcal et 135 g/)).toBeInTheDocument();
   expect(screen.getByRole('group', { name: 'Poids (kg)' })).toBeInTheDocument();
-  expect(within(screen.getByRole('table')).getByText('+3,50 €')).toBeInTheDocument();
+  expect(within(screen.getByRole('table')).getByText(/^[-−–]11,50 €$/)).toBeInTheDocument();
   await u.click(screen.getByRole('button', { name: /^Supprimer/ }));
   expect(lu().suivi).toEqual([]);
 });

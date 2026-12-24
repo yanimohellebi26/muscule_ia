@@ -10,7 +10,7 @@ export const profilExemple = {
   objectif: 'prise',
   niveau: 'debutant',
   repas: 4,
-  budget: 35,
+  budget: 50, // couvre les paquets entiers à payer en caisse la première semaine
   materiel: 'aucun',
   seances: 3,
   allergies: [],
@@ -20,10 +20,10 @@ export const profilExemple = {
 // celles que donne l'application si la semaine de l'exemple est répétée quatre fois en finissant les
 // restes (achatsSuccessifs, vérifié par exemple.test.js).
 const historique = [
-  { poids: 70.8, depenses: 49.46 },
-  { poids: 71.3, depenses: 36.18 },
-  { poids: 71.5, depenses: 35.18 },
-  { poids: 72.0, depenses: 33.39 },
+  { poids: 70.8, depenses: 48.9 },
+  { poids: 71.3, depenses: 36.48 },
+  { poids: 71.5, depenses: 34.32 },
+  { poids: 72.0, depenses: 39.15 },
 ];
 
 export function creerEtatExemple(aujourdhui = new Date()) {

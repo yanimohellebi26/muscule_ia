@@ -11,10 +11,13 @@ test('les dépenses de l’exemple sont celles des tickets calculés, pas des ch
   creerEtatExemple().suivi.forEach((e, i) => expect(Math.abs(e.depenses - tickets[i])).toBeLessThan(0.006));
 });
 
-test('ticket de l’exemple : au-dessus du budget, mais nettement sous celui du planificateur sans les paquets', () => {
+test('la semaine de l’exemple tient dans son budget, paquets entiers compris', () => {
+  expect(plan.faisable).toBe(true);
+  expect(plan.avertissements).toEqual([]);
+  expect(listeDeCourses(plan).total).toBeLessThanOrEqual(profilExemple.budget);
+});
+
+test('compter les paquets fait nettement baisser le ticket de l’exemple', () => {
   const avant = listeDeCourses(planifier({ ...options, paquets: false })).total;
-  const apres = listeDeCourses(plan).total;
-  expect(avant).toBeCloseTo(68.1, 1);
-  expect(apres).toBeLessThan(52);
-  expect(apres).toBeGreaterThan(profilExemple.budget);
+  expect(listeDeCourses(plan).total).toBeLessThan(avant - 10);
 });

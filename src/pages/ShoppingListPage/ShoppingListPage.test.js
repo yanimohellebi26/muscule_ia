@@ -56,6 +56,6 @@ test('un article touché en rayon est rayé sur le ticket et posé sur le tapis'
   expect(screen.getByRole('checkbox', { name: /carottes/i })).toBeChecked();
   await u.click(screen.getByRole('checkbox', { name: /bananes/i }));
   expect(container.querySelectorAll('.tapis-articles .photo-produit')).toHaveLength(2);
-  expect(container.querySelector('.tapis-compte')).toHaveTextContent('2 sur 25 4,62 €');
-  expect(screen.getAllByRole('checkbox')).toHaveLength(25);
+  expect(container.querySelector('.tapis-compte')).toHaveTextContent('2 sur 23 3,15 €');
+  expect(screen.getAllByRole('checkbox')).toHaveLength(23);
 });

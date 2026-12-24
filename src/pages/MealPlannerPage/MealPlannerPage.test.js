@@ -33,7 +33,7 @@ test('la semaine affiche sept jours et un résumé chiffré', () => {
 });
 
 test('le ticket de caisse est affiché à côté du coût mangé, et le dépassement est chiffré', () => {
-  rendre({ profil: profilExemple, graine: 1 });
+  rendre({ profil: { ...profilExemple, budget: 35 }, graine: 1 });
   const ticket = listeDeCourses(planifier({ cibles: calculerCibles(profilExemple), budget: 35, repas: 4, graine: 1 }));
   expect(screen.getByText('À payer en caisse')).toBeInTheDocument();
   expect(screen.getByText(euros(ticket.total).replace(/\s/g, ' '), { selector: '.semaine-resume .prix' })).toBeInTheDocument();
@@ -76,13 +76,13 @@ test('un plat ouvre sa recette sous l’étagère, puis la referme en rendant le
   const u = userEvent.setup();
   rendre({ profil: profilExemple, graine: 1 });
   const lundi = within(screen.getByRole('region', { name: 'Lundi' }));
-  const plat = lundi.getByRole('button', { name: /pancakes à la banane/i });
+  const plat = lundi.getByRole('button', { name: /dahl de lentilles/i });
   expect(plat).toHaveAttribute('aria-expanded', 'false');
   await u.click(plat);
   expect(plat).toHaveAttribute('aria-expanded', 'true');
-  expect(lundi.getByRole('heading', { name: 'Ingrédients' })).toBeInTheDocument();
-  expect(lundi.getByText('Farine de blé T65')).toBeInTheDocument();
+  expect(lundi.getByRole('heading', { name: /^Ingrédients/ })).toBeInTheDocument();
+  expect(lundi.getByText(/^Lentilles corail/)).toBeInTheDocument();
   await u.click(lundi.getByRole('button', { name: 'Fermer la recette' }));
-  expect(lundi.queryByRole('heading', { name: 'Ingrédients' })).not.toBeInTheDocument();
+  expect(lundi.queryByRole('heading', { name: /^Ingrédients/ })).not.toBeInTheDocument();
   expect(plat).toHaveFocus();
 });
