@@ -1,43 +1,35 @@
-.seances-semaine h2,
-.seances-volume h2,
-.seance-entete h2 {
+.seances h2 {
   font-size: var(--t-3);
+}
+
+.seances-semaine {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  gap: 0 1.75rem;
+  align-items: center;
+}
+
+.seances-semaine h2 {
+  grid-column: 1 / -1;
 }
 
 .seances-semaine p {
   margin: 0;
 }
 
-.seances-choix {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.seances-choix button {
-  font: inherit;
-  font-weight: 650;
-  min-height: 44px;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--trait-fort);
-  border-radius: var(--rayon);
-  background: var(--surface);
-  color: var(--encre);
-  cursor: pointer;
-}
-
-.seances-choix button[aria-pressed='true'] {
-  background: var(--action);
-  border-color: var(--action);
-  color: #fff;
-}
-
 .seances-liste {
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
-  margin: 2.25rem 0;
+  gap: 1.75rem;
+  margin: 2rem 0 3rem;
+}
+
+/* Le sol en caoutchouc de la salle, comme sur la photo de l'accueil. */
+.seance {
+  background: var(--caoutchouc);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem 1.9rem;
 }
 
 .seance-entete {
@@ -45,89 +37,231 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem 1rem;
-  background: var(--metal);
-  border-top: 5px solid var(--surface);
-  padding: 0.5rem 0.9rem;
+  gap: 0.1rem 1rem;
+  margin-bottom: 0.5rem;
 }
 
-.seance-entete h2,
-.seance-entete p {
+.seance-entete h2 {
+  font-size: 1.65rem;
   margin: 0;
 }
 
 .seance-entete p {
-  font-size: 0.92rem;
+  margin: 0;
+  color: var(--sur-sombre);
 }
 
-.seances-liste ol {
+.seance ol {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.seances-liste li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  padding: 0.85rem 0.9rem;
-  border-bottom: 1px solid var(--trait);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.75rem;
 }
 
-.seances-liste h3 {
-  font-size: var(--t-1);
-  margin-bottom: 0.2rem;
-}
-
-.seances-liste li p {
+.seance li p {
   margin: 0;
 }
 
 .seance-dose {
-  text-align: right;
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.75rem !important;
 }
 
 .seance-dose strong {
-  font-size: var(--t-2);
-  white-space: nowrap;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .seance-dose span {
+  color: var(--sur-sombre);
+  white-space: nowrap;
+}
+
+.seance h3 {
+  margin: 0.35rem 0 0.25rem;
+}
+
+.seance-consigne {
+  color: var(--sur-sombre);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+/* Rouge et jaune : les mêmes couleurs que sur les photos. */
+.seance-muscles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.45rem !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.seance-muscles span::before {
+  content: '';
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  background: var(--muscle);
+}
+
+.seance-muscles .appui::before {
+  background: var(--appui);
+}
+
+.seance-variante {
+  color: var(--sur-sombre);
+  font-size: 0.88rem;
+}
+
+.seances-bilan {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.seances-bilan .corps {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.seances-volume > p {
   color: var(--encre-douce);
-  font-size: 0.9rem;
 }
 
 .seances-volume dl {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 0 2rem;
-  margin: 0 0 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 0;
 }
 
 .seances-volume dl div {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--trait);
-  padding: 0.4rem 0;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 46px;
+}
+
+.seances-volume dt {
+  font-weight: 600;
 }
 
 .seances-volume dd {
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   font-weight: 700;
 }
 
-@media (max-width: 560px) {
-  .seances-liste li {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
+.barre {
+  position: relative;
+  flex: 1;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 14px;
+}
+
+/* la barre, puis la butée contre laquelle s'appuient les disques */
+.barre::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: var(--trait-fort);
+}
+
+.barre::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 6px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--encre-douce);
+}
+
+.barre i {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 11px;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--caoutchouc);
+}
+
+.barre i.demi {
+  flex-basis: 7px;
+  height: 18px;
+  background: var(--action);
+}
+
+@media (max-width: 999px) {
+  .seances-semaine {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .seance-dose {
-    text-align: left;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.75rem;
+  .seances-semaine .choix-segment {
+    margin-bottom: 0.75rem;
+  }
+
+  .seance ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .seances-bilan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .seances-bilan .corps {
+    max-width: 300px;
+  }
+
+  .seances-volume dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seances-semaine .choix-segment {
+    margin-bottom: 0.75rem;
+  }
+
+  .seances-semaine .choix-segment button {
+    padding: 0 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .seance {
+    margin: 0 -1.25rem;
+    border-radius: 0;
+    padding: 1.4rem 1.25rem 1.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .seance ol {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -8,7 +8,7 @@ import { dateCourte } from '../../lib/dates';
 import { decimal, entier, euros } from '../../lib/format';
 import './ProgressTracking.css';
 
-const kilos = (x) => `${decimal(x)} kg`;
+const kilos = (x) => `${decimal(x)}\u00a0kg`;
 const signe = (x) => (x > 0 ? '+' : x < 0 ? '−' : '');
 const enSaisie = (x) => (typeof x === 'number' ? String(x) : '');
 
@@ -64,7 +64,7 @@ function Formulaire() {
   );
 
   return (
-    <form className="panneau suivi-formulaire" onSubmit={enregistrer} noValidate aria-labelledby="titre-saisie">
+    <form className="suivi-formulaire" onSubmit={enregistrer} noValidate aria-labelledby="titre-saisie">
       <h2 id="titre-saisie">Noter une semaine</h2>
       <div className="suivi-champs">
         <div className="suivi-champ">
@@ -127,7 +127,7 @@ function ProgressTracking() {
         <>
           <div className="suivi-courbes">
             {pesees.length > 0 && (
-              <div className="panneau">
+              <div className="suivi-courbe">
                 <Courbe titre="Poids (kg)" type="ligne" points={pesees} format={kilos} />
                 {tendance !== null && (
                   <p className="note">
@@ -138,7 +138,7 @@ function ProgressTracking() {
               </div>
             )}
             {depenses.length > 0 && (
-              <div className="panneau">
+              <div className="suivi-courbe">
                 <Courbe
                   titre="Dépenses de courses (€)"
                   type="barres"
@@ -177,7 +177,7 @@ function ProgressTracking() {
                       <th scope="row">{dateCourte(e.semaine)}</th>
                       <td>{typeof e.poids === 'number' ? kilos(e.poids) : 'non noté'}</td>
                       <td>{typeof e.depenses === 'number' ? euros(e.depenses) : 'non noté'}</td>
-                      <td>{ecart === null ? '' : `${signe(ecart)}${euros(Math.abs(ecart))}`}</td>
+                      <td className={ecart > 0.005 ? 'suivi-depasse' : undefined}>{ecart === null ? '' : `${signe(ecart)}${euros(Math.abs(ecart))}`}</td>
                       <td>
                         <button
                           type="button"

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { PhotoProduit } from '../../components/common/Photo/Photo';
 import { useApp } from '../../context/AppContext';
 import { poidsActuel } from '../../hooks/useDonnees';
 import {
@@ -13,11 +14,23 @@ import {
 } from '../../lib/profil';
 import './Profile.css';
 
+// Le dessin qui illustre chaque allergène.
+const PRODUIT_ALLERGENE = {
+  gluten: 'baguette',
+  lait: 'lait',
+  oeuf: 'oeufs',
+  poisson: 'sardines',
+  arachide: 'beurre_cacahuete',
+  fruits_a_coque: 'noisettes',
+  soja: 'sauce_soja',
+  sesame: 'sesame',
+};
+
 function ChampNombre({ nom, libelle, unite, valeurs, erreurs, onChange, onBlur, refs, pas = 'any' }) {
   const b = BORNES[nom];
   const idErreur = `erreur-${nom}`;
   return (
-    <div className={`champ${erreurs[nom] ? ' champ-erreur' : ''}`}>
+    <div className={`champ champ-${nom}${erreurs[nom] ? ' champ-erreur' : ''}`}>
       <label htmlFor={`champ-${nom}`}>{libelle}</label>
       <div className="champ-saisie">
         <input
@@ -175,35 +188,42 @@ function Profile() {
 
         <section className="profil-groupe" aria-labelledby="g-corps">
           <h2 id="g-corps">Toi</h2>
+          <div>
           <div className="profil-ligne">
             <ChampNombre nom="age" libelle="Âge" unite="ans" pas="1" {...props} />
             <ChampNombre nom="taille" libelle="Taille" unite="cm" {...props} />
             <ChampNombre nom="poids" libelle="Poids" unite="kg" {...props} />
           </div>
           <ChampChoix nom="sexe" legende="Sexe" {...props} />
+          </div>
         </section>
 
         <section className="profil-groupe" aria-labelledby="g-objectif">
           <h2 id="g-objectif">Ton objectif</h2>
+          <div>
           <ChampChoix nom="objectif" legende="Objectif" {...props} />
           <ChampChoix nom="niveau" legende="Niveau en musculation" {...props} />
+          </div>
         </section>
 
         <section className="profil-groupe" aria-labelledby="g-semaine">
           <h2 id="g-semaine">Ta semaine</h2>
+          <div>
           <div className="profil-ligne">
             <ChampNombre nom="budget" libelle="Budget courses" unite="€ / semaine" {...props} />
             <ChampNombre nom="repas" libelle="Repas par jour" pas="1" {...props} />
             <ChampNombre nom="seances" libelle="Séances par semaine" pas="1" {...props} />
           </div>
           <ChampChoix nom="materiel" legende="Matériel disponible" {...props} />
+          </div>
         </section>
 
         <section className="profil-groupe" aria-labelledby="g-allergies">
           <h2 id="g-allergies">À éviter</h2>
+          <div>
           <fieldset className="champ">
             <legend>Allergies et intolérances</legend>
-            <div className="choix-options">
+            <div className="choix-options choix-allergenes">
               {ALLERGENES.map((a) => (
                 <label key={a.id} className="choix-option">
                   <input
@@ -213,12 +233,16 @@ function Profile() {
                     checked={valeurs.allergies.includes(a.id)}
                     onChange={changer}
                   />
-                  <span>{a.libelle}</span>
+                  <span>
+                    <PhotoProduit id={PRODUIT_ALLERGENE[a.id]} />
+                    {a.libelle}
+                  </span>
                 </label>
               ))}
             </div>
             <p className="champ-aide">Aucune recette contenant un aliment coché ne sera proposée.</p>
           </fieldset>
+          </div>
         </section>
 
         <div className="boutons">

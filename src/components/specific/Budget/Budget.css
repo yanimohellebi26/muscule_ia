@@ -3,6 +3,7 @@
   position: relative;
   height: 10px;
   background: var(--trait);
+  border-radius: 2px;
 }
 
 .jauge-dans,
@@ -15,8 +16,8 @@
 
 .jauge-dans {
   left: 0;
-  background: var(--encre);
-  transition: width 0.25s ease-out;
+  background: var(--action);
+  transition: width 0.3s ease-out;
 }
 
 .jauge-trop {
@@ -55,7 +56,25 @@
 }
 
 .budget-entete .jauge {
-  height: 6px;
+  height: 7px;
+}
+
+.entete-app .budget-entete,
+.entete-app .budget-entete strong {
+  color: #fff;
+}
+
+.entete-app .jauge {
+  background: #3d6a56;
+}
+
+.entete-app .jauge-dans,
+.entete-app .jauge-repere {
+  background: #fff;
+}
+
+.entete-app .jauge-trop {
+  background: #ff7a5e;
 }
 
 .semaine-resume {

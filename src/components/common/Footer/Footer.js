@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 function Footer() {
@@ -11,9 +12,10 @@ function Footer() {
         </p>
         <p>
           Valeurs nutritionnelles : table Ciqual de l'ANSES. Prix : estimations datées, voir la
-          page Courses. Tes données restent dans ton navigateur.
+          page Courses. Photos d’exercices : Free Exercise DB. Tes données restent dans ton navigateur.
         </p>
-        <p>
+        <p className="pied-liens">
+          <Link to="/credits">Crédits des photos et des recettes</Link>
           <a href="https://github.com/yanimohellebi26/muscule_ia">Code source sur GitHub</a>
         </p>
       </div>

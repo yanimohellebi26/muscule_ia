@@ -1,0 +1,26 @@
+.rayon-vide {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.45rem;
+  margin-top: 2.5rem;
+  padding: 0.45rem 0.45rem 0;
+  background: var(--mur);
+  border-bottom: 16px solid var(--reglette);
+}
+
+.rayon-vide .photo-plat {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .rayon-vide {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding: 0.25rem 0.25rem 0;
+  }
+
+  .rayon-vide .photo-plat:nth-child(n + 4) {
+    display: none;
+  }
+}

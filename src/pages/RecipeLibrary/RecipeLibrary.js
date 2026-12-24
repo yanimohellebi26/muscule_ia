@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChiffresRecette, DetailRecette } from '../../components/specific/Recette/Recette';
+import Etagere from '../../components/specific/Etagere/Etagere';
 import { FILTRES, RECETTES, TYPES, filtrerRecettes } from '../../lib/recettes';
 import './RecipeLibrary.css';
 
@@ -17,8 +17,8 @@ function RecipeLibrary() {
       <div className="page-entete">
         <h1>Recettes</h1>
         <p>
-          {RECETTES.length} recettes d’étudiant, pour une portion. Calories, macros et coût sont calculés à partir
-          de la table Ciqual et des prix au kilo, ingrédient par ingrédient.
+          Des plats d’étudiant, pour une portion. Calories, protéines et prix sont calculés à partir de la table Ciqual
+          et des prix au kilo, ingrédient par ingrédient.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ function RecipeLibrary() {
             placeholder="lentilles, poulet, banane…"
           />
         </div>
-        <div className="biblio-groupe" role="group" aria-label="Type de repas">
+        <div className="choix-segment" role="group" aria-label="Type de repas">
           <button type="button" aria-pressed={type === ''} onClick={() => setType('')}>
             Tous
           </button>
@@ -58,24 +58,21 @@ function RecipeLibrary() {
           : `${resultats.length} recette${resultats.length > 1 ? 's' : ''}`}
       </p>
 
-      <ul className="biblio-liste">
-        {resultats.map((r) => (
-          <li key={r.id}>
-            <details className="biblio-recette">
-              <summary>
-                <span className="biblio-nom">
-                  <strong>{r.nom}</strong>
-                  <span className="note">
-                    {TYPES[r.type]}, {r.temps_min} min
-                  </span>
-                </span>
-                <ChiffresRecette r={r} />
-              </summary>
-              <DetailRecette r={r} />
-            </details>
-          </li>
-        ))}
-      </ul>
+      {resultats.length > 0 && (
+        <Etagere
+          className="etagere-biblio"
+          titreFiche="h2"
+          articles={resultats.map((r) => ({
+            cle: r.id,
+            recetteId: r.id,
+            portions: 1,
+            creneau: `${TYPES[r.type]}, ${r.temps_min} min`,
+            kcal: r.par_portion.kcal,
+            proteines: r.par_portion.proteines,
+            cout: r.par_portion.cout,
+          }))}
+        />
+      )}
     </div>
   );
 }

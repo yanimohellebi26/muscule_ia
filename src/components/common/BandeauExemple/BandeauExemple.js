@@ -11,7 +11,8 @@ function BandeauExemple() {
     <aside className="bandeau-exemple" aria-label="Mode exemple">
       <div className="bandeau-exemple-interieur">
         <p>
-          <strong>Exemple.</strong> Profil et suivi fictifs : rien n’est enregistré dans ton navigateur.
+          <strong>Exemple</strong>
+          <span className="bandeau-exemple-detail">Profil et suivi fictifs : rien n’est enregistré dans ton navigateur.</span>
         </p>
         <Link to="/profil">Créer mon profil</Link>
         <button

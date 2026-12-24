@@ -36,34 +36,62 @@
 .courbe-ligne {
   fill: none;
   stroke: var(--action);
-  stroke-width: 2;
+  stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .courbe-point {
   fill: var(--action);
-  stroke: var(--surface);
-  stroke-width: 2;
+  stroke: var(--mur);
+  stroke-width: 3;
 }
 
-.courbe-barre {
-  fill: var(--action);
+.courbe-ticket {
+  fill: var(--surface);
 }
 
-.courbe-barre.actif {
-  fill: var(--action-fonce);
+.courbe-montant {
+  fill: var(--encre);
+  font-family: var(--police-ticket);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-/* La part d'une barre au-dessus du budget. */
+.courbe-valeur {
+  fill: var(--encre);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.courbe .actif .courbe-ticket {
+  fill: #f3f8f2;
+}
+
+/* La part du ticket au-dessus du budget. */
 .courbe-trop {
   fill: var(--rouge);
 }
 
 .courbe-reference {
-  stroke: var(--encre-douce);
-  stroke-width: 1.5;
+  stroke: var(--encre);
+  stroke-width: 2;
   stroke-dasharray: 6 4;
+}
+
+/* Le dessin rétrécit avec l'écran, pas la taille lue de ses textes. */
+@media (max-width: 560px) {
+  .courbe-axe {
+    font-size: 16px;
+  }
+
+  .courbe-montant {
+    font-size: 16px;
+  }
+
+  .courbe-valeur {
+    font-size: 18px;
+  }
 }
 
 .courbe-cible {

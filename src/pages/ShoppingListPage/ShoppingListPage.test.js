@@ -1,3 +1,5 @@
+/* eslint-disable testing-library/no-container, testing-library/no-node-access --
+   les dessins sont hors de l’arbre d’accessibilité : seul le DOM permet de les trouver. */
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -45,4 +47,15 @@ test('cocher un article le garde coché après rechargement', async () => {
   expect(screen.getAllByRole('checkbox')[0]).toBeChecked();
   await u.click(screen.getByRole('button', { name: /tout décocher/i }));
   expect(screen.getAllByRole('checkbox')[0]).not.toBeChecked();
+});
+
+test('un article touché en rayon est rayé sur le ticket et posé sur le tapis', async () => {
+  const u = userEvent.setup();
+  const { container } = rendre({ profil: profilExemple });
+  await u.click(container.querySelector('.gondole label[title="Carottes"]'));
+  expect(screen.getByRole('checkbox', { name: /carottes/i })).toBeChecked();
+  await u.click(screen.getByRole('checkbox', { name: /bananes/i }));
+  expect(container.querySelectorAll('.tapis-articles .photo-produit')).toHaveLength(2);
+  expect(container.querySelector('.tapis-compte')).toHaveTextContent('2 sur 25 4,62 €');
+  expect(screen.getAllByRole('checkbox')).toHaveLength(25);
 });

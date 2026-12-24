@@ -1,0 +1,160 @@
+.exercices-plan {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.exercices-corps {
+  position: sticky;
+  top: 5.5rem;
+  background: var(--caoutchouc);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.exercices-muscles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.exercices-muscles button {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  text-align: left;
+  border: 0;
+  background: var(--caoutchouc-clair);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in;
+}
+
+.exercices-muscles button:hover {
+  background: #31483d;
+}
+
+.exercices-muscles button[aria-pressed='true'] {
+  background: var(--muscle);
+  color: #1c0a04;
+}
+
+.exercices-muscles button:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+.exercices-filtres {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exercices-filtres select {
+  width: 100%;
+  min-height: 50px;
+  font: inherit;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.exercices-liste {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+}
+
+.exercices-liste h2 {
+  font-size: 1.1rem;
+  line-height: 1.25;
+  margin: 0.7rem 0 0.2rem;
+}
+
+.exercices-liste p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.exercices-liste .exercices-travail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.exercices-travail span::before {
+  content: '';
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  background: var(--muscle);
+}
+
+.exercices-travail .appui::before {
+  background: var(--appui);
+}
+
+.exercices-liste .exercices-materiel {
+  color: var(--encre-douce);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 1100px) {
+  .exercices-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .exercices-plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .exercices-corps {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .exercices-muscles {
+    padding: 0 0 0 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .exercices-corps {
+    margin: 0 -1.25rem;
+    border-radius: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exercices-corps .corps {
+    width: 62%;
+    margin: 0 auto;
+  }
+
+  .exercices-muscles {
+    padding: 2px 0 0;
+  }
+
+  .exercices-filtres,
+  .exercices-liste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,5 @@
 .profil {
-  max-width: 820px;
+  max-width: 1060px;
 }
 
 .profil .info {
@@ -11,12 +11,16 @@
 }
 
 .profil-groupe {
-  padding: 1.5rem 0 0.5rem;
-  border-top: 3px solid var(--encre);
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0 2rem;
+  padding: 1.6rem 1.6rem 0.6rem;
+  background: var(--mur);
+  border-radius: var(--rayon);
 }
 
 .profil-groupe + .profil-groupe {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 
 .profil-groupe h2 {
@@ -97,6 +101,22 @@
   font-weight: 600;
 }
 
+/* Le budget se saisit sur une étiquette de prix. */
+.champ-budget .champ-saisie {
+  background: var(--etiquette);
+  border-color: var(--etiquette);
+}
+
+.champ-budget .champ-saisie input {
+  font-weight: 750;
+}
+
+.champ-budget .champ-unite {
+  background: none;
+  border: 0;
+  color: var(--encre);
+}
+
 .champ-erreur .champ-saisie {
   border-color: var(--rouge);
 }
@@ -122,13 +142,39 @@
 }
 
 .choix-option span {
-  display: inline-block;
-  padding: 0.5rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
   border: 1.5px solid var(--trait-fort);
   border-radius: var(--rayon);
   background: var(--surface);
   cursor: pointer;
   user-select: none;
+}
+
+.choix-allergenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr));
+}
+
+.choix-allergenes .choix-option span {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.choix-allergenes .photo-produit {
+  width: 72px;
+}
+
+.choix-option span:hover {
+  border-color: var(--action);
 }
 
 .choix-option input:checked + span {
@@ -168,6 +214,16 @@
 .bouton-danger:hover {
   background: #8f1c13;
   border-color: #8f1c13;
+}
+
+@media (max-width: 760px) {
+  .profil-groupe {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding: 1.25rem 1.25rem 0.4rem;
+    border-radius: 0;
+  }
 }
 
 @media (max-width: 640px) {

@@ -1,25 +1,35 @@
-/* Système visuel de NUTRI-MIND : le supermarché.
-   Carrelage gris, papier de ticket, tablettes en métal et encre. Le jaune des étiquettes est réservé
-   aux prix, le rouge à ce qui dépasse le budget et aux erreurs. */
+/* Système visuel de NUTRI-MIND : le supermarché et la cuisine d'étudiant.
+   Mur menthe, façade et réglettes vert sapin, papier blanc pour ce qui s'imprime (étiquettes, ticket,
+   valeurs nutritionnelles), caoutchouc noir pour le tapis de caisse et la salle. Le jaune des étiquettes
+   est réservé aux prix, le rouge à ce qui dépasse le budget et aux erreurs, l'orange aux muscles. */
 
 :root {
-  --papier: #e8ebea;
+  --papier: #dcebdf;
+  --mur: #edf5ec;
   --surface: #ffffff;
-  --metal: #c9d0cd;
-  --encre: #1c2120;
-  --encre-douce: #4d5654;
-  --trait: #d2d8d5;
-  --trait-fort: #8f9b97;
-  --action: #1c2120;
-  --action-fonce: #3a4442;
-  --action-pale: #dde2e0;
+  --metal: #bcd4c3;
+  --encre: #11251d;
+  --encre-douce: #43584d;
+  --trait: #c3d7c8;
+  --trait-fort: #7d9686;
+  --action: #14573d;
+  --action-fonce: #0d3f2c;
+  --action-pale: #cbe2d1;
+  --facade: #0f3d2b;
+  --reglette: #1b6a4a;
+  --caoutchouc: #14211c;
+  --caoutchouc-clair: #22342c;
+  --sur-sombre: #b9cabf;
   --etiquette: #ffd84d;
-  --vert: #1e6e4c;
+  --stylo: #2443a6;
+  --vert: #14694a;
   --rouge: #b8301c;
-  --rouge-pale: #f8e4e0;
-  --proteines: #3f6078;
-  --glucides: #d89a00;
-  --lipides: #87938f;
+  --rouge-pale: #fae3dd;
+  --proteines: #2f6f9f;
+  --glucides: #d79a2b;
+  --lipides: #7d9686;
+  --muscle: #ff6038;
+  --appui: #ffbd3d;
 
   --police: 'Radio Canada Big Variable', 'Radio Canada Big', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --police-ticket: 'Sometype Mono Variable', 'Sometype Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -29,10 +39,10 @@
   --t-2: 1.2rem;
   --t-3: 1.45rem;
   --t-4: 1.75rem;
-  --t-5: 2.2rem;
+  --t-5: 2.5rem;
   --t-6: 3.5rem;
 
-  --rayon: 4px;
+  --rayon: 6px;
   --largeur-page: 1280px;
 }
 
@@ -143,17 +153,66 @@ main {
 .page {
   max-width: var(--largeur-page);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2.25rem 1.25rem 4.5rem;
 }
 
 .page-entete {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.page-entete h1 {
+  margin-bottom: 0.3em;
 }
 
 .page-entete p {
   color: var(--encre-douce);
-  font-size: var(--t-2);
+  font-size: 1.1rem;
   line-height: 1.45;
+  margin: 0;
+}
+
+/* Titre à gauche, actions à droite. */
+.page-entete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+/* Choix exclusif : jours, semaines, types de repas. */
+
+.choix-segment {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--metal);
+  border-radius: 9px;
+}
+
+.choix-segment button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-weight: 650;
+  color: var(--encre);
+  background: transparent;
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease-in;
+}
+
+.choix-segment button:hover {
+  background: var(--mur);
+}
+
+.choix-segment button[aria-pressed='true'] {
+  background: var(--action);
+  color: #fff;
 }
 
 .panneau {
@@ -195,7 +254,7 @@ main {
   color: #fff;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s ease-in, border-color 0.15s ease-in, color 0.15s ease-in;
 }
 
 .bouton:hover {
@@ -291,13 +350,21 @@ main {
 
 @media (max-width: 640px) {
   :root {
-    --t-5: 1.75rem;
+    --t-5: 1.95rem;
     --t-4: 1.5rem;
     --t-6: 2.15rem;
   }
 
   .page {
-    padding-top: 1.75rem;
+    padding-top: 1.4rem;
+  }
+
+  .page-entete {
+    margin-bottom: 1.25rem;
+  }
+
+  .page-entete p {
+    font-size: 1rem;
   }
 
   .panneau {

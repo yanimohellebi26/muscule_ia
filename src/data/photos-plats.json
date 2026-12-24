@@ -1,0 +1,242 @@
+{
+  "porridge_banane": {
+    "fichier": "plats/porridge_banane.webp",
+    "titre": "Banana oatmeal 2",
+    "auteur": "Shisma",
+    "licence": "CC BY 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Banana_oatmeal_2.jpg"
+  },
+  "porridge_cacahuete": {
+    "fichier": "plats/porridge_cacahuete.webp",
+    "titre": "Oatmeal (49653765261)",
+    "auteur": "やましこ",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Oatmeal_(49653765261).jpg"
+  },
+  "fromage_blanc_avoine": {
+    "fichier": "plats/fromage_blanc_avoine.webp",
+    "titre": "Oppède - bistrot de Pays 10",
+    "auteur": "Marianne Casamance",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Opp%C3%A8de_-_bistrot_de_Pays_10.jpg"
+  },
+  "yaourt_muesli": {
+    "fichier": "plats/yaourt_muesli.webp",
+    "titre": "Müsli at home in June 2026",
+    "auteur": "JIP",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCsli_at_home_in_June_2026.jpg"
+  },
+  "pancakes_banane": {
+    "fichier": "plats/pancakes_banane.webp",
+    "titre": "Breakfast! (15506456527)",
+    "auteur": "Mark Bonica from Durham, NH, USA",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Breakfast!_(15506456527).jpg"
+  },
+  "tartines_oeufs": {
+    "fichier": "plats/tartines_oeufs.webp",
+    "titre": "At Singapore 2023 185",
+    "auteur": "Mike Peel",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:At_Singapore_2023_185.jpg"
+  },
+  "omelette_jambon": {
+    "fichier": "plats/omelette_jambon.webp",
+    "titre": "Ham & Cheddar Omelet (6) (26497671609)",
+    "auteur": "John Freeman",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ham_%26_Cheddar_Omelet_(6)_(26497671609).jpg"
+  },
+  "riz_poulet_tomate": {
+    "fichier": "plats/riz_poulet_tomate.webp",
+    "titre": "Chicken Jalfrezi (2103956162)",
+    "auteur": "David Pursehouse from Kawasaki, Japan",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_Jalfrezi_(2103956162).jpg"
+  },
+  "pates_bolognaise": {
+    "fichier": "plats/pates_bolognaise.webp",
+    "titre": "Bolognese (4322396459)",
+    "auteur": "Katrin Gilger",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Bolognese_(4322396459).jpg"
+  },
+  "dahl_lentilles": {
+    "fichier": "plats/dahl_lentilles.webp",
+    "titre": "Dal Fry Tadka, Cumin Rice, Roasted Papad on the side",
+    "auteur": "Monali.mishra",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Dal_Fry_Tadka,_Cumin_Rice,_Roasted_Papad_on_the_side.jpg"
+  },
+  "chili_sin_carne": {
+    "fichier": "plats/chili_sin_carne.webp",
+    "titre": "Chilli sine carne Zur Tanne Harsdorf",
+    "auteur": "Benreis",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Chilli_sine_carne_Zur_Tanne_Harsdorf.jpg"
+  },
+  "poulet_haricots_verts": {
+    "fichier": "plats/poulet_haricots_verts.webp",
+    "titre": "Fried chicken with vegetables and rice",
+    "auteur": "Wilfredo Rodríguez (Wilfredor)",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fried_chicken_with_vegetables_and_rice.jpg"
+  },
+  "pates_thon": {
+    "fichier": "plats/pates_thon.webp",
+    "titre": "Spaghetti with tuna",
+    "auteur": "Adry0104",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_tuna.jpg"
+  },
+  "couscous_pois_chiches": {
+    "fichier": "plats/couscous_pois_chiches.webp",
+    "titre": "Moroccan cuisine-Couscous with vegetables",
+    "auteur": "gatos.rojos",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Moroccan_cuisine-Couscous_with_vegetables.jpg"
+  },
+  "omelette_pommes_de_terre": {
+    "fichier": "plats/omelette_pommes_de_terre.webp",
+    "titre": "Tortilla de patatas",
+    "auteur": "Amasuela - Luis Lafuente Agudín",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patatas.jpg"
+  },
+  "riz_saute_oeuf": {
+    "fichier": "plats/riz_saute_oeuf.webp",
+    "titre": "Fried rice at restaurant Long Wall",
+    "auteur": "JIP",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fried_rice_at_restaurant_Long_Wall.jpg"
+  },
+  "wraps_poulet": {
+    "fichier": "plats/wraps_poulet.webp",
+    "titre": "Fajitas Wraps",
+    "auteur": "Miansari66",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG"
+  },
+  "soupe_pois_casses": {
+    "fichier": "plats/soupe_pois_casses.webp",
+    "titre": "Split Pea Soup (4027490495)",
+    "auteur": "Kari Sullivan from Austin, TX",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Split_Pea_Soup_(4027490495).jpg"
+  },
+  "colin_riz_brocoli": {
+    "fichier": "plats/colin_riz_brocoli.webp",
+    "titre": "Fish with white sauce-01",
+    "auteur": "thienzieyung",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fish_with_white_sauce-01.jpg"
+  },
+  "dinde_pates_courgettes": {
+    "fichier": "plats/dinde_pates_courgettes.webp",
+    "titre": "Spaghetti with turkey bolognese and grilled zucchini グリルしたズッキーニ入りターキーボロネーゼのスパゲティ",
+    "auteur": "naotakem",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_turkey_bolognese_and_grilled_zucchini_%E3%82%B0%E3%83%AA%E3%83%AB%E3%81%97%E3%81%9F%E3%82%BA%E3%83%83%E3%82%AD%E3%83%BC%E3%83%8B%E5%85%A5%E3%82%8A%E3%82%BF%E3%83%BC%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%AD%E3%83%8D%E3%83%BC%E3%82%BC%E3%81%AE%E3%82%B9%E3%83%91%E3%82%B2%E3%83%86%E3%82%A3.jpg"
+  },
+  "tofu_saute_riz": {
+    "fichier": "plats/tofu_saute_riz.webp",
+    "titre": "Pad Prik King",
+    "auteur": "Neil Conway",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Pad_Prik_King.jpg"
+  },
+  "gratin_pates_jambon": {
+    "fichier": "plats/gratin_pates_jambon.webp",
+    "titre": "A Baked Pasta with Double Cheese and Ham",
+    "auteur": "Peachyeung316",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Baked_Pasta_with_Double_Cheese_and_Ham.jpg"
+  },
+  "sardines_pommes_de_terre": {
+    "fichier": "plats/sardines_pommes_de_terre.webp",
+    "titre": "Gegrille Sardinen",
+    "auteur": "Wusel007",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Gegrille_Sardinen.jpg"
+  },
+  "lentilles_oeufs": {
+    "fichier": "plats/lentilles_oeufs.webp",
+    "titre": "Lentil salad (29308018298)",
+    "auteur": "Joey Doll",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Lentil_salad_(29308018298).jpg"
+  },
+  "pates_epinards_oeuf": {
+    "fichier": "plats/pates_epinards_oeuf.webp",
+    "titre": "Liat Portal for Foodie Disorder - Spaghetti with Spinach and Cream Sauce",
+    "auteur": "HaJunkiyada",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Spaghetti_with_Spinach_and_Cream_Sauce.jpg"
+  },
+  "tartine_cacahuete_banane": {
+    "fichier": "plats/tartine_cacahuete_banane.webp",
+    "titre": "Peanut butter and banana on toasted homemade bread - Massachusetts",
+    "auteur": "Daderot",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_on_toasted_homemade_bread_-_Massachusetts.jpg"
+  },
+  "fromage_blanc_miel": {
+    "fichier": "plats/fromage_blanc_miel.webp",
+    "titre": "Yogurt (homemade) with Vermont maple syrup - Massachusetts",
+    "auteur": "Daderot",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Yogurt_(homemade)_with_Vermont_maple_syrup_-_Massachusetts.jpg"
+  },
+  "shake_banane_avoine": {
+    "fichier": "plats/shake_banane_avoine.webp",
+    "titre": "ABP 3800",
+    "auteur": "Ajaybhandariphotography",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:ABP_3800.jpg"
+  },
+  "oeufs_durs_pomme": {
+    "fichier": "plats/oeufs_durs_pomme.webp",
+    "titre": "HardBoiledEggs (8323315188)",
+    "auteur": "H. Alexander Talbot",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:HardBoiledEggs_(8323315188).jpg"
+  },
+  "houmous_carottes": {
+    "fichier": "plats/houmous_carottes.webp",
+    "titre": "Bell peppers, celery, garlic hummus, marinated olives, and Japanese rice soy crackers - Massachusetts",
+    "auteur": "Daderot",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Bell_peppers,_celery,_garlic_hummus,_marinated_olives,_and_Japanese_rice_soy_crackers_-_Massachusetts.jpg"
+  }
+}

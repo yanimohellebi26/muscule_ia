@@ -1,42 +1,62 @@
 .bandeau-exemple {
-  background: var(--encre);
-  color: #fff;
+  background: var(--action-pale);
+  color: var(--encre);
 }
 
 .bandeau-exemple-interieur {
   max-width: var(--largeur-page);
   margin: 0 auto;
-  padding: 0.35rem 1.25rem;
+  padding: 0 1.25rem;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0 1.25rem;
   font-size: 0.92rem;
+  line-height: 1.3;
 }
 
 .bandeau-exemple p {
-  margin: 0.25rem auto 0.25rem 0;
+  margin: 0 auto 0 0;
+}
+
+.bandeau-exemple strong {
+  margin-right: 0.6rem;
 }
 
 .bandeau-exemple a,
 .bandeau-exemple button {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
   font: inherit;
-  font-weight: 700;
-  color: #fff;
+  font-weight: 650;
+  color: var(--encre);
   background: none;
   border: 0;
-  padding: 0.5rem 0;
+  padding: 0;
   text-decoration: underline;
   text-underline-offset: 0.18em;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.bandeau-exemple :focus-visible {
-  outline-color: #fff;
+.bandeau-exemple a:hover,
+.bandeau-exemple button:hover {
+  text-decoration-thickness: 2px;
 }
 
-@media (max-width: 900px) {
-  .bandeau-exemple p {
-    flex-basis: 100%;
+/* Téléphone et tablette : une seule ligne, le détail reste lu par les lecteurs d'écran. */
+@media (max-width: 860px) {
+  .bandeau-exemple-interieur {
+    gap: 0 0.9rem;
+    font-size: 0.86rem;
+  }
+
+  .bandeau-exemple-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }

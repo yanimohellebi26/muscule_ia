@@ -1,5 +1,5 @@
 .coach {
-  margin-bottom: 2rem;
+  background: var(--action-pale);
 }
 
 .coach h2 {
@@ -16,13 +16,15 @@
 
 .coach-saisie {
   display: flex;
-  gap: 0.75rem;
-  margin: 0.4rem 0;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.6rem;
 }
 
 .coach-saisie input {
   flex: 1;
   min-width: 0;
+  min-height: 48px;
   font: inherit;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--trait-fort);
@@ -33,25 +35,31 @@
 
 .coach-exemples {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1rem;
 }
 
 .coach-exemples button {
   font: inherit;
-  font-size: 0.92rem;
-  min-height: 44px;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--trait);
-  border-radius: var(--rayon);
-  background: var(--papier);
-  color: var(--encre);
+  min-height: 40px;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--action);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
   cursor: pointer;
 }
 
 .coach-exemples button:hover {
-  border-color: var(--action);
+  color: var(--action-fonce);
+  text-decoration-thickness: 2px;
+}
+
+.coach .info {
+  background: var(--surface);
 }
 
 .coach-retour,
@@ -78,10 +86,4 @@
 
 .coach-explication p {
   margin-bottom: 0.25rem;
-}
-
-@media (max-width: 560px) {
-  .coach-saisie {
-    flex-direction: column;
-  }
 }
