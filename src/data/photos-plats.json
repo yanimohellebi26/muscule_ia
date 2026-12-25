@@ -9,19 +9,11 @@
   },
   "porridge_cacahuete": {
     "fichier": "plats/porridge_cacahuete.webp",
-    "titre": "Oatmeal (49653765261)",
-    "auteur": "やましこ",
-    "licence": "CC BY-SA 2.0",
-    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Oatmeal_(49653765261).jpg"
-  },
-  "fromage_blanc_avoine": {
-    "fichier": "plats/fromage_blanc_avoine.webp",
-    "titre": "Oppède - bistrot de Pays 10",
-    "auteur": "Marianne Casamance",
-    "licence": "CC BY-SA 3.0",
-    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Opp%C3%A8de_-_bistrot_de_Pays_10.jpg"
+    "titre": "Oatmeal with raisins 2",
+    "auteur": "Bodhi Peace",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Oatmeal_with_raisins_2.jpg"
   },
   "yaourt_muesli": {
     "fichier": "plats/yaourt_muesli.webp",
@@ -89,11 +81,11 @@
   },
   "poulet_haricots_verts": {
     "fichier": "plats/poulet_haricots_verts.webp",
-    "titre": "Fried chicken with vegetables and rice",
-    "auteur": "Wilfredo Rodríguez (Wilfredor)",
-    "licence": "CC0",
-    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Fried_chicken_with_vegetables_and_rice.jpg"
+    "titre": "Herb Marinated Chicken",
+    "auteur": "HarshLight",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Herb_Marinated_Chicken.jpg"
   },
   "pates_thon": {
     "fichier": "plats/pates_thon.webp",
@@ -143,14 +135,6 @@
     "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Split_Pea_Soup_(4027490495).jpg"
   },
-  "colin_riz_brocoli": {
-    "fichier": "plats/colin_riz_brocoli.webp",
-    "titre": "Fish with white sauce-01",
-    "auteur": "thienzieyung",
-    "licence": "CC BY 2.0",
-    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Fish_with_white_sauce-01.jpg"
-  },
   "dinde_pates_courgettes": {
     "fichier": "plats/dinde_pates_courgettes.webp",
     "titre": "Spaghetti with turkey bolognese and grilled zucchini グリルしたズッキーニ入りターキーボロネーゼのスパゲティ",
@@ -182,22 +166,6 @@
     "licence": "CC BY-SA 3.0",
     "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Gegrille_Sardinen.jpg"
-  },
-  "lentilles_oeufs": {
-    "fichier": "plats/lentilles_oeufs.webp",
-    "titre": "Lentil salad (29308018298)",
-    "auteur": "Joey Doll",
-    "licence": "CC BY 2.0",
-    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Lentil_salad_(29308018298).jpg"
-  },
-  "pates_epinards_oeuf": {
-    "fichier": "plats/pates_epinards_oeuf.webp",
-    "titre": "Liat Portal for Foodie Disorder - Spaghetti with Spinach and Cream Sauce",
-    "auteur": "HaJunkiyada",
-    "licence": "CC BY-SA 4.0",
-    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Spaghetti_with_Spinach_and_Cream_Sauce.jpg"
   },
   "tartine_cacahuete_banane": {
     "fichier": "plats/tartine_cacahuete_banane.webp",
@@ -233,10 +201,10 @@
   },
   "houmous_carottes": {
     "fichier": "plats/houmous_carottes.webp",
-    "titre": "Bell peppers, celery, garlic hummus, marinated olives, and Japanese rice soy crackers - Massachusetts",
-    "auteur": "Daderot",
-    "licence": "CC0",
-    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Bell_peppers,_celery,_garlic_hummus,_marinated_olives,_and_Japanese_rice_soy_crackers_-_Massachusetts.jpg"
+    "titre": "Hummus Dip (30863436677)",
+    "auteur": "Ella Olsson",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Hummus_Dip_(30863436677).jpg"
   }
 }

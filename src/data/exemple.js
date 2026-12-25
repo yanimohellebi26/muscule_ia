@@ -16,14 +16,18 @@ export const profilExemple = {
   allergies: [],
 };
 
+// Semaine de départ choisie pour contenir du poisson : la demande proposée « Pas de poisson cette
+// semaine » y change donc quelque chose, et que chaque plat ait sa photo. Elle tient dans le budget comme les autres.
+export const GRAINE_EXEMPLE = 1035;
+
 // Quatre semaines de suivi qui finissent la semaine dernière, au poids du profil. Les dépenses sont
 // celles que donne l'application si la semaine de l'exemple est répétée quatre fois en finissant les
 // restes (achatsSuccessifs, vérifié par exemple.test.js).
 const historique = [
-  { poids: 70.8, depenses: 48.9 },
-  { poids: 71.3, depenses: 36.48 },
-  { poids: 71.5, depenses: 34.32 },
-  { poids: 72.0, depenses: 39.15 },
+  { poids: 70.8, depenses: 49.27 },
+  { poids: 71.3, depenses: 37.84 },
+  { poids: 71.5, depenses: 39.19 },
+  { poids: 72.0, depenses: 33.83 },
 ];
 
 export function creerEtatExemple(aujourdhui = new Date()) {
@@ -45,6 +49,6 @@ export function creerEtatExemple(aujourdhui = new Date()) {
       historique: [],
     },
     coches: {},
-    graine: 1,
+    graine: GRAINE_EXEMPLE,
   };
 }

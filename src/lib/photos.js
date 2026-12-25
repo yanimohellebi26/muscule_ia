@@ -1,6 +1,7 @@
 import plats from '../data/photos-plats.json';
 import produits from '../data/photos-produits.json';
 
+// Un plat absent de la liste n'a pas de photo libre qui le montre vraiment : sa place reste vide.
 // Photos sous licence libre : fichier servi, titre d'origine, auteur, licence et page source.
 export const PHOTOS_PLATS = plats;
 export const PHOTOS_PRODUITS = produits;

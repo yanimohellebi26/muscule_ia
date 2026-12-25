@@ -18,8 +18,11 @@ function verifier(photo, poidsMax) {
   expect(photo.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
 }
 
-test('chaque recette a une photo existante, légère, avec un crédit complet et une licence autorisée', () => {
-  expect(Object.keys(PHOTOS_PLATS).sort()).toEqual(RECETTES.map((r) => r.id).sort());
+// Aucune photo libre trouvée ne montre ces plats : ils n'en ont pas, plutôt que celle d'un autre plat.
+const SANS_PHOTO = ['colin_riz_brocoli', 'fromage_blanc_avoine', 'lentilles_oeufs', 'pates_epinards_oeuf'];
+
+test('chaque photo de plat existe, est légère, avec un crédit complet et une licence autorisée', () => {
+  expect([...Object.keys(PHOTOS_PLATS), ...SANS_PHOTO].sort()).toEqual(RECETTES.map((r) => r.id).sort());
   for (const p of Object.values(PHOTOS_PLATS)) verifier(p, 62 * 1024);
 });
 

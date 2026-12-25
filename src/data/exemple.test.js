@@ -1,9 +1,9 @@
 import { achatsSuccessifs, listeDeCourses } from '../lib/courses';
 import { calculerCibles } from '../lib/nutrition';
 import { planifier } from '../lib/planificateur';
-import { creerEtatExemple, profilExemple } from './exemple';
+import { GRAINE_EXEMPLE, creerEtatExemple, profilExemple } from './exemple';
 
-const options = { cibles: calculerCibles(profilExemple), budget: profilExemple.budget, repas: profilExemple.repas, graine: 1 };
+const options = { cibles: calculerCibles(profilExemple), budget: profilExemple.budget, repas: profilExemple.repas, graine: GRAINE_EXEMPLE };
 const plan = planifier(options);
 
 test('les dépenses de l’exemple sont celles des tickets calculés, pas des chiffres inventés', () => {

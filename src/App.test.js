@@ -62,7 +62,7 @@ describe('accueil et mesure du budget', () => {
     const semaine = screen.getByRole('table', { name: /prix et protéines/i });
     expect(within(semaine).getAllByText(/^\d+ g de prot\.$/)).toHaveLength(28);
     await userEvent.click(screen.getByRole('checkbox', { name: /bananes/i }));
-    expect(screen.getByText(/^1 \/ 23 articles dans le panier$/)).toBeInTheDocument();
+    expect(screen.getByText(/^1 \/ 26 articles dans le panier$/)).toBeInTheDocument();
     expect(localStorage).toHaveLength(0);
   });
 
@@ -71,14 +71,14 @@ describe('accueil et mesure du budget', () => {
     (chemin) => {
       localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ profil: profilExemple }));
       rendreA(chemin);
-      expect(within(screen.getAllByRole('banner')[0]).getByRole('link', { name: /pour 50 €$/ })).toBeInTheDocument();
+      expect(within(screen.getAllByRole('banner')[0]).getByRole('link', { name: /pour 50\s€$/ })).toBeInTheDocument();
     }
   );
 
   test('sur la page Courses, la mesure de l’en-tête suit les articles rayés', async () => {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ profil: profilExemple }));
     rendreA('/courses');
-    const mesure = within(screen.getAllByRole('banner')[0]).getByRole('link', { name: /pour 50 €$/ });
+    const mesure = within(screen.getAllByRole('banner')[0]).getByRole('link', { name: /pour 50\s€$/ });
     expect(mesure).toHaveTextContent('Panier 0,00 €');
     await userEvent.click(screen.getByRole('checkbox', { name: /bananes/i }));
     expect(mesure).toHaveTextContent('Panier 1,05 €');
