@@ -19,7 +19,7 @@ function verifier(photo, poidsMax) {
 }
 
 // Aucune photo libre trouvée ne montre ces plats : ils n'en ont pas, plutôt que celle d'un autre plat.
-const SANS_PHOTO = ['colin_riz_brocoli', 'fromage_blanc_avoine', 'lentilles_oeufs', 'pates_epinards_oeuf'];
+const SANS_PHOTO = ['colin_riz_brocoli', 'fromage_blanc_avoine', 'lentilles_oeufs', 'pates_epinards_oeuf', 'poulet_champignons', 'salade_riz_thon'];
 
 test('chaque photo de plat existe, est légère, avec un crédit complet et une licence autorisée', () => {
   expect([...Object.keys(PHOTOS_PLATS), ...SANS_PHOTO].sort()).toEqual(RECETTES.map((r) => r.id).sort());
@@ -31,8 +31,10 @@ test('une photo ne sert qu’à une seule recette', () => {
   expect(new Set(pages).size).toBe(pages.length);
 });
 
-test('chaque photo de produit a le même crédit et montre un aliment de la base', () => {
-  for (const id of Object.keys(PHOTOS_PRODUITS)) expect(ALIMENTS.some((a) => a.id === id)).toBe(true);
+// Deux aliments de la base n'ont pas de photo ; noisettes et sésame n'illustrent que le choix des allergies.
+test('chaque photo de produit a le même crédit et montre un aliment de la base ou un allergène', () => {
+  const attendus = ALIMENTS.map((a) => a.id).filter((id) => !['colin', 'legumes_couscous'].includes(id));
+  expect(Object.keys(PHOTOS_PRODUITS).sort()).toEqual([...attendus, 'noisettes', 'sesame'].sort());
   for (const p of Object.values(PHOTOS_PRODUITS)) verifier(p, 20 * 1024);
 });
 

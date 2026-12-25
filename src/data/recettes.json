@@ -222,6 +222,142 @@
       ]
     },
     {
+      "id": "pain_perdu",
+      "nom": "Pain perdu",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 10,
+      "ustensiles": [
+        "saladier",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pain_de_mie_complet",
+          "g": 100
+        },
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "lait",
+          "g": 100
+        },
+        {
+          "aliment": "sucre",
+          "g": 10
+        },
+        {
+          "aliment": "beurre",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Battre les œufs avec le lait et le sucre, y tremper les tranches de pain des deux côtés.",
+        "Dorer dans le beurre 2 à 3 minutes par face."
+      ]
+    },
+    {
+      "id": "crepes_confiture",
+      "nom": "Crêpes à la confiture",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 20,
+      "ustensiles": [
+        "saladier",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "farine",
+          "g": 70
+        },
+        {
+          "aliment": "oeufs",
+          "g": 50
+        },
+        {
+          "aliment": "lait",
+          "g": 150
+        },
+        {
+          "aliment": "confiture",
+          "g": 30
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Mélanger la farine et l'œuf, puis verser le lait petit à petit en fouettant.",
+        "Cuire trois crêpes fines dans la poêle huilée, 1 à 2 minutes par face.",
+        "Étaler la confiture et plier."
+      ]
+    },
+    {
+      "id": "riz_au_lait",
+      "nom": "Riz au lait",
+      "type": "petit_dejeuner",
+      "saveur": "sucre",
+      "temps_min": 40,
+      "ustensiles": [
+        "casserole"
+      ],
+      "ingredients": [
+        {
+          "aliment": "riz_blanc",
+          "g": 60
+        },
+        {
+          "aliment": "lait",
+          "g": 400
+        },
+        {
+          "aliment": "sucre",
+          "g": 15
+        }
+      ],
+      "etapes": [
+        "Porter le lait à frémissement avec le sucre, verser le riz en pluie.",
+        "Cuire 30 à 35 minutes à feu très doux en remuant souvent. Se mange tiède ou froid."
+      ],
+      "conservation": "2 jours au réfrigérateur"
+    },
+    {
+      "id": "pommes_de_terre_oeufs",
+      "nom": "Pommes de terre sautées et œufs au plat",
+      "type": "petit_dejeuner",
+      "saveur": "sale",
+      "temps_min": 20,
+      "ustensiles": [
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pommes_de_terre",
+          "g": 250
+        },
+        {
+          "aliment": "oeufs",
+          "g": 100
+        },
+        {
+          "aliment": "oignon",
+          "g": 30
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Couper les pommes de terre en petits dés, les sauter 15 minutes avec l'oignon dans l'huile.",
+        "Les pousser sur le côté et cuire les œufs au plat 3 minutes."
+      ]
+    },
+    {
       "id": "riz_poulet_tomate",
       "nom": "Riz au poulet sauce tomate",
       "type": "plat",
@@ -863,6 +999,309 @@
       ]
     },
     {
+      "id": "soupe_poireaux",
+      "nom": "Soupe de poireaux et tartine d'emmental",
+      "type": "plat",
+      "temps_min": 35,
+      "ustensiles": [
+        "faitout",
+        "mixeur"
+      ],
+      "ingredients": [
+        {
+          "aliment": "poireau",
+          "g": 200
+        },
+        {
+          "aliment": "pommes_de_terre",
+          "g": 250
+        },
+        {
+          "aliment": "baguette",
+          "g": 80
+        },
+        {
+          "aliment": "emmental",
+          "g": 40
+        }
+      ],
+      "etapes": [
+        "Couvrir d'eau les poireaux émincés et les pommes de terre en morceaux, cuire 25 minutes.",
+        "Mixer et saler.",
+        "Servir avec le pain couvert d'emmental, passé sous le gril si possible."
+      ],
+      "conservation": "Soupe : 3 jours au réfrigérateur, se congèle"
+    },
+    {
+      "id": "poulet_champignons",
+      "nom": "Poulet aux champignons et riz",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "poulet_filet",
+          "g": 150
+        },
+        {
+          "aliment": "champignons",
+          "g": 150
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 90
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz.",
+        "Dorer le poulet en lanières dans l'huile 6 minutes, le réserver.",
+        "Faire revenir l'oignon et les champignons émincés 8 minutes, remettre le poulet et servir avec le riz."
+      ],
+      "conservation": "3 jours au réfrigérateur"
+    },
+    {
+      "id": "hachis_parmentier",
+      "nom": "Hachis parmentier",
+      "type": "plat",
+      "temps_min": 45,
+      "ustensiles": [
+        "casserole",
+        "poêle",
+        "four"
+      ],
+      "ingredients": [
+        {
+          "aliment": "steak_hache",
+          "g": 100
+        },
+        {
+          "aliment": "pommes_de_terre",
+          "g": 350
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "lait",
+          "g": 50
+        },
+        {
+          "aliment": "emmental",
+          "g": 20
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Cuire les pommes de terre 20 minutes à l'eau, les écraser avec le lait.",
+        "Faire revenir l'oignon et la viande émiettée dans l'huile 6 minutes.",
+        "Étaler la viande dans un plat, couvrir de purée et d'emmental, gratiner 15 minutes à 200 °C."
+      ],
+      "conservation": "2 jours au réfrigérateur"
+    },
+    {
+      "id": "chakchouka",
+      "nom": "Chakchouka et pain",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "oeufs",
+          "g": 150
+        },
+        {
+          "aliment": "tomates_pelees",
+          "g": 400
+        },
+        {
+          "aliment": "poivron",
+          "g": 100
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "baguette",
+          "g": 80
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Faire revenir l'oignon et le poivron émincés dans l'huile avec du cumin et du paprika, 8 minutes.",
+        "Ajouter les tomates et laisser réduire 8 minutes.",
+        "Casser les œufs dans la sauce, couvrir 5 minutes et servir avec le pain."
+      ]
+    },
+    {
+      "id": "salade_riz_thon",
+      "nom": "Salade de riz au thon et au maïs",
+      "type": "plat",
+      "temps_min": 20,
+      "ustensiles": [
+        "casserole",
+        "saladier"
+      ],
+      "ingredients": [
+        {
+          "aliment": "riz_blanc",
+          "g": 90
+        },
+        {
+          "aliment": "thon",
+          "g": 140
+        },
+        {
+          "aliment": "mais",
+          "g": 95
+        },
+        {
+          "aliment": "poivron",
+          "g": 60
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz, le rincer à l'eau froide et l'égoutter.",
+        "Mélanger avec le thon émietté, le maïs et le poivron en dés ; assaisonner d'huile et de vinaigre."
+      ],
+      "conservation": "1 jour au réfrigérateur"
+    },
+    {
+      "id": "pates_champignons",
+      "nom": "Pâtes aux champignons",
+      "type": "plat",
+      "temps_min": 20,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pates",
+          "g": 120
+        },
+        {
+          "aliment": "champignons",
+          "g": 200
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "emmental",
+          "g": 40
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Cuire les pâtes et garder un peu d'eau de cuisson.",
+        "Dorer l'oignon et les champignons émincés dans l'huile 8 minutes.",
+        "Mélanger avec les pâtes, l'emmental et deux cuillères d'eau de cuisson."
+      ]
+    },
+    {
+      "id": "curry_pois_chiches",
+      "nom": "Curry de pois chiches aux épinards et riz",
+      "type": "plat",
+      "temps_min": 25,
+      "ustensiles": [
+        "casserole",
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pois_chiches",
+          "g": 265
+        },
+        {
+          "aliment": "epinards",
+          "g": 150
+        },
+        {
+          "aliment": "tomates_pelees",
+          "g": 200
+        },
+        {
+          "aliment": "riz_blanc",
+          "g": 70
+        },
+        {
+          "aliment": "oignon",
+          "g": 50
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Cuire le riz.",
+        "Faire revenir l'oignon dans l'huile avec du curry, ajouter les tomates et les pois chiches égouttés, mijoter 10 minutes.",
+        "Ajouter les épinards et cuire encore 5 minutes."
+      ],
+      "conservation": "3 jours au réfrigérateur, se congèle"
+    },
+    {
+      "id": "quesadillas",
+      "nom": "Quesadillas aux haricots rouges",
+      "type": "plat",
+      "temps_min": 15,
+      "ustensiles": [
+        "poêle"
+      ],
+      "ingredients": [
+        {
+          "aliment": "tortillas",
+          "g": 80
+        },
+        {
+          "aliment": "haricots_rouges",
+          "g": 125
+        },
+        {
+          "aliment": "emmental",
+          "g": 50
+        },
+        {
+          "aliment": "mais",
+          "g": 60
+        }
+      ],
+      "etapes": [
+        "Écraser grossièrement les haricots avec du cumin et du paprika.",
+        "Étaler sur une moitié de chaque tortilla avec le maïs et l'emmental, puis plier.",
+        "Griller à sec 3 minutes par face, jusqu'à ce que le fromage fonde."
+      ]
+    },
+    {
       "id": "tartine_cacahuete_banane",
       "nom": "Tartines beurre de cacahuète et banane",
       "type": "collation",
@@ -992,6 +1431,57 @@
         "Servir avec les carottes en bâtonnets et le pain."
       ],
       "conservation": "Houmous : 3 jours au réfrigérateur"
+    },
+    {
+      "id": "shake_soja_banane",
+      "nom": "Shake soja et banane",
+      "type": "collation",
+      "saveur": "sucre",
+      "temps_min": 3,
+      "ustensiles": [
+        "mixeur"
+      ],
+      "ingredients": [
+        {
+          "aliment": "boisson_soja",
+          "g": 300
+        },
+        {
+          "aliment": "banane",
+          "g": 120
+        },
+        {
+          "aliment": "miel",
+          "g": 10
+        }
+      ],
+      "etapes": [
+        "Mixer la boisson au soja, la banane et le miel 30 secondes."
+      ]
+    },
+    {
+      "id": "pois_chiches_grilles",
+      "nom": "Pois chiches grillés au paprika",
+      "type": "collation",
+      "saveur": "sale",
+      "temps_min": 35,
+      "ustensiles": [
+        "four"
+      ],
+      "ingredients": [
+        {
+          "aliment": "pois_chiches",
+          "g": 200
+        },
+        {
+          "aliment": "huile_colza",
+          "g": 5
+        }
+      ],
+      "etapes": [
+        "Bien sécher les pois chiches égouttés, les mélanger avec l'huile, du paprika et du sel.",
+        "Griller 30 minutes à 200 °C en remuant à mi-cuisson."
+      ]
     }
   ]
 }

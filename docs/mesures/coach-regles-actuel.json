@@ -1,0 +1,94 @@
+{
+  "voie": "regles",
+  "reglage": {
+    "justes": 50,
+    "total": 50,
+    "exclusions_attendues": 28,
+    "exclusions_manquees": 0,
+    "exclusions_en_trop": 0,
+    "reponses_avec_rejet": 0,
+    "erreurs": 0,
+    "ms_median": 0.2,
+    "ms_max": 19.8,
+    "categories": {
+      "exclusion": {
+        "justes": 8,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 8,
+        "total": 8
+      },
+      "regime": {
+        "justes": 7,
+        "total": 7
+      },
+      "budget": {
+        "justes": 5,
+        "total": 5
+      },
+      "negation": {
+        "justes": 7,
+        "total": 7
+      },
+      "preference": {
+        "justes": 7,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 5,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
+  "test": {
+    "justes": 42,
+    "total": 50,
+    "exclusions_attendues": 27,
+    "exclusions_manquees": 3,
+    "exclusions_en_trop": 2,
+    "reponses_avec_rejet": 0,
+    "erreurs": 0,
+    "ms_median": 0.1,
+    "ms_max": 3.1,
+    "categories": {
+      "exclusion": {
+        "justes": 8,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 7,
+        "total": 8
+      },
+      "regime": {
+        "justes": 5,
+        "total": 7
+      },
+      "budget": {
+        "justes": 4,
+        "total": 5
+      },
+      "negation": {
+        "justes": 5,
+        "total": 7
+      },
+      "preference": {
+        "justes": 6,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 4,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
+  "fautes_reglage": []
+}

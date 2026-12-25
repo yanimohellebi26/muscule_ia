@@ -103,8 +103,8 @@ test('aucun plat possible : semaine vide et explication', () => {
   expect(pl.avertissements[0].code).toBe('aucune_recette');
 });
 
-test('répétitions inévitables (6 repas sans gluten) : signalées', () => {
-  const pl = plan({ repas: 6, budget: 90, allergies: ['gluten'] });
+test('répétitions inévitables (6 repas sans gluten, lait ni œuf) : signalées', () => {
+  const pl = plan({ repas: 6, budget: 90, allergies: ['gluten', 'lait', 'oeuf'] });
   expect(pl.avertissements.map((a) => a.code)).toEqual(expect.arrayContaining(['repli_petit_dejeuner', 'repetitions']));
 });
 
@@ -132,8 +132,8 @@ test('la réduction du ticket garde les recettes favorites demandées au coach',
 });
 
 test('budget déclaré trop bas à tort par le premier essai : une autre recherche trouve la semaine', () => {
-  // Cas de l'audit : 58 kg, 165 cm, prise de masse, 4 repas sans gluten, 50 €.
-  const p = { age: 20, taille: 165, poids: 58, seances: 2, repas: 4, budget: 50, allergies: ['gluten'] };
+  // Profil de l'audit (58 kg, 165 cm, prise de masse, 4 repas sans gluten), au budget où le premier essai échoue encore.
+  const p = { age: 20, taille: 165, poids: 58, seances: 2, repas: 4, budget: 36, allergies: ['gluten'] };
   expect(plan(p, { insister: false, paquets: false }).faisable).toBe(false);
   const pl = plan(p);
   expect(pl.faisable).toBe(true);

@@ -310,6 +310,36 @@
     "Cook in the oiled pan for 3 to 4 minutes. Serve with the baguette."
    ]
   },
+  "pain_perdu": {
+   "nom": "French toast",
+   "etapes": [
+    "Beat the eggs with the milk and sugar, then soak the bread slices on both sides.",
+    "Brown in the butter for 2 to 3 minutes per side."
+   ]
+  },
+  "crepes_confiture": {
+   "nom": "Crepes with jam",
+   "etapes": [
+    "Mix the flour and egg, then whisk in the milk little by little.",
+    "Cook three thin crepes in the oiled pan, 1 to 2 minutes per side.",
+    "Spread with jam and fold."
+   ]
+  },
+  "riz_au_lait": {
+   "nom": "Rice pudding",
+   "etapes": [
+    "Bring the milk and sugar to a simmer, then sprinkle in the rice.",
+    "Cook for 30 to 35 minutes over very low heat, stirring often. Eat warm or cold."
+   ],
+   "conservation": "2 days in the fridge"
+  },
+  "pommes_de_terre_oeufs": {
+   "nom": "Pan-fried potatoes and fried eggs",
+   "etapes": [
+    "Dice the potatoes small and pan-fry them with the onion in the oil for 15 minutes.",
+    "Push them aside and fry the eggs for 3 minutes."
+   ]
+  },
   "riz_poulet_tomate": {
    "nom": "Chicken and rice in tomato sauce",
    "etapes": [
@@ -455,6 +485,74 @@
     "Off the heat, mix the pasta, spinach, beaten eggs and Emmental: the heat cooks the eggs."
    ]
   },
+  "soupe_poireaux": {
+   "nom": "Leek and potato soup with cheese toast",
+   "etapes": [
+    "Cover the sliced leeks and chopped potatoes with water and cook for 25 minutes.",
+    "Blend and season with salt.",
+    "Serve with the bread topped with Emmental, broiled if you can."
+   ],
+   "conservation": "Soup: 3 days in the fridge, freezes well"
+  },
+  "poulet_champignons": {
+   "nom": "Chicken with mushrooms and rice",
+   "etapes": [
+    "Cook the rice.",
+    "Brown the sliced chicken in the oil for 6 minutes, then set aside.",
+    "Cook the onion and sliced mushrooms for 8 minutes, return the chicken and serve with the rice."
+   ],
+   "conservation": "3 days in the fridge"
+  },
+  "hachis_parmentier": {
+   "nom": "Hachis parmentier (French cottage pie)",
+   "etapes": [
+    "Boil the potatoes for 20 minutes, then mash them with the milk.",
+    "Cook the onion and crumbled beef in the oil for 6 minutes.",
+    "Spread the beef in a baking dish, cover with the mash and Emmental, and bake for 15 minutes at 200 °C (400 °F)."
+   ],
+   "conservation": "2 days in the fridge"
+  },
+  "chakchouka": {
+   "nom": "Shakshuka with bread",
+   "etapes": [
+    "Cook the sliced onion and pepper in the oil with cumin and paprika for 8 minutes.",
+    "Add the tomatoes and let them reduce for 8 minutes.",
+    "Crack the eggs into the sauce, cover for 5 minutes and serve with the bread."
+   ]
+  },
+  "salade_riz_thon": {
+   "nom": "Rice salad with tuna and corn",
+   "etapes": [
+    "Cook the rice, rinse it under cold water and drain.",
+    "Mix with the flaked tuna, corn and diced pepper. Dress with oil and vinegar."
+   ],
+   "conservation": "1 day in the fridge"
+  },
+  "pates_champignons": {
+   "nom": "Mushroom pasta",
+   "etapes": [
+    "Cook the pasta and keep a little of the cooking water.",
+    "Brown the sliced onion and mushrooms in the oil for 8 minutes.",
+    "Toss with the pasta, the Emmental and two spoonfuls of cooking water."
+   ]
+  },
+  "curry_pois_chiches": {
+   "nom": "Chickpea and spinach curry with rice",
+   "etapes": [
+    "Cook the rice.",
+    "Cook the onion in the oil with curry powder, add the tomatoes and drained chickpeas, and simmer for 10 minutes.",
+    "Add the spinach and cook for another 5 minutes."
+   ],
+   "conservation": "3 days in the fridge, freezes well"
+  },
+  "quesadillas": {
+   "nom": "Red bean quesadillas",
+   "etapes": [
+    "Roughly mash the beans with cumin and paprika.",
+    "Spread over half of each tortilla with the corn and Emmental, then fold.",
+    "Toast in a dry pan for 3 minutes per side, until the cheese melts."
+   ]
+  },
   "tartine_cacahuete_banane": {
    "nom": "Peanut butter and banana toast",
    "etapes": [
@@ -486,6 +584,19 @@
     "Serve with the carrot sticks and the bread."
    ],
    "conservation": "Hummus: 3 days in the fridge"
+  },
+  "shake_soja_banane": {
+   "nom": "Soy and banana shake",
+   "etapes": [
+    "Blend the soy milk, banana and honey for 30 seconds."
+   ]
+  },
+  "pois_chiches_grilles": {
+   "nom": "Paprika roasted chickpeas",
+   "etapes": [
+    "Dry the drained chickpeas well, then toss with the oil, paprika and salt.",
+    "Roast for 30 minutes at 200 °C (400 °F), stirring halfway."
+   ]
   }
  },
  "ustensiles": {

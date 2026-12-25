@@ -1,56 +1,56 @@
 {
- "profils": 960,
- "profils_exclus": 120,
+ "profils": 1080,
+ "profils_exclus": 0,
  "verdict": {
   "avant": {
-   "refus": 456,
-   "faux_refus": 188,
-   "indecis": 19,
-   "taux_faux_refus": 0.412
+   "refus": 439,
+   "faux_refus": 182,
+   "indecis": 18,
+   "taux_faux_refus": 0.415
   },
   "apres": {
-   "refus": 275,
-   "faux_refus": 7,
-   "indecis": 19,
-   "taux_faux_refus": 0.025
+   "refus": 266,
+   "faux_refus": 9,
+   "indecis": 18,
+   "taux_faux_refus": 0.034
   }
  },
  "achats": {
-  "semaines_faisables": 685,
-  "comparables": 395,
+  "semaines_faisables": 814,
+  "comparables": 506,
   "profils": 40,
-  "optimum_prouve": 19,
+  "optimum_prouve": 4,
   "ecart_au_meilleur_connu": {
-   "mediane": 0.056,
-   "d9": 0.126,
-   "max": 0.161
+   "mediane": 0.047,
+   "d9": 0.13,
+   "max": 0.188
   },
   "ecart_a_la_borne": {
-   "mediane": 0.095,
-   "d9": 0.178,
-   "max": 0.276
+   "mediane": 0.13,
+   "d9": 0.37,
+   "max": 0.422
   },
   "ecart_a_la_borne_sans_paquets": {
-   "mediane": 0.406,
-   "d9": 0.746,
-   "max": 1.357
+   "mediane": 0.514,
+   "d9": 1.002,
+   "max": 1.414
   },
-  "planificateur_meilleur_que_le_solveur": 1
+  "planificateur_meilleur_que_le_solveur": 5
  },
  "faux_refus_restants": [
   {
    "sexe": "homme",
-   "age": 30,
-   "taille": 176,
-   "poids": 95,
-   "objectif": "prise",
-   "seances": 1,
-   "repas": 3,
+   "age": 24,
+   "taille": 181,
+   "poids": 79,
+   "objectif": "maintien",
+   "seances": 5,
+   "repas": 4,
    "budget": 36,
    "allergies": [
-    "lait"
+    "gluten"
    ],
-   "trouve": 37.49
+   "trouve": 47.19
   },
   {
    "sexe": "homme",
@@ -60,37 +60,37 @@
    "objectif": "prise",
    "seances": 5,
    "repas": 5,
-   "budget": 36,
-   "allergies": [],
-   "trouve": 44.43
-  },
-  {
-   "sexe": "homme",
-   "age": 30,
-   "taille": 176,
-   "poids": 95,
-   "objectif": "perte",
-   "seances": 1,
-   "repas": 3,
-   "budget": 58,
+   "budget": 45,
    "allergies": [
     "gluten"
    ],
-   "trouve": 57.86
+   "trouve": 56.84
   },
   {
    "sexe": "homme",
    "age": 30,
    "taille": 176,
    "poids": 95,
-   "objectif": "perte",
+   "objectif": "maintien",
    "seances": 1,
-   "repas": 4,
-   "budget": 58,
+   "repas": 3,
+   "budget": 28,
+   "allergies": [],
+   "trouve": 27.99
+  },
+  {
+   "sexe": "homme",
+   "age": 30,
+   "taille": 176,
+   "poids": 95,
+   "objectif": "maintien",
+   "seances": 5,
+   "repas": 3,
+   "budget": 36,
    "allergies": [
     "lait"
    ],
-   "trouve": 56.08
+   "trouve": 45.4
   },
   {
    "sexe": "femme",
@@ -98,13 +98,27 @@
    "taille": 160,
    "poids": 52,
    "objectif": "perte",
-   "seances": 5,
-   "repas": 5,
+   "seances": 1,
+   "repas": 4,
    "budget": 28,
    "allergies": [
-    "lait"
+    "gluten"
    ],
-   "trouve": 28.0
+   "trouve": 27.96
+  },
+  {
+   "sexe": "femme",
+   "age": 27,
+   "taille": 168,
+   "poids": 75,
+   "objectif": "perte",
+   "seances": 1,
+   "repas": 3,
+   "budget": 58,
+   "allergies": [
+    "gluten"
+   ],
+   "trouve": 50.33
   },
   {
    "sexe": "femme",
@@ -114,11 +128,11 @@
    "objectif": "perte",
    "seances": 1,
    "repas": 4,
-   "budget": 58,
+   "budget": 45,
    "allergies": [
     "lait"
    ],
-   "trouve": 43.03
+   "trouve": 44.99
   },
   {
    "sexe": "femme",
@@ -130,15 +144,29 @@
    "repas": 5,
    "budget": 58,
    "allergies": [],
-   "trouve": 44.92
+   "trouve": 43.37
+  },
+  {
+   "sexe": "femme",
+   "age": 27,
+   "taille": 168,
+   "poids": 75,
+   "objectif": "perte",
+   "seances": 5,
+   "repas": 3,
+   "budget": 36,
+   "allergies": [
+    "gluten"
+   ],
+   "trouve": 35.96
   }
  ],
  "delai_par_profil_s": 15.0,
- "duree_s": 170,
+ "duree_s": 183,
  "temps_planificateur_ms": {
-  "mediane": 22.252,
-  "d9": 42.398,
-  "max": 94.099
+  "mediane": 44.284,
+  "d9": 86.296,
+  "max": 283.521
  },
  "detail": [
   {
@@ -150,15 +178,13 @@
     "objectif": "prise",
     "seances": 1,
     "repas": 5,
-    "budget": 58,
-    "allergies": [
-     "lait"
-    ]
+    "budget": 28,
+    "allergies": []
    },
-   "avant": 71.98830000000002,
-   "planificateur": 57.23930000000001,
-   "minimum": 54.5593,
-   "borne": 53.5157,
+   "avant": 58.79600000000001,
+   "planificateur": 48.368,
+   "minimum": 47.28049999999995,
+   "borne": 41.4096,
    "prouve": false
   },
   {
@@ -170,53 +196,13 @@
     "objectif": "maintien",
     "seances": 1,
     "repas": 3,
-    "budget": 36,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 54.400800000000004,
-   "planificateur": 42.007799999999996,
-   "minimum": 39.6333,
-   "borne": 39.6333,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 19,
-    "taille": 170,
-    "poids": 64,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 4,
-    "budget": 45,
-    "allergies": [
-     "gluten"
-    ]
-   },
-   "avant": 63.990500000000004,
-   "planificateur": 58.30850000000001,
-   "minimum": 56.8165,
-   "borne": 56.8165,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 19,
-    "taille": 170,
-    "poids": 64,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 4,
-    "budget": 58,
+    "budget": 28,
     "allergies": []
    },
-   "avant": 75.526,
-   "planificateur": 45.936,
-   "minimum": 41.5635,
-   "borne": 36.3343,
+   "avant": 66.8185,
+   "planificateur": 39.746,
+   "minimum": 35.1835,
+   "borne": 30.4311,
    "prouve": false
   },
   {
@@ -227,34 +213,16 @@
     "poids": 64,
     "objectif": "maintien",
     "seances": 1,
-    "repas": 4,
-    "budget": 58,
-    "allergies": [
-     "gluten"
-    ]
-   },
-   "avant": 70.0005,
-   "planificateur": 65.9585,
-   "minimum": 56.816500000000005,
-   "borne": 56.816500000000005,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 19,
-    "taille": 170,
-    "poids": 64,
-    "objectif": "maintien",
-    "seances": 5,
     "repas": 5,
     "budget": 36,
-    "allergies": []
+    "allergies": [
+     "lait"
+    ]
    },
-   "avant": 62.111000000000004,
-   "planificateur": 53.179500000000004,
-   "minimum": 50.93949999999999,
-   "borne": 49.446,
+   "avant": 65.2373,
+   "planificateur": 55.226800000000004,
+   "minimum": 52.4043,
+   "borne": 51.0558,
    "prouve": false
   },
   {
@@ -264,17 +232,35 @@
     "taille": 170,
     "poids": 64,
     "objectif": "maintien",
-    "seances": 5,
+    "seances": 1,
     "repas": 5,
+    "budget": 58,
+    "allergies": []
+   },
+   "avant": 84.68200000000002,
+   "planificateur": 48.020500000000006,
+   "minimum": 45.6785,
+   "borne": 35.0731,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "homme",
+    "age": 19,
+    "taille": 170,
+    "poids": 64,
+    "objectif": "perte",
+    "seances": 5,
+    "repas": 3,
     "budget": 58,
     "allergies": [
      "lait"
     ]
    },
-   "avant": 79.1338,
-   "planificateur": 63.695800000000006,
-   "minimum": 56.1083,
-   "borne": 55.75080000000001,
+   "avant": 57.665800000000004,
+   "planificateur": 45.776300000000006,
+   "minimum": 43.8408,
+   "borne": 43.407799999999995,
    "prouve": false
   },
   {
@@ -286,15 +272,73 @@
     "objectif": "prise",
     "seances": 1,
     "repas": 3,
+    "budget": 45,
+    "allergies": [
+     "gluten"
+    ]
+   },
+   "avant": 70.574,
+   "planificateur": 50.81400000000001,
+   "minimum": 49.1055,
+   "borne": 48.5055,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "homme",
+    "age": 24,
+    "taille": 181,
+    "poids": 79,
+    "objectif": "prise",
+    "seances": 1,
+    "repas": 3,
+    "budget": 58,
+    "allergies": [
+     "lait"
+    ]
+   },
+   "avant": 64.0658,
+   "planificateur": 48.598800000000004,
+   "minimum": 48.033300000000004,
+   "borne": 44.5475,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "homme",
+    "age": 24,
+    "taille": 181,
+    "poids": 79,
+    "objectif": "prise",
+    "seances": 1,
+    "repas": 5,
+    "budget": 58,
+    "allergies": []
+   },
+   "avant": 86.006,
+   "planificateur": 56.04850000000001,
+   "minimum": 50.839,
+   "borne": 43.7654,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "homme",
+    "age": 24,
+    "taille": 181,
+    "poids": 79,
+    "objectif": "prise",
+    "seances": 5,
+    "repas": 4,
     "budget": 58,
     "allergies": [
      "gluten"
     ]
    },
-   "avant": 68.2905,
-   "planificateur": 60.5765,
-   "minimum": 58.6885,
-   "borne": 57.778,
+   "avant": 96.37299999999999,
+   "planificateur": 66.04350000000001,
+   "minimum": 62.95350000000002,
+   "borne": 60.5385,
    "prouve": false
   },
   {
@@ -304,55 +348,35 @@
     "taille": 181,
     "poids": 79,
     "objectif": "prise",
-    "seances": 1,
-    "repas": 4,
+    "seances": 5,
+    "repas": 5,
     "budget": 58,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 71.75380000000001,
-   "planificateur": 55.710800000000006,
-   "minimum": 54.04080000000004,
-   "borne": 48.6072,
-   "prouve": false
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 24,
-    "taille": 181,
-    "poids": 79,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 3,
-    "budget": 45,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 62.639300000000006,
-   "planificateur": 44.6418,
-   "minimum": 42.2808,
-   "borne": 42.2808,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 24,
-    "taille": 181,
-    "poids": 79,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 4,
-    "budget": 36,
     "allergies": []
    },
-   "avant": 67.526,
-   "planificateur": 46.673500000000004,
-   "minimum": 45.601,
-   "borne": 41.2181,
+   "avant": 81.50349999999999,
+   "planificateur": 64.311,
+   "minimum": 56.524000000000086,
+   "borne": 48.014,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "homme",
+    "age": 24,
+    "taille": 181,
+    "poids": 79,
+    "objectif": "maintien",
+    "seances": 1,
+    "repas": 5,
+    "budget": 58,
+    "allergies": [
+     "gluten"
+    ]
+   },
+   "avant": 81.01650000000001,
+   "planificateur": 57.572500000000005,
+   "minimum": 53.514500000000005,
+   "borne": 51.402,
    "prouve": false
   },
   {
@@ -363,96 +387,52 @@
     "poids": 79,
     "objectif": "maintien",
     "seances": 5,
-    "repas": 3,
-    "budget": 45,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 59.50080000000001,
-   "planificateur": 51.00580000000001,
-   "minimum": 47.8158,
-   "borne": 47.8158,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 24,
-    "taille": 181,
-    "poids": 79,
-    "objectif": "perte",
-    "seances": 5,
-    "repas": 3,
-    "budget": 45,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 59.2353,
-   "planificateur": 53.1753,
-   "minimum": 51.0283,
-   "borne": 45.9938,
-   "prouve": false
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 24,
-    "taille": 181,
-    "poids": 79,
-    "objectif": "perte",
-    "seances": 5,
-    "repas": 3,
-    "budget": 58,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 63.2973,
-   "planificateur": 54.4143,
-   "minimum": 50.8233,
-   "borne": 46.7584,
-   "prouve": false
-  },
-  {
-   "profil": {
-    "sexe": "homme",
-    "age": 24,
-    "taille": 181,
-    "poids": 79,
-    "objectif": "perte",
-    "seances": 5,
     "repas": 4,
     "budget": 58,
     "allergies": [
-     "lait"
+     "gluten"
     ]
    },
-   "avant": 68.77529999999999,
-   "planificateur": 62.25180000000001,
-   "minimum": 55.6708,
-   "borne": 54.6055,
+   "avant": 88.14999999999999,
+   "planificateur": 68.4685,
+   "minimum": 58.440000000000005,
+   "borne": 57.794,
    "prouve": false
   },
   {
    "profil": {
     "sexe": "homme",
-    "age": 30,
-    "taille": 176,
-    "poids": 95,
-    "objectif": "prise",
-    "seances": 1,
-    "repas": 4,
+    "age": 24,
+    "taille": 181,
+    "poids": 79,
+    "objectif": "perte",
+    "seances": 5,
+    "repas": 3,
     "budget": 58,
-    "allergies": [
-     "lait"
-    ]
+    "allergies": []
    },
-   "avant": 69.69030000000001,
-   "planificateur": 64.1358,
-   "minimum": 58.713300000000004,
-   "borne": 54.5393,
+   "avant": 70.97600000000001,
+   "planificateur": 55.646,
+   "minimum": 50.9033,
+   "borne": 41.9757,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "homme",
+    "age": 24,
+    "taille": 181,
+    "poids": 79,
+    "objectif": "perte",
+    "seances": 5,
+    "repas": 5,
+    "budget": 58,
+    "allergies": []
+   },
+   "avant": 78.32600000000001,
+   "planificateur": 60.91100000000001,
+   "minimum": 59.657999999999994,
+   "borne": 49.4723,
    "prouve": false
   },
   {
@@ -467,10 +447,10 @@
     "budget": 45,
     "allergies": []
    },
-   "avant": 67.201,
-   "planificateur": 47.101,
-   "minimum": 45.7985,
-   "borne": 44.9968,
+   "avant": 65.3685,
+   "planificateur": 43.581,
+   "minimum": 44.1835,
+   "borne": 39.6417,
    "prouve": false
   },
   {
@@ -483,12 +463,14 @@
     "seances": 1,
     "repas": 3,
     "budget": 58,
-    "allergies": []
+    "allergies": [
+     "gluten"
+    ]
    },
-   "avant": 71.541,
-   "planificateur": 48.766000000000005,
-   "minimum": 47.5385,
-   "borne": 43.0531,
+   "avant": 71.5195,
+   "planificateur": 54.06450000000001,
+   "minimum": 55.5985,
+   "borne": 50.0995,
    "prouve": false
   },
   {
@@ -500,110 +482,54 @@
     "objectif": "maintien",
     "seances": 5,
     "repas": 3,
-    "budget": 58,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 69.43679999999999,
-   "planificateur": 52.625800000000005,
-   "minimum": 49.8283,
-   "borne": 49.8266,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "prise",
-    "seances": 1,
-    "repas": 3,
     "budget": 36,
     "allergies": []
    },
-   "avant": 71.7683,
-   "planificateur": 38.826,
-   "minimum": 36.886,
-   "borne": 36.8844,
-   "prouve": true
+   "avant": 54.596000000000004,
+   "planificateur": 46.133500000000005,
+   "minimum": 42.8435000000001,
+   "borne": 40.6063,
+   "prouve": false
   },
   {
    "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "prise",
-    "seances": 1,
+    "sexe": "homme",
+    "age": 30,
+    "taille": 176,
+    "poids": 95,
+    "objectif": "maintien",
+    "seances": 5,
     "repas": 3,
-    "budget": 58,
+    "budget": 45,
     "allergies": [
      "lait"
     ]
    },
-   "avant": 62.39530000000001,
-   "planificateur": 39.688300000000005,
-   "minimum": 36.69030000000001,
-   "borne": 36.689,
+   "avant": 64.53330000000001,
+   "planificateur": 55.930800000000005,
+   "minimum": 52.4308,
+   "borne": 52.4308,
    "prouve": true
   },
   {
    "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "prise",
-    "seances": 1,
-    "repas": 4,
-    "budget": 58,
-    "allergies": []
-   },
-   "avant": 85.11430000000001,
-   "planificateur": 41.28600000000001,
-   "minimum": 39.3135,
-   "borne": 36.1126,
-   "prouve": false
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "prise",
+    "sexe": "homme",
+    "age": 30,
+    "taille": 176,
+    "poids": 95,
+    "objectif": "maintien",
     "seances": 5,
-    "repas": 4,
-    "budget": 45,
-    "allergies": []
-   },
-   "avant": 75.066,
-   "planificateur": 46.243500000000004,
-   "minimum": 43.761,
-   "borne": 40.5985,
-   "prouve": false
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "prise",
-    "seances": 5,
-    "repas": 4,
+    "repas": 5,
     "budget": 58,
     "allergies": [
      "gluten"
     ]
    },
-   "avant": 68.02050000000001,
-   "planificateur": 65.9345,
-   "minimum": 58.596500000000034,
-   "borne": 58.596500000000034,
-   "prouve": true
+   "avant": 99.281,
+   "planificateur": 67.31500000000001,
+   "minimum": 64.83800000000002,
+   "borne": 62.807,
+   "prouve": false
   },
   {
    "profil": {
@@ -612,6 +538,82 @@
     "taille": 160,
     "poids": 52,
     "objectif": "prise",
+    "seances": 1,
+    "repas": 5,
+    "budget": 28,
+    "allergies": []
+   },
+   "avant": 66.29599999999999,
+   "planificateur": 43.00350000000001,
+   "minimum": 42.9945,
+   "borne": 31.0792,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 21,
+    "taille": 160,
+    "poids": 52,
+    "objectif": "prise",
+    "seances": 5,
+    "repas": 3,
+    "budget": 45,
+    "allergies": [
+     "gluten"
+    ]
+   },
+   "avant": 59.3815,
+   "planificateur": 46.38850000000001,
+   "minimum": 41.93,
+   "borne": 39.489,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 21,
+    "taille": 160,
+    "poids": 52,
+    "objectif": "prise",
+    "seances": 5,
+    "repas": 4,
+    "budget": 36,
+    "allergies": [
+     "lait"
+    ]
+   },
+   "avant": 60.807800000000015,
+   "planificateur": 48.20080000000001,
+   "minimum": 47.75529999999999,
+   "borne": 45.478300000000004,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 21,
+    "taille": 160,
+    "poids": 52,
+    "objectif": "maintien",
+    "seances": 5,
+    "repas": 3,
+    "budget": 36,
+    "allergies": []
+   },
+   "avant": 68.38600000000001,
+   "planificateur": 34.563500000000005,
+   "minimum": 36.39099999999992,
+   "borne": 30.1906,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 21,
+    "taille": 160,
+    "poids": 52,
+    "objectif": "maintien",
     "seances": 5,
     "repas": 5,
     "budget": 45,
@@ -619,10 +621,10 @@
      "lait"
     ]
    },
-   "avant": 70.2983,
-   "planificateur": 57.3818,
-   "minimum": 53.4033,
-   "borne": 53.0893,
+   "avant": 66.5883,
+   "planificateur": 53.944300000000005,
+   "minimum": 51.834300000000034,
+   "borne": 50.079299999999996,
    "prouve": false
   },
   {
@@ -632,134 +634,18 @@
     "taille": 160,
     "poids": 52,
     "objectif": "maintien",
-    "seances": 1,
-    "repas": 3,
-    "budget": 45,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 59.07630000000001,
-   "planificateur": 38.2353,
-   "minimum": 35.2983,
-   "borne": 35.2983,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 3,
-    "budget": 58,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 58.08130000000001,
-   "planificateur": 37.4853,
-   "minimum": 35.2983,
-   "borne": 35.2983,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 5,
-    "budget": 36,
-    "allergies": []
-   },
-   "avant": 75.55529999999999,
-   "planificateur": 46.013000000000005,
-   "minimum": 43.55699999999997,
-   "borne": 43.55699999999997,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "maintien",
     "seances": 5,
-    "repas": 3,
+    "repas": 5,
     "budget": 58,
     "allergies": [
      "gluten"
     ]
    },
-   "avant": 65.77050000000001,
-   "planificateur": 52.624500000000005,
-   "minimum": 46.2385,
-   "borne": 46.2385,
+   "avant": 76.1515,
+   "planificateur": 54.64450000000001,
+   "minimum": 51.3705,
+   "borne": 51.3695,
    "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "maintien",
-    "seances": 5,
-    "repas": 4,
-    "budget": 36,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 58.24480000000001,
-   "planificateur": 47.770300000000006,
-   "minimum": 45.644300000000314,
-   "borne": 45.644300000000314,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "perte",
-    "seances": 1,
-    "repas": 3,
-    "budget": 36,
-    "allergies": []
-   },
-   "avant": 67.8093,
-   "planificateur": 52.777300000000004,
-   "minimum": 52.367,
-   "borne": 44.1448,
-   "prouve": false
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 21,
-    "taille": 160,
-    "poids": 52,
-    "objectif": "perte",
-    "seances": 5,
-    "repas": 3,
-    "budget": 45,
-    "allergies": [
-     "lait"
-    ]
-   },
-   "avant": 48.3748,
-   "planificateur": 44.1958,
-   "minimum": 38.938300000000076,
-   "borne": 38.2983,
-   "prouve": false
   },
   {
    "profil": {
@@ -773,10 +659,10 @@
     "budget": 36,
     "allergies": []
    },
-   "avant": 57.0635,
-   "planificateur": 47.4335,
-   "minimum": 46.244800000000005,
-   "borne": 37.1625,
+   "avant": 57.285999999999994,
+   "planificateur": 43.9185,
+   "minimum": 42.9135,
+   "borne": 34.5151,
    "prouve": false
   },
   {
@@ -789,12 +675,14 @@
     "seances": 5,
     "repas": 4,
     "budget": 58,
-    "allergies": []
+    "allergies": [
+     "lait"
+    ]
    },
-   "avant": 60.8988,
-   "planificateur": 47.6065,
-   "minimum": 48.1835,
-   "borne": 38.489,
+   "avant": 58.1998,
+   "planificateur": 47.9718,
+   "minimum": 46.9568,
+   "borne": 42.78494,
    "prouve": false
   },
   {
@@ -804,6 +692,122 @@
     "taille": 168,
     "poids": 75,
     "objectif": "prise",
+    "seances": 1,
+    "repas": 3,
+    "budget": 36,
+    "allergies": [
+     "lait"
+    ]
+   },
+   "avant": 51.9033,
+   "planificateur": 48.56080000000001,
+   "minimum": 48.2943,
+   "borne": 43.2083,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "prise",
+    "seances": 1,
+    "repas": 4,
+    "budget": 45,
+    "allergies": [
+     "lait"
+    ]
+   },
+   "avant": 65.2053,
+   "planificateur": 53.9888,
+   "minimum": 50.985800000000005,
+   "borne": 49.0422,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "prise",
+    "seances": 1,
+    "repas": 5,
+    "budget": 58,
+    "allergies": [
+     "gluten"
+    ]
+   },
+   "avant": 81.68400000000001,
+   "planificateur": 66.40450000000001,
+   "minimum": 55.9105,
+   "borne": 55.8315,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "maintien",
+    "seances": 1,
+    "repas": 3,
+    "budget": 28,
+    "allergies": []
+   },
+   "avant": 56.546,
+   "planificateur": 38.5985,
+   "minimum": 40.2185,
+   "borne": 33.0164,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "maintien",
+    "seances": 1,
+    "repas": 3,
+    "budget": 36,
+    "allergies": []
+   },
+   "avant": 56.206,
+   "planificateur": 46.95100000000001,
+   "minimum": 41.44079999999997,
+   "borne": 33.0263,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "maintien",
+    "seances": 1,
+    "repas": 3,
+    "budget": 45,
+    "allergies": [
+     "lait"
+    ]
+   },
+   "avant": 56.6533,
+   "planificateur": 41.4258,
+   "minimum": 41.4258,
+   "borne": 41.4258,
+   "prouve": true
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "maintien",
     "seances": 1,
     "repas": 3,
     "budget": 58,
@@ -811,10 +815,10 @@
      "lait"
     ]
    },
-   "avant": 55.216300000000004,
-   "planificateur": 46.200300000000006,
-   "minimum": 42.8958,
-   "borne": 42.8958,
+   "avant": 53.9358,
+   "planificateur": 43.845800000000004,
+   "minimum": 41.4258,
+   "borne": 41.4258,
    "prouve": true
   },
   {
@@ -823,16 +827,16 @@
     "age": 27,
     "taille": 168,
     "poids": 75,
-    "objectif": "prise",
-    "seances": 5,
-    "repas": 5,
+    "objectif": "maintien",
+    "seances": 1,
+    "repas": 4,
     "budget": 36,
     "allergies": []
    },
-   "avant": 61.661,
-   "planificateur": 51.78950000000001,
-   "minimum": 51.4595,
-   "borne": 50.9881,
+   "avant": 64.616,
+   "planificateur": 50.17400000000001,
+   "minimum": 45.3308,
+   "borne": 35.8551,
    "prouve": false
   },
   {
@@ -843,35 +847,15 @@
     "poids": 75,
     "objectif": "maintien",
     "seances": 1,
-    "repas": 3,
-    "budget": 58,
-    "allergies": [
-     "gluten"
-    ]
-   },
-   "avant": 63.83650000000001,
-   "planificateur": 50.03450000000001,
-   "minimum": 44.6685,
-   "borne": 44.6685,
-   "prouve": true
-  },
-  {
-   "profil": {
-    "sexe": "femme",
-    "age": 27,
-    "taille": 168,
-    "poids": 75,
-    "objectif": "maintien",
-    "seances": 1,
-    "repas": 5,
+    "repas": 4,
     "budget": 58,
     "allergies": []
    },
-   "avant": 67.781,
-   "planificateur": 53.072,
-   "minimum": 50.539500000000054,
-   "borne": 50.539500000000054,
-   "prouve": true
+   "avant": 71.24400000000001,
+   "planificateur": 49.401,
+   "minimum": 45.3308,
+   "borne": 35.8551,
+   "prouve": false
   },
   {
    "profil": {
@@ -887,11 +871,11 @@
      "gluten"
     ]
    },
-   "avant": 77.8645,
-   "planificateur": 70.8205,
-   "minimum": 64.02850000000001,
-   "borne": 64.02850000000001,
-   "prouve": true
+   "avant": 73.08749999999999,
+   "planificateur": 51.51650000000001,
+   "minimum": 50.228500000000004,
+   "borne": 50.0185,
+   "prouve": false
   },
   {
    "profil": {
@@ -901,15 +885,53 @@
     "poids": 75,
     "objectif": "maintien",
     "seances": 5,
-    "repas": 5,
-    "budget": 36,
+    "repas": 4,
+    "budget": 58,
+    "allergies": [
+     "lait"
+    ]
+   },
+   "avant": 75.70580000000001,
+   "planificateur": 50.24080000000001,
+   "minimum": 48.787800000000004,
+   "borne": 46.3809,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "perte",
+    "seances": 5,
+    "repas": 3,
+    "budget": 58,
     "allergies": []
    },
-   "avant": 74.956,
-   "planificateur": 51.50950000000001,
-   "minimum": 49.0295,
-   "borne": 49.0265,
-   "prouve": true
+   "avant": 77.586,
+   "planificateur": 58.50200000000001,
+   "minimum": 62.728500000000004,
+   "borne": 48.0037,
+   "prouve": false
+  },
+  {
+   "profil": {
+    "sexe": "femme",
+    "age": 27,
+    "taille": 168,
+    "poids": 75,
+    "objectif": "perte",
+    "seances": 5,
+    "repas": 4,
+    "budget": 58,
+    "allergies": []
+   },
+   "avant": 79.366,
+   "planificateur": 70.95629999999998,
+   "minimum": 62.93730000000001,
+   "borne": 55.2399,
+   "prouve": false
   }
  ]
 }

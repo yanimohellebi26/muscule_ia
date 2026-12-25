@@ -1,1 +1,436 @@
-{}
+{
+  "riz_blanc": {
+    "fichier": "produits/riz_blanc.webp",
+    "titre": "Thai jasmine rice uncooked",
+    "auteur": "Takeaway",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Thai_jasmine_rice_uncooked.jpg"
+  },
+  "pates": {
+    "fichier": "produits/pates.webp",
+    "titre": "Rigatoni",
+    "auteur": "Popo le Chien",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Rigatoni.jpg"
+  },
+  "flocons_avoine": {
+    "fichier": "produits/flocons_avoine.webp",
+    "titre": "Haferflocken",
+    "auteur": "MarkusHagenlocher",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Haferflocken.jpg"
+  },
+  "semoule": {
+    "fichier": "produits/semoule.webp",
+    "titre": "Sa semolina far",
+    "auteur": "Sanjay ach",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa_semolina_far.jpg"
+  },
+  "farine": {
+    "fichier": "produits/farine.webp",
+    "titre": "Flour 05",
+    "auteur": "Shams948",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Flour_05.jpg"
+  },
+  "pommes_de_terre": {
+    "fichier": "produits/pommes_de_terre.webp",
+    "titre": "Patates",
+    "auteur": "Scott Bauer, USDA ARS",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
+  },
+  "baguette": {
+    "fichier": "produits/baguette.webp",
+    "titre": "Baguettes, Paris, France - panoramio",
+    "auteur": "Nick Thweatt",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Baguettes,_Paris,_France_-_panoramio.jpg"
+  },
+  "pain_de_mie_complet": {
+    "fichier": "produits/pain_de_mie_complet.webp",
+    "titre": "Home made whole grain bread",
+    "auteur": "Tomascastelazo",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Home_made_whole_grain_bread.jpg"
+  },
+  "tortillas": {
+    "fichier": "produits/tortillas.webp",
+    "titre": "Flour Tortillas 001",
+    "auteur": "Ocdp",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Flour_Tortillas_001.jpg"
+  },
+  "lentilles_vertes": {
+    "fichier": "produits/lentilles_vertes.webp",
+    "titre": "Green lentils",
+    "auteur": "Tiia Monto",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_lentils.jpg"
+  },
+  "lentilles_corail": {
+    "fichier": "produits/lentilles_corail.webp",
+    "titre": "Red lentils Gogreen",
+    "auteur": "Tiia Monto",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_lentils_Gogreen.jpg"
+  },
+  "pois_casses": {
+    "fichier": "produits/pois_casses.webp",
+    "titre": "Split pea",
+    "auteur": "Sanjay Acharya",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Split_pea.jpg"
+  },
+  "pois_chiches": {
+    "fichier": "produits/pois_chiches.webp",
+    "titre": "3803Cicer arietinum (seeds)",
+    "auteur": "Judgefloro",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:3803Cicer_arietinum_(seeds).jpg"
+  },
+  "haricots_rouges": {
+    "fichier": "produits/haricots_rouges.webp",
+    "titre": "Kidney beans (already cooked)",
+    "auteur": "Aderiqueza",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Kidney_beans_(already_cooked).jpg"
+  },
+  "oeufs": {
+    "fichier": "produits/oeufs.webp",
+    "titre": "08800jfFilipino foods fruits Bulacan landmarksfvf 21",
+    "auteur": "Judgefloro",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:08800jfFilipino_foods_fruits_Bulacan_landmarksfvf_21.jpg"
+  },
+  "poulet_filet": {
+    "fichier": "produits/poulet_filet.webp",
+    "titre": "Pechugas de pollo",
+    "auteur": "Juan Emilio Prades Bel",
+    "licence": "CC BY 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Pechugas_de_pollo.jpg"
+  },
+  "dinde_escalope": {
+    "fichier": "produits/dinde_escalope.webp",
+    "titre": "Putengeschnetzeltes 2",
+    "auteur": "IgorCalzone1",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Putengeschnetzeltes_2.jpg"
+  },
+  "steak_hache": {
+    "fichier": "produits/steak_hache.webp",
+    "titre": "2008 04 23 - Laurel - Cooking beef 1",
+    "auteur": "Andrew Bossi",
+    "licence": "CC BY-SA 2.5",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "page": "https://commons.wikimedia.org/wiki/File:2008_04_23_-_Laurel_-_Cooking_beef_1.JPG"
+  },
+  "jambon": {
+    "fichier": "produits/jambon.webp",
+    "titre": "13-08-31-wien-redaktionstreffen-EuT-by-Bi-frie-168",
+    "auteur": "Bi-frie",
+    "licence": "CC BY 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:13-08-31-wien-redaktionstreffen-EuT-by-Bi-frie-168.jpg"
+  },
+  "thon": {
+    "fichier": "produits/thon.webp",
+    "titre": "Thunfisch (in geöffneter Dose) 1",
+    "auteur": "IgorCalzone1",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Thunfisch_(in_ge%C3%B6ffneter_Dose)_1.jpg"
+  },
+  "sardines": {
+    "fichier": "produits/sardines.webp",
+    "titre": "2006 sardines can open top",
+    "auteur": "Rl",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:2006_sardines_can_open_top.jpg"
+  },
+  "tofu": {
+    "fichier": "produits/tofu.webp",
+    "titre": "Japanese SilkyTofu (Kinugoshi Tofu)",
+    "auteur": "DryPot",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG"
+  },
+  "lait": {
+    "fichier": "produits/lait.webp",
+    "titre": "2014-02-10-Aftenmælk (12622321964)",
+    "auteur": "Ole Palnatoke Andersen",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:2014-02-10-Aftenm%C3%A6lk_(12622321964).jpg"
+  },
+  "boisson_soja": {
+    "fichier": "produits/boisson_soja.webp",
+    "titre": "002-soymilk",
+    "auteur": "Kjokkenutstyr",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:002-soymilk.jpg"
+  },
+  "fromage_blanc": {
+    "fichier": "produits/fromage_blanc.webp",
+    "titre": "Fromage-blanc1 cropped",
+    "auteur": "Pancrat",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fromage-blanc1_cropped.jpg"
+  },
+  "yaourt": {
+    "fichier": "produits/yaourt.webp",
+    "titre": "(20260209) Bayernland Echt Bulgara Joghurt 01",
+    "auteur": "Roy Zuo",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:(20260209)_Bayernland_Echt_Bulgara_Joghurt_01.jpg"
+  },
+  "emmental": {
+    "fichier": "produits/emmental.webp",
+    "titre": "Boska kaasrasp",
+    "auteur": "Ellywa",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Boska_kaasrasp.JPG"
+  },
+  "beurre": {
+    "fichier": "produits/beurre.webp",
+    "titre": "Beurre Lis d'Or Noironte",
+    "auteur": "Wikipedro",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Beurre_Lis_d%27Or_Noironte.jpg"
+  },
+  "huile_colza": {
+    "fichier": "produits/huile_colza.webp",
+    "titre": "02015 1201 Rapsöl in Polen",
+    "auteur": "Silar",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:02015_1201_Raps%C3%B6l_in_Polen.JPG"
+  },
+  "beurre_cacahuete": {
+    "fichier": "produits/beurre_cacahuete.webp",
+    "titre": "PeanutButter",
+    "auteur": "PiccoloNamek at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:PeanutButter.jpg"
+  },
+  "banane": {
+    "fichier": "produits/banane.webp",
+    "titre": "Bananas",
+    "auteur": "Steve Hopson, www.stevehopson.com",
+    "licence": "CC BY-SA 2.5",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "page": "https://commons.wikimedia.org/wiki/File:Bananas.jpg"
+  },
+  "pomme": {
+    "fichier": "produits/pomme.webp",
+    "titre": "Red Apple",
+    "auteur": "Abhijit Tembhekar from Mumbai, India",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"
+  },
+  "orange": {
+    "fichier": "produits/orange.webp",
+    "titre": "Oranges - whole-halved-segment",
+    "auteur": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg"
+  },
+  "raisins_secs": {
+    "fichier": "produits/raisins_secs.webp",
+    "titre": "Raisins",
+    "auteur": "Scott Ehardt",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Raisins.jpg"
+  },
+  "compote": {
+    "fichier": "produits/compote.webp",
+    "titre": "Apple-sauce-544676",
+    "auteur": "Taken",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Apple-sauce-544676.jpg"
+  },
+  "carotte": {
+    "fichier": "produits/carotte.webp",
+    "titre": "Carrots",
+    "auteur": "Kander",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Carrots.JPG"
+  },
+  "oignon": {
+    "fichier": "produits/oignon.webp",
+    "titre": "YellowOnions",
+    "auteur": "Jon Sullivan",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:YellowOnions.jpg"
+  },
+  "courgette": {
+    "fichier": "produits/courgette.webp",
+    "titre": "Courgette Cucurbita pepo",
+    "auteur": "Rasbak",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Courgette_Cucurbita_pepo.jpg"
+  },
+  "poivron": {
+    "fichier": "produits/poivron.webp",
+    "titre": "Capsicum annuum fruits IMGP0049",
+    "auteur": "Nikodem Nijaki",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_fruits_IMGP0049.jpg"
+  },
+  "champignons": {
+    "fichier": "produits/champignons.webp",
+    "titre": "Champignons Agaricus",
+    "auteur": "Darkone",
+    "licence": "CC BY-SA 2.5",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "page": "https://commons.wikimedia.org/wiki/File:Champignons_Agaricus.jpg"
+  },
+  "poireau": {
+    "fichier": "produits/poireau.webp",
+    "titre": "Poireaux",
+    "auteur": "Philippe.OSSWALD at French Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Poireaux.JPG"
+  },
+  "tomates_pelees": {
+    "fichier": "produits/tomates_pelees.webp",
+    "titre": "San Marzano Tomatoes",
+    "auteur": "thepinkpeppercorn",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Marzano_Tomatoes.jpg"
+  },
+  "coulis_tomate": {
+    "fichier": "produits/coulis_tomate.webp",
+    "titre": "Tomato passata",
+    "auteur": "Tabby",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_passata.jpg"
+  },
+  "epinards": {
+    "fichier": "produits/epinards.webp",
+    "titre": "Spinach leaves 1",
+    "auteur": "Microrao",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Spinach_leaves_1.jpg"
+  },
+  "haricots_verts": {
+    "fichier": "produits/haricots_verts.webp",
+    "titre": "Haricots verts01",
+    "auteur": "Spedona",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Haricots_verts01.jpg"
+  },
+  "brocoli": {
+    "fichier": "produits/brocoli.webp",
+    "titre": "Broccoli in a bin",
+    "auteur": "Jeffery Martin",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Broccoli_in_a_bin.jpg"
+  },
+  "petits_pois": {
+    "fichier": "produits/petits_pois.webp",
+    "titre": "-2021-07-27 Fresh harvested peas, Trimingham, Norfolk (2)",
+    "auteur": "Kolforn",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:-2021-07-27_Fresh_harvested_peas,_Trimingham,_Norfolk_(2).JPG"
+  },
+  "mais": {
+    "fichier": "produits/mais.webp",
+    "titre": "HK food yellow 玉米粒 cooked Maize kernel June 2019 SSG 01",
+    "auteur": "BNALEC83",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:HK_food_yellow_%E7%8E%89%E7%B1%B3%E7%B2%92_cooked_Maize_kernel_June_2019_SSG_01.jpg"
+  },
+  "miel": {
+    "fichier": "produits/miel.webp",
+    "titre": "Runny hunny",
+    "auteur": "Scott Bauer, USDA ARS",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg"
+  },
+  "confiture": {
+    "fichier": "produits/confiture.webp",
+    "titre": "Apricot jam",
+    "auteur": "Rita",
+    "licence": "CC0",
+    "lienLicence": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Apricot_jam.jpg"
+  },
+  "sucre": {
+    "fichier": "produits/sucre.webp",
+    "titre": "Sucre blanc cassonade complet rapadura",
+    "auteur": "Romain Behar",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg"
+  },
+  "sauce_soja": {
+    "fichier": "produits/sauce_soja.webp",
+    "titre": "Soy sauce 2",
+    "auteur": "국립국어원",
+    "licence": "CC BY-SA 2.0 kr",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en/",
+    "page": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg"
+  },
+  "concentre_tomate": {
+    "fichier": "produits/concentre_tomate.webp",
+    "titre": "Tomato paste on spoon",
+    "auteur": "SKopp",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_paste_on_spoon.jpg"
+  },
+  "noisettes": {
+    "fichier": "produits/noisettes.webp",
+    "titre": "Hazelnuts (Corylus avellana) - whole with kernels (cropped2)",
+    "auteur": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Hazelnuts_(Corylus_avellana)_-_whole_with_kernels_(cropped2).jpg"
+  },
+  "sesame": {
+    "fichier": "produits/sesame.webp",
+    "titre": "Sa white sesame seeds",
+    "auteur": "Sanjay ach",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg"
+  }
+}

@@ -47,6 +47,38 @@
     "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Ham_%26_Cheddar_Omelet_(6)_(26497671609).jpg"
   },
+  "pain_perdu": {
+    "fichier": "plats/pain_perdu.webp",
+    "titre": "Bundás kenyér",
+    "auteur": "Teemeah",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Bund%C3%A1s_keny%C3%A9r.jpg"
+  },
+  "crepes_confiture": {
+    "fichier": "plats/crepes_confiture.webp",
+    "titre": "01 Lemon Blueberry Crepes",
+    "auteur": "Mark Mitchell",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:01_Lemon_Blueberry_Crepes.jpg"
+  },
+  "riz_au_lait": {
+    "fichier": "plats/riz_au_lait.webp",
+    "titre": "Arroz con leche, postre",
+    "auteur": "Juan Emilio Prades Bel",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Arroz_con_leche,_postre.jpg"
+  },
+  "pommes_de_terre_oeufs": {
+    "fichier": "plats/pommes_de_terre_oeufs.webp",
+    "titre": "03441 Fried Eggs with Potatoes",
+    "auteur": "Silar",
+    "licence": "CC BY-SA 3.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:03441_Fried_Eggs_with_Potatoes.JPG"
+  },
   "riz_poulet_tomate": {
     "fichier": "plats/riz_poulet_tomate.webp",
     "titre": "Chicken Jalfrezi (2103956162)",
@@ -167,6 +199,54 @@
     "lienLicence": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Gegrille_Sardinen.jpg"
   },
+  "soupe_poireaux": {
+    "fichier": "plats/soupe_poireaux.webp",
+    "titre": "Mmm... potato leek soup (5849815506)",
+    "auteur": "jeffreyw",
+    "licence": "CC BY 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Mmm..._potato_leek_soup_%285849815506%29.jpg"
+  },
+  "hachis_parmentier": {
+    "fichier": "plats/hachis_parmentier.webp",
+    "titre": "Shepherds pie",
+    "auteur": "Worm That Turned",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Shepherds_pie.JPG"
+  },
+  "chakchouka": {
+    "fichier": "plats/chakchouka.webp",
+    "titre": "Liat Portal for Foodie Disorder Tel Aviv Shakshuka with Fresh Herbs and Challah",
+    "auteur": "HaJunkiyada",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_Tel_Aviv_Shakshuka_with_Fresh_Herbs_and_Challah.jpg"
+  },
+  "pates_champignons": {
+    "fichier": "plats/pates_champignons.webp",
+    "titre": "Flickr - cyclonebill - Pasta med svampe og flødesovs og Ale No. 16",
+    "auteur": "cyclonebill",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Pasta_med_svampe_og_fl%C3%B8desovs_og_Ale_No._16.jpg"
+  },
+  "curry_pois_chiches": {
+    "fichier": "plats/curry_pois_chiches.webp",
+    "titre": "Кари со наут и спанаќ",
+    "auteur": "Deodora333",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B8_%D1%81%D0%BE_%D0%BD%D0%B0%D1%83%D1%82_%D0%B8_%D1%81%D0%BF%D0%B0%D0%BD%D0%B0%D1%9C.jpg"
+  },
+  "quesadillas": {
+    "fichier": "plats/quesadillas.webp",
+    "titre": "Cut-up quesadilla",
+    "auteur": "Paul Goyette",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cut-up_quesadilla.jpg"
+  },
   "tartine_cacahuete_banane": {
     "fichier": "plats/tartine_cacahuete_banane.webp",
     "titre": "Peanut butter and banana on toasted homemade bread - Massachusetts",
@@ -206,5 +286,21 @@
     "licence": "CC BY 2.0",
     "lienLicence": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Hummus_Dip_(30863436677).jpg"
+  },
+  "shake_soja_banane": {
+    "fichier": "plats/shake_soja_banane.webp",
+    "titre": "Banana smoothie",
+    "auteur": "Amit154",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Banana_smoothie.jpg"
+  },
+  "pois_chiches_grilles": {
+    "fichier": "plats/pois_chiches_grilles.webp",
+    "titre": "Eating Healthy on the Run Protein Bites, Roasted Chickpeas (35527731653)",
+    "auteur": "A Healthier Michigan from Detroit, United States",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Eating_Healthy_on_the_Run_Protein_Bites%2C_Roasted_Chickpeas_%2835527731653%29.jpg"
   }
 }

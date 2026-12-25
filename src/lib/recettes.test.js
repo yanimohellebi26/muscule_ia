@@ -2,9 +2,8 @@ import donnees from '../data/recettes.json';
 import { aliment, existeAliment } from './aliments';
 import { FILTRES, RECETTES, TYPES, calculerRecette, filtrerRecettes, recette } from './recettes';
 
-test('30 recettes, identifiants uniques, les trois types représentés', () => {
-  expect(RECETTES.length).toBeGreaterThanOrEqual(30);
-  expect(RECETTES.length).toBeLessThanOrEqual(80);
+test('44 recettes, identifiants uniques, les trois types représentés', () => {
+  expect(RECETTES).toHaveLength(44);
   expect(new Set(RECETTES.map((r) => r.id)).size).toBe(RECETTES.length);
   for (const t of Object.keys(TYPES)) expect(RECETTES.some((r) => r.type === t)).toBe(true);
 });
