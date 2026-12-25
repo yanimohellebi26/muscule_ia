@@ -5,7 +5,8 @@ import Courbe from '../../components/specific/Courbe/Courbe';
 import { budgetSemaine, useCibles } from '../../hooks/useDonnees';
 import { ecartBudget, semainesRecentes, tendancePoids, validerEntree } from '../../lib/suivi';
 import { dateCourte } from '../../lib/dates';
-import { decimal, entier, euros } from '../../lib/format';
+import { compte, decimal, entier, euros, eurosRonds } from '../../lib/format';
+import { tr } from '../../i18n/langue';
 import './ProgressTracking.css';
 
 const kilos = (x) => `${decimal(x)}\u00a0kg`;
@@ -36,7 +37,7 @@ function Formulaire() {
     setErreurs(trouvees);
     if (!entree) return;
     envoyer({ type: 'suivi/ajouter', entree });
-    setMessage(`Semaine du ${dateCourte(entree.semaine)} enregistrée.`);
+    setMessage(tr(`Semaine du ${dateCourte(entree.semaine)} enregistrée.`, `Week of ${dateCourte(entree.semaine)} saved.`));
   };
 
   const champ = (nom, libelle, unite) => (
@@ -65,23 +66,23 @@ function Formulaire() {
 
   return (
     <form className="suivi-formulaire" onSubmit={enregistrer} noValidate aria-labelledby="titre-saisie">
-      <h2 id="titre-saisie">Noter une semaine</h2>
+      <h2 id="titre-saisie">{tr('Noter une semaine', 'Log a week')}</h2>
       <div className="suivi-champs">
         <div className="suivi-champ">
-          <label htmlFor="suivi-semaine">Semaine du</label>
+          <label htmlFor="suivi-semaine">{tr('Semaine du', 'Week of')}</label>
           <select id="suivi-semaine" name="semaine" value={valeurs.semaine} onChange={changer}>
             {semaines.map((s, i) => (
               <option key={s} value={s}>
                 {dateCourte(s)}
-                {i === 0 ? ' (en cours)' : ''}
+                {i === 0 ? tr(' (en cours)', ' (current)') : ''}
               </option>
             ))}
           </select>
         </div>
-        {champ('poids', 'Poids', 'kg')}
-        {champ('depenses', 'Dépenses de courses', '€')}
+        {champ('poids', tr('Poids', 'Weight'), 'kg')}
+        {champ('depenses', tr('Dépenses de courses', 'Grocery spending'), '€')}
         <button type="submit" className="bouton">
-          Enregistrer
+          {tr('Enregistrer', 'Save')}
         </button>
       </div>
       <p role="status" className="note">
@@ -94,7 +95,7 @@ function Formulaire() {
 function ProgressTracking() {
   const { etat, envoyer } = useApp();
   const cibles = useCibles();
-  if (!etat.profil) return <BesoinProfil titre="Suivi" />;
+  if (!etat.profil) return <BesoinProfil titre={tr('Suivi', 'Tracking')} />;
 
   const budget = budgetSemaine(etat);
   const serie = (cle) =>
@@ -111,28 +112,35 @@ function ProgressTracking() {
   return (
     <div className="page suivi">
       <div className="page-entete">
-        <h1>Suivi</h1>
+        <h1>{tr('Suivi', 'Tracking')}</h1>
         <p>
-          Ton poids et tes dépenses, semaine après semaine. Tes cibles suivent la dernière pesée :{' '}
-          {entier(cibles.calories)} kcal et {entier(cibles.proteines)} g de protéines par jour pour{' '}
-          {kilos(cibles.poids)}.
+          {tr(
+            `Ton poids et tes dépenses, semaine après semaine. Tes cibles suivent la dernière pesée : ${entier(cibles.calories)} kcal et ${entier(cibles.proteines)} g de protéines par jour pour ${kilos(cibles.poids)}.`,
+            `Your weight and your spending, week after week. Your targets follow your latest weigh-in: ${entier(cibles.calories)} kcal and ${entier(cibles.proteines)} g of protein a day for ${kilos(cibles.poids)}.`
+          )}
         </p>
       </div>
 
       <Formulaire />
 
       {etat.suivi.length === 0 ? (
-        <p>Rien pour l’instant : note une première semaine et les courbes apparaîtront ici.</p>
+        <p>
+          {tr(
+            'Rien pour l’instant : note une première semaine et les courbes apparaîtront ici.',
+            'Nothing yet: log a first week and the charts will show up here.'
+          )}
+        </p>
       ) : (
         <>
           <div className="suivi-courbes">
             {pesees.length > 0 && (
               <div className="suivi-courbe">
-                <Courbe titre="Poids (kg)" type="ligne" points={pesees} format={kilos} />
+                <Courbe titre={tr('Poids (kg)', 'Weight (kg)')} type="ligne" points={pesees} format={kilos} />
                 {tendance !== null && (
                   <p className="note">
-                    En moyenne {signe(tendance)}
-                    {decimal(Math.abs(tendance), 2)} kg par semaine depuis la première pesée.
+                    {tr('En moyenne', 'On average')} {signe(tendance)}
+                    {decimal(Math.abs(tendance), 2)} kg{' '}
+                    {tr('par semaine depuis la première pesée.', 'per week since the first weigh-in.')}
                   </p>
                 )}
               </div>
@@ -140,30 +148,33 @@ function ProgressTracking() {
             {depenses.length > 0 && (
               <div className="suivi-courbe">
                 <Courbe
-                  titre="Dépenses de courses (€)"
+                  titre={tr('Dépenses de courses (€)', 'Grocery spending (€)')}
                   type="barres"
                   points={depenses}
                   format={euros}
-                  reference={{ nom: 'Budget', valeur: budget, texte: `${decimal(budget, 2)} €` }}
+                  reference={{ nom: 'Budget', valeur: budget, texte: eurosRonds(budget) }}
                 />
                 <p className="note">
                   {Math.abs(cumul) < 0.005
-                    ? 'Budget tenu au centime près.'
-                    : `${euros(Math.abs(cumul))} ${cumul > 0 ? 'au-dessus' : 'en dessous'} du budget au total, sur ${ecarts.length} semaine${ecarts.length > 1 ? 's' : ''}.`}
+                    ? tr('Budget tenu au centime près.', 'Right on budget, to the cent.')
+                    : tr(
+                        `${euros(Math.abs(cumul))} ${cumul > 0 ? 'au-dessus' : 'en dessous'} du budget au total, sur ${compte(ecarts.length, 'semaine', 'semaines')}.`,
+                        `${euros(Math.abs(cumul))} ${cumul > 0 ? 'over' : 'under'} budget in total, over ${compte(ecarts.length, 'week', 'weeks')}.`
+                      )}
                 </p>
               </div>
             )}
           </div>
 
-          <h2>Toutes les semaines</h2>
+          <h2>{tr('Toutes les semaines', 'All weeks')}</h2>
           <div className="suivi-tableau">
             <table className="chiffres">
               <thead>
                 <tr>
-                  <th scope="col">Semaine du</th>
-                  <th scope="col">Poids</th>
-                  <th scope="col">Dépenses</th>
-                  <th scope="col">Écart au budget</th>
+                  <th scope="col">{tr('Semaine du', 'Week of')}</th>
+                  <th scope="col">{tr('Poids', 'Weight')}</th>
+                  <th scope="col">{tr('Dépenses', 'Spending')}</th>
+                  <th scope="col">{tr('Écart au budget', 'Versus budget')}</th>
                   <th scope="col">
                     <span className="visuellement-cache">Action</span>
                   </th>
@@ -175,16 +186,16 @@ function ProgressTracking() {
                   return (
                     <tr key={e.semaine}>
                       <th scope="row">{dateCourte(e.semaine)}</th>
-                      <td>{typeof e.poids === 'number' ? kilos(e.poids) : 'non noté'}</td>
-                      <td>{typeof e.depenses === 'number' ? euros(e.depenses) : 'non noté'}</td>
+                      <td>{typeof e.poids === 'number' ? kilos(e.poids) : tr('non noté', 'not logged')}</td>
+                      <td>{typeof e.depenses === 'number' ? euros(e.depenses) : tr('non noté', 'not logged')}</td>
                       <td className={ecart > 0.005 ? 'suivi-depasse' : undefined}>{ecart === null ? '' : `${signe(ecart)}${euros(Math.abs(ecart))}`}</td>
                       <td>
                         <button
                           type="button"
-                          aria-label={`Supprimer la semaine du ${dateCourte(e.semaine)}`}
+                          aria-label={tr(`Supprimer la semaine du ${dateCourte(e.semaine)}`, `Delete the week of ${dateCourte(e.semaine)}`)}
                           onClick={() => envoyer({ type: 'suivi/supprimer', semaine: e.semaine })}
                         >
-                          Supprimer
+                          {tr('Supprimer', 'Delete')}
                         </button>
                       </td>
                     </tr>

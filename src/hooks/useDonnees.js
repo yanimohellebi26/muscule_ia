@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { useLangue } from '../i18n/useLangue';
+import { langueActuelle } from '../i18n/langue';
 import { useApp } from '../context/AppContext';
 import { listeDeCourses } from '../lib/courses';
 import { calculerCibles } from '../lib/nutrition';
@@ -41,7 +43,8 @@ export function optionsPlan(etat, cibles) {
 const semaines = new Map();
 
 export function semainePour(options) {
-  const cle = JSON.stringify(options);
+  // Le plan contient des noms de jours et des messages : une version par langue.
+  const cle = langueActuelle() + JSON.stringify(options);
   if (!semaines.has(cle)) {
     if (semaines.size >= 4) semaines.delete(semaines.keys().next().value);
     semaines.set(cle, planifier(options));
@@ -57,7 +60,9 @@ export function usePlan() {
 
 // Liste de courses d'une semaine, ou null si la semaine est vide.
 export function useListe(plan) {
-  return useMemo(() => (plan && plan.jours.length ? listeDeCourses(plan) : null), [plan]);
+  const langue = useLangue();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- les rayons et le tri suivent la langue
+  return useMemo(() => (plan && plan.jours.length ? listeDeCourses(plan) : null), [plan, langue]);
 }
 
 // Prix des articles déjà rayés sur la liste.

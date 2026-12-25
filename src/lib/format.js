@@ -1,15 +1,26 @@
-// Formats d'affichage en français.
+import { langueActuelle, localeActuelle } from '../i18n/langue';
+
+// Formats d'affichage : « 45,00 € » en français, « €45.00 » en anglais.
 
 export function euros(x) {
-  return `${x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
+  return enEuros(x.toLocaleString(localeActuelle(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+}
+
+// Un montant sans centimes inutiles : « 50 € », « €50 ».
+export function eurosRonds(x) {
+  return enEuros(decimal(x, 2));
+}
+
+function enEuros(nombre) {
+  return langueActuelle() === 'en' ? `€${nombre}` : `${nombre}\u00a0€`;
 }
 
 export function entier(x) {
-  return Math.round(x).toLocaleString('fr-FR');
+  return Math.round(x).toLocaleString(localeActuelle());
 }
 
 export function decimal(x, n = 1) {
-  return x.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: n });
+  return x.toLocaleString(localeActuelle(), { minimumFractionDigits: 0, maximumFractionDigits: n });
 }
 
 export function grammes(g) {
@@ -17,7 +28,7 @@ export function grammes(g) {
   return `${Math.round(g)} g`;
 }
 
-export function portions(p) {
-  if (p === 1) return '1 portion';
-  return `${decimal(p, 2)} portions`;
+// « 1 semaine », « 3 semaines » ; en français, le pluriel commence à deux.
+export function compte(n, singulier, pluriel) {
+  return `${entier(n)} ${(langueActuelle() === 'en' ? n !== 1 : n >= 2) ? pluriel : singulier}`;
 }

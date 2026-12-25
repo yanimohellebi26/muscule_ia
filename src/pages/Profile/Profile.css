@@ -232,3 +232,8 @@
     gap: 0;
   }
 }
+
+/* place pour l'en-tête fixe, quand un lien mène droit aux allergies */
+#g-allergies {
+  scroll-margin-top: 90px;
+}

@@ -2,6 +2,7 @@ import { ALIMENTS } from './aliments';
 import { estVide, interpreterLocalement } from './coachRegles';
 import { euros } from './format';
 import { RECETTES, contientAliment } from './recettes';
+import { langueActuelle, tr } from '../i18n/langue';
 
 // Coach côté navigateur : appelle /api/coach (Gemini) et, si le service ne répond pas,
 // interprète la demande avec les règles de coachRegles.js. Les deux voies rendent le même format.
@@ -49,15 +50,25 @@ export function completerParLesRegles(modifications, demande) {
 }
 
 export async function demanderAuCoach(demande) {
-  const r = await appelerApi({ action: 'modifier', demande });
+  const r = await appelerApi({ action: 'modifier', demande, langue: langueActuelle() });
   if (r?.modifications) {
     const { modifications, ajoutes } = completerParLesRegles(r.modifications, demande);
-    const phrases = [r.explication || 'Ta demande est prise en compte.'];
-    if (ajoutes.length) {
-      phrases.push(`Retiré en plus par les règles : ${ajoutes.map((id) => ALIMENTS.find((a) => a.id === id).nom).join(', ')}.`);
+    // Gemini n'a rien compris : les règles disent parfois pourquoi (autre monnaie, allergène inconnu).
+    if (estVide(modifications)) {
+      const regles = interpreterLocalement(demande);
+      if (regles.explication) return regles;
     }
-    if (/allerg|intol[ée]ran|c(?:œ|oe)liaque/i.test(demande)) {
-      phrases.push('Coche aussi cette allergie dans ton profil et lis les étiquettes.');
+    const phrases = [r.explication || tr('Ta demande est prise en compte.', 'Your request has been applied.')];
+    if (ajoutes.length) {
+      phrases.push(`${tr('Retiré en plus par les règles :', 'Also removed by the rules:')} ${ajoutes.map((id) => ALIMENTS.find((a) => a.id === id).nom).join(', ')}.`);
+    }
+    if (/allerg|intol[ée]ran|c(?:œ|oe|e)lia/i.test(demande)) {
+      phrases.push(
+        tr(
+          'Coche aussi cette allergie dans ton profil et lis les étiquettes.',
+          'Tick this allergy in your profile too, and read the labels.'
+        )
+      );
     }
     return { modifications, vide: estVide(modifications), explication: phrases.join(' '), source: 'gemini' };
   }
@@ -73,15 +84,30 @@ export function expliquerLocalement(plan, nomRecette) {
     .map(([id]) => nomRecette(id).toLowerCase());
   const distinctes = Object.values(plan.occurrences).filter((n) => n > 0).length;
   const phrases = [
-    `Ta semaine utilise ${distinctes} recettes différentes. Les quantités mangées coûtent ${euros(plan.total.cout)}, pour un budget de ${euros(plan.budget)}.`,
+    tr(
+      `Ta semaine utilise ${distinctes} recettes différentes. Les quantités mangées coûtent ${euros(plan.total.cout)}, pour un budget de ${euros(plan.budget)}.`,
+      `Your week uses ${distinctes} different recipes. The food you eat costs ${euros(plan.total.cout)}, for a budget of ${euros(plan.budget)}.`
+    ),
   ];
   if (frequentes.length) {
-    phrases.push(`Les plus fréquentes (${frequentes.join(', ')}) donnent beaucoup de protéines ou de calories pour leur prix.`);
+    const liste = frequentes.join(', ');
+    phrases.push(
+      tr(
+        `Les plus fréquentes (${liste}) donnent beaucoup de protéines ou de calories pour leur prix.`,
+        `The most frequent ones (${liste}) give a lot of protein or calories for their price.`
+      )
+    );
   }
   phrases.push(
     plan.faisable
-      ? 'Les portions sont ajustées chaque jour pour rester à moins de 10 % de ta cible de calories.'
-      : 'Toutes les cibles ne tiennent pas ensemble : les alertes de la page disent laquelle bloque.'
+      ? tr(
+          'Les portions sont ajustées chaque jour pour rester à moins de 10 % de ta cible de calories.',
+          'Servings are adjusted every day to stay within 10% of your calorie target.'
+        )
+      : tr(
+          'Toutes les cibles ne tiennent pas ensemble : les alertes de la page disent laquelle bloque.',
+          'The targets do not all fit together: the alerts on the page say which one is blocking.'
+        )
   );
   return phrases.join(' ');
 }
@@ -89,7 +115,7 @@ export function expliquerLocalement(plan, nomRecette) {
 export async function expliquerPlan(plan, objectif, nomRecette) {
   const recettes = Object.keys(plan.occurrences).filter((id) => plan.occurrences[id] > 0);
   const alertes = plan.avertissements.map((a) => a.code);
-  const r = await appelerApi({ action: 'expliquer', plan: { recettes, alertes, objectif } });
+  const r = await appelerApi({ action: 'expliquer', plan: { recettes, alertes, objectif }, langue: langueActuelle() });
   if (r?.explication) return { texte: r.explication, source: 'gemini' };
   return { texte: expliquerLocalement(plan, nomRecette), source: 'regles' };
 }

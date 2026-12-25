@@ -1,10 +1,24 @@
 import donnees from '../data/aliments.json';
+import textes from '../data/textes-en.json';
+import { bilingue, localeActuelle, tr } from '../i18n/langue';
 
 // Base d'aliments : valeurs pour 100 g tirées de la table Ciqual 2025 (scripts/ciqual.py),
 // prix au kilo INSEE ou estimés (voir prix_source et prix_date de chaque aliment).
 
 export const SOURCES = donnees.sources;
-export const ALIMENTS = donnees.aliments;
+export const ALIMENTS = donnees.aliments.map((a) => {
+  const en = textes.aliments[a.id];
+  return bilingue(a, {
+    nom: en.nom,
+    conditionnement: { ...a.conditionnement, libelle: en.conditionnement },
+    ...(a.unite && { unite: { ...a.unite, libelle: en.unite[0], pluriel: en.unite[1] } }),
+  });
+});
+
+// « 1 œuf », « 3 œufs »
+export function libelleUnite(unite, n) {
+  return n > 1 ? unite.pluriel ?? `${unite.libelle}s` : unite.libelle;
+}
 
 const index = new Map(ALIMENTS.map((a) => [a.id, a]));
 
@@ -45,6 +59,8 @@ export function nutrimentsGrammes(a, grammes) {
 
 export function libelleSourcePrix(a) {
   const [annee, mois] = (a.prix_date || '').split('-');
-  const date = annee ? new Date(Number(annee), Number(mois) - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
-  return a.prix_source === 'insee' ? `INSEE, prix moyen ${date}` : `estimation, ${date}`;
+  const date = annee ? new Date(Number(annee), Number(mois) - 1, 1).toLocaleDateString(localeActuelle(), { month: 'long', year: 'numeric' }) : '';
+  return a.prix_source === 'insee'
+    ? tr(`INSEE, prix moyen ${date}`, `INSEE (French statistics office), average price, ${date}`)
+    : tr(`estimation, ${date}`, `estimate, ${date}`);
 }

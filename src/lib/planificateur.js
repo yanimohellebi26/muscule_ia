@@ -1,3 +1,6 @@
+import { tr } from '../i18n/langue';
+import { nomsJours } from './dates';
+import { decimal, entier, euros } from './format';
 import { RECETTES, contientAliment, contientAllergene } from './recettes';
 import { chercherSousBudget, reduireAchats } from './recuit';
 
@@ -24,7 +27,6 @@ export const PORTION_MIN = 0.5;
 export const PORTION_MAX = 2.5;
 export const PAS_PORTION = 0.25;
 export const GRAINES_ESSAYEES = 8;
-export const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
 const CRENEAUX = {
   2: [
@@ -59,8 +61,18 @@ const CRENEAUX = {
   ],
 };
 
+const SLOTS = {
+  'Petit-déjeuner': 'Breakfast',
+  'Collation du matin': 'Morning snack',
+  Déjeuner: 'Lunch',
+  Collation: 'Snack',
+  Dîner: 'Dinner',
+  'Collation du soir': 'Evening snack',
+};
+
+// Les textes du plan (jours, créneaux, messages) sont écrits dans la langue affichée au moment du calcul.
 export function creneaux(repas) {
-  return (CRENEAUX[repas] ?? CRENEAUX[3]).map(([libelle, type, part]) => ({ libelle, type, part }));
+  return (CRENEAUX[repas] ?? CRENEAUX[3]).map(([libelle, type, part]) => ({ libelle: tr(libelle, SLOTS[libelle]), type, part }));
 }
 
 // Générateur pseudo-aléatoire mulberry32 : déterministe pour une graine donnée.
@@ -202,8 +214,10 @@ function composer(options, graine, etapes = []) {
       avertissements: [
         {
           code: 'aucune_recette',
-          message:
+          message: tr(
             'Aucun plat ne respecte tes allergies et tes exclusions : impossible de composer une semaine. Retire une exclusion dans la page Repas.',
+            'No dish fits your allergies and exclusions, so no week can be planned. Remove an exclusion on the Meals page.'
+          ),
         },
       ],
       occurrences: {},
@@ -217,7 +231,10 @@ function composer(options, graine, etapes = []) {
       if (reservoirs[c.type][0].length === 0) {
         avertissements.push({
           code: 'repli_' + c.type,
-          message: `Aucune recette de type « ${c.libelle.toLowerCase()} » ne respecte tes exclusions : ces créneaux reprennent des collations ou des plats.`,
+          message: tr(
+            `Aucune recette de type « ${c.libelle.toLowerCase()} » ne respecte tes exclusions : ces créneaux reprennent des collations ou des plats.`,
+            `No ${c.libelle.toLowerCase()} recipe fits your exclusions: those slots use snacks or main dishes instead.`
+          ),
         });
       }
     }
@@ -238,7 +255,7 @@ function composer(options, graine, etapes = []) {
   };
 
   // 2. Glouton
-  const jours = JOURS.map((nom) => {
+  const jours = nomsJours().map((nom) => {
     const dejaCeJour = new Set();
     const repas = listeCreneaux.map((c) => {
       const kcalCreneau = cibles.calories * c.part;
@@ -411,29 +428,39 @@ function composer(options, graine, etapes = []) {
   for (const j of jours) j.total = totaux(j.repas);
   const total = totaux(jours.map((j) => j.total));
   const moyenne = Object.fromEntries(Object.entries(total).map(([k, v]) => [k, v / 7]));
-  const fmt = (x) => Math.round(x).toLocaleString('fr-FR');
-  const fmtE = (x) => x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   let faisable = true;
   if (total.cout > budget + 0.005) {
     faisable = false;
     avertissements.push({
       code: 'budget',
-      message: `Budget trop bas pour ${fmt(cibles.calories)} kcal par jour : la semaine la moins chère trouvée coûte ${fmtE(total.cout)} € pour un budget de ${fmtE(budget)} €. Voici le plan le plus proche.`,
+      message: tr(
+        `Budget trop bas pour ${entier(cibles.calories)} kcal par jour : la semaine la moins chère trouvée coûte ${euros(total.cout)} pour un budget de ${euros(budget)}. Voici le plan le plus proche.`,
+        `Budget too low for ${entier(cibles.calories)} kcal a day: the cheapest week found costs ${euros(total.cout)} for a budget of ${euros(budget)}. Here is the closest plan.`
+      ),
     });
   }
   if (moyenne.proteines < cibles.proteines * 0.9) {
     faisable = false;
-    const cause = budget - total.cout < 2 ? 'Budget trop bas' : 'Avec les recettes autorisées, impossible';
+    const cause =
+      budget - total.cout < 2
+        ? tr('Budget trop bas pour', 'Budget too low for')
+        : tr('Avec les recettes autorisées, impossible d’atteindre', 'The allowed recipes cannot reach');
     avertissements.push({
       code: 'proteines',
-      message: `${cause} pour ${fmt(cibles.proteines)} g de protéines par jour : voici le plus proche (${fmt(moyenne.proteines)} g en moyenne).`,
+      message: tr(
+        `${cause} ${entier(cibles.proteines)} g de protéines par jour : voici le plus proche (${entier(moyenne.proteines)} g en moyenne).`,
+        `${cause} ${entier(cibles.proteines)} g of protein a day: here is the closest plan (${entier(moyenne.proteines)} g on average).`
+      ),
     });
   }
   if (repetitionsForcees) {
     avertissements.push({
       code: 'repetitions',
-      message: `Avec tes exclusions, certaines recettes reviennent plus de ${MAX_REPETITIONS} fois dans la semaine.`,
+      message: tr(
+        `Avec tes exclusions, certaines recettes reviennent plus de ${MAX_REPETITIONS} fois dans la semaine.`,
+        `With your exclusions, some recipes come back more than ${MAX_REPETITIONS} times in the week.`
+      ),
     });
   }
   const joursHors = jours.filter((j) => Math.abs(j.total.kcal - cibles.calories) > cibles.calories * 0.1);
@@ -441,7 +468,10 @@ function composer(options, graine, etapes = []) {
     faisable = false;
     avertissements.push({
       code: 'calories',
-      message: `${joursHors.map((j) => j.nom).join(', ')} : impossible d'approcher ${fmt(cibles.calories)} kcal à 10 % près avec des portions de ${PORTION_MIN.toLocaleString('fr-FR')} à ${PORTION_MAX.toLocaleString('fr-FR')}.`,
+      message: tr(
+        `${joursHors.map((j) => j.nom).join(', ')} : impossible d'approcher ${entier(cibles.calories)} kcal à 10 % près avec des portions de ${decimal(PORTION_MIN)} à ${decimal(PORTION_MAX)}.`,
+        `${joursHors.map((j) => j.nom).join(', ')}: cannot get within 10% of ${entier(cibles.calories)} kcal with servings of ${decimal(PORTION_MIN)} to ${decimal(PORTION_MAX)}.`
+      ),
     });
   }
 

@@ -22,7 +22,7 @@ async function sansDebordement(page) {
 
 // Sur téléphone, Recettes, Tableau de bord et Profil s'ouvrent par le bouton Menu.
 async function ouvrir(page, nom) {
-  const menu = page.getByRole('navigation', { name: 'Navigation principale' });
+  const menu = page.getByRole('navigation', { name: /Navigation principale|Main navigation/ });
   const lien = menu.getByRole('link', { name: nom, exact: true });
   if (!(await lien.isVisible())) await menu.getByRole('button', { name: 'Menu' }).click();
   await lien.click();
@@ -83,4 +83,72 @@ test('profil personnel : créé, conservé après rechargement', async ({ page }
   await page.goto('/seances');
   await expect(page.getByText(/4 séances par semaine avec haltères/)).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'Mode exemple' })).toHaveCount(0);
+});
+
+test.describe('navigateur en anglais', () => {
+  test.use({ locale: 'en-US' });
+
+  test('toutes les pages en anglais, une demande en anglais, puis le français gardé en mémoire', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.getByRole('button', { name: 'See an example' }).click();
+    for (const [lien, titre] of [
+      ['Recipes', 'Recipes'],
+      ['Groceries', 'Grocery list'],
+      ['Workouts', 'Workouts'],
+      ['Exercises', 'Exercises'],
+      ['Tracking', 'Tracking'],
+      ['Profile', 'My profile'],
+      ['Dashboard', 'Dashboard'],
+      ['Meals', 'Meals of the week'],
+    ]) {
+      await ouvrir(page, lien);
+      await expect(page.getByRole('heading', { level: 1, name: titre })).toBeVisible();
+      // Un texte français oublié se trahit presque toujours par un accent. « Français » est le bouton de langue.
+      const texte = (await page.locator('body').innerText()).replace(/Citation|Français/g, '');
+      expect(texte.match(/.{0,30}[àâçèêëîïôùûœ].{0,30}/gi) ?? []).toEqual([]);
+      await sansDebordement(page);
+    }
+    // La semaine de l'exemple contient du poisson : la demande change vraiment quelque chose.
+    await expect(page.locator('.jour-plat', { hasText: /tuna/i })).not.toHaveCount(0);
+    await expect(page.getByText('Tick allergies in your profile.')).toBeVisible();
+    await page.getByLabel('What do you want to change?').fill('no fish this week');
+    await page.getByRole('button', { name: 'Apply' }).click();
+    await expect(page.getByText(/^Without: Canned tuna/)).toBeVisible();
+    await expect(page.locator('.jour-plat', { hasText: /tuna|pollock|sardines/i })).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Français' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Repas de la semaine' })).toBeVisible();
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  });
+
+  test('une allergie cochée reste hors de la semaine, et le lien du coach mène aux cases', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'See an example' }).click();
+    await ouvrir(page, 'Meals');
+    await page.getByRole('link', { name: 'Tick my allergies' }).click();
+    await expect(page.getByText('Fish', { exact: true })).toBeInViewport();
+    await page.getByText('Fish', { exact: true }).click();
+    for (const [champ, valeur] of [['Age', '20'], ['Height', '178'], ['Weight', '72'], ['Grocery budget', '50'], ['Meals per day', '4'], ['Workouts per week', '3']]) {
+      await page.getByLabel(champ, { exact: true }).fill(valeur);
+    }
+    for (const choix of ['Male', 'Build muscle', 'Beginner', 'None']) await page.getByText(choix, { exact: true }).click();
+    await page.getByRole('button', { name: 'Create my profile' }).click();
+    await ouvrir(page, 'Meals');
+    await expect(page.getByText('Ticked right now: fish.')).toBeVisible();
+    await expect(page.locator('.jour-plat', { hasText: /tuna|pollock|sardines/i })).toHaveCount(0);
+  });
+});
+
+test('en-têtes de sécurité', async ({ request }) => {
+  const entetes = (await request.get('/')).headers();
+  expect(entetes['content-security-policy']).toContain("default-src 'self'");
+  expect(entetes['x-frame-options']).toBe('DENY');
+  expect(entetes['x-content-type-options']).toBe('nosniff');
+});
+
+test('service du coach : une demande invalide reçoit 400', async ({ request }) => {
+  const illisible = await request.post('/api/coach', { headers: { 'content-type': 'application/json' }, data: Buffer.from('{') });
+  expect([400, 503]).toContain(illisible.status()); // 503 : pas de clé sur le serveur local
 });

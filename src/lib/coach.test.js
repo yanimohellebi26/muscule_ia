@@ -3,7 +3,7 @@ import { ALIMENTS } from './aliments';
 import { calculerCibles } from './nutrition';
 import { planifier } from './planificateur';
 import { recette } from './recettes';
-import { EXEMPLES } from '../components/specific/Coach/Coach';
+import { exemplesDeDemandes } from '../components/specific/Coach/Coach';
 import { profilExemple } from '../data/exemple';
 
 const m = (t) => interpreterLocalement(t).modifications;
@@ -127,7 +127,7 @@ test('explication locale du plan, avec les chiffres calculés', () => {
   expect(texte).toMatch(/moins de 10 %/);
 });
 
-test.each(EXEMPLES)('exemple proposé « %s » : compris, et la semaine de démonstration reste tenable', (phrase) => {
+test.each(exemplesDeDemandes())('exemple proposé « %s » : compris, et la semaine de démonstration reste tenable', (phrase) => {
   const x = m(phrase);
   const plan = planifier({
     cibles: calculerCibles(profilExemple),

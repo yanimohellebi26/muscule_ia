@@ -12,6 +12,7 @@ import {
   validerProfil,
   valeursVides,
 } from '../../lib/profil';
+import { tr } from '../../i18n/langue';
 import './Profile.css';
 
 // Le dessin qui illustre chaque allergène.
@@ -58,7 +59,7 @@ function ChampNombre({ nom, libelle, unite, valeurs, erreurs, onChange, onBlur, 
         </p>
       ) : (
         <p className="champ-aide" id={`aide-${nom}`}>
-          De {b.min} à {b.max}
+          {tr('De', 'From')} {b.min} {tr('à', 'to')} {b.max}
         </p>
       )}
     </div>
@@ -167,13 +168,23 @@ function Profile() {
   return (
     <div className="page profil">
       <div className="page-entete">
-        <h1>Mon profil</h1>
-        <p>Ces informations servent à calculer tes besoins et à composer ta semaine. Elles restent dans ton navigateur.</p>
+        <h1>{tr('Mon profil', 'My profile')}</h1>
+        <p>
+          {tr(
+            'Ces informations servent à calculer tes besoins et à composer ta semaine. Elles restent dans ton navigateur.',
+            'This information is used to calculate your needs and plan your week. It stays in your browser.'
+          )}
+        </p>
       </div>
 
       {etat.demo && (
         <div className="info">
-          <p>Tu regardes l’exemple. Enregistrer ce formulaire remplace l’exemple par ton propre profil.</p>
+          <p>
+            {tr(
+              'Tu regardes l’exemple. Enregistrer ce formulaire remplace l’exemple par ton propre profil.',
+              'You are viewing the example. Saving this form replaces it with your own profile.'
+            )}
+          </p>
         </div>
       )}
 
@@ -181,48 +192,50 @@ function Profile() {
         {nbErreurs > 0 && (
           <div className="alerte" role="alert">
             <p>
-              {nbErreurs === 1 ? 'Un champ est à corriger.' : `${nbErreurs} champs sont à corriger.`}
+              {nbErreurs === 1
+                ? tr('Un champ est à corriger.', 'One field needs fixing.')
+                : tr(`${nbErreurs} champs sont à corriger.`, `${nbErreurs} fields need fixing.`)}
             </p>
           </div>
         )}
 
         <section className="profil-groupe" aria-labelledby="g-corps">
-          <h2 id="g-corps">Toi</h2>
+          <h2 id="g-corps">{tr('Toi', 'You')}</h2>
           <div>
           <div className="profil-ligne">
-            <ChampNombre nom="age" libelle="Âge" unite="ans" pas="1" {...props} />
-            <ChampNombre nom="taille" libelle="Taille" unite="cm" {...props} />
-            <ChampNombre nom="poids" libelle="Poids" unite="kg" {...props} />
+            <ChampNombre nom="age" libelle={tr('Âge', 'Age')} unite={tr('ans', 'years')} pas="1" {...props} />
+            <ChampNombre nom="taille" libelle={tr('Taille', 'Height')} unite="cm" {...props} />
+            <ChampNombre nom="poids" libelle={tr('Poids', 'Weight')} unite="kg" {...props} />
           </div>
-          <ChampChoix nom="sexe" legende="Sexe" {...props} />
+          <ChampChoix nom="sexe" legende={tr('Sexe', 'Sex')} {...props} />
           </div>
         </section>
 
         <section className="profil-groupe" aria-labelledby="g-objectif">
-          <h2 id="g-objectif">Ton objectif</h2>
+          <h2 id="g-objectif">{tr('Ton objectif', 'Your goal')}</h2>
           <div>
-          <ChampChoix nom="objectif" legende="Objectif" {...props} />
-          <ChampChoix nom="niveau" legende="Niveau en musculation" {...props} />
+          <ChampChoix nom="objectif" legende={tr('Objectif', 'Goal')} {...props} />
+          <ChampChoix nom="niveau" legende={tr('Niveau en musculation', 'Training level')} {...props} />
           </div>
         </section>
 
         <section className="profil-groupe" aria-labelledby="g-semaine">
-          <h2 id="g-semaine">Ta semaine</h2>
+          <h2 id="g-semaine">{tr('Ta semaine', 'Your week')}</h2>
           <div>
           <div className="profil-ligne">
-            <ChampNombre nom="budget" libelle="Budget courses" unite="€ / semaine" {...props} />
-            <ChampNombre nom="repas" libelle="Repas par jour" pas="1" {...props} />
-            <ChampNombre nom="seances" libelle="Séances par semaine" pas="1" {...props} />
+            <ChampNombre nom="budget" libelle={tr('Budget courses', 'Grocery budget')} unite={tr('€ / semaine', '€ / week')} {...props} />
+            <ChampNombre nom="repas" libelle={tr('Repas par jour', 'Meals per day')} pas="1" {...props} />
+            <ChampNombre nom="seances" libelle={tr('Séances par semaine', 'Workouts per week')} pas="1" {...props} />
           </div>
-          <ChampChoix nom="materiel" legende="Matériel disponible" {...props} />
+          <ChampChoix nom="materiel" legende={tr('Matériel disponible', 'Available equipment')} {...props} />
           </div>
         </section>
 
         <section className="profil-groupe" aria-labelledby="g-allergies">
-          <h2 id="g-allergies">À éviter</h2>
+          <h2 id="g-allergies">{tr('À éviter', 'To avoid')}</h2>
           <div>
           <fieldset className="champ">
-            <legend>Allergies et intolérances</legend>
+            <legend>{tr('Allergies et intolérances', 'Allergies and intolerances')}</legend>
             <div className="choix-options choix-allergenes">
               {ALLERGENES.map((a) => (
                 <label key={a.id} className="choix-option">
@@ -240,22 +253,27 @@ function Profile() {
                 </label>
               ))}
             </div>
-            <p className="champ-aide">Aucune recette contenant un aliment coché ne sera proposée.</p>
+            <p className="champ-aide">
+              {tr(
+                'Aucun repas de ta semaine ne contiendra un aliment coché. Ces huit familles sont les seules que l’application connaît (ni céleri, ni moutarde, ni crustacés, par exemple) et elle ignore les traces : lis toujours les étiquettes. Elle ne remplace pas un avis médical.',
+                'No meal in your week will contain a ticked food. These eight groups are the only ones the app knows (not celery, mustard or shellfish, for example) and it ignores traces: always read the labels. It does not replace medical advice.'
+              )}
+            </p>
           </fieldset>
           </div>
         </section>
 
         <div className="boutons">
           <button type="submit" className="bouton">
-            {profilPropre ? 'Enregistrer les modifications' : 'Créer mon profil'}
+            {profilPropre ? tr('Enregistrer les modifications', 'Save changes') : tr('Créer mon profil', 'Create my profile')}
           </button>
         </div>
       </form>
 
       {profilPropre && (
         <section className="profil-effacer">
-          <h2>Effacer mes données</h2>
-          <p className="note">Supprime ton profil, ton suivi et tes réglages de ce navigateur.</p>
+          <h2>{tr('Effacer mes données', 'Delete my data')}</h2>
+          <p className="note">{tr('Supprime ton profil, ton suivi et tes réglages de ce navigateur.', 'Removes your profile, your tracking and your settings from this browser.')}</p>
           {confirmerEffacement ? (
             <div className="boutons">
               <button
@@ -266,15 +284,15 @@ function Profile() {
                   naviguer('/');
                 }}
               >
-                Oui, tout effacer
+                {tr('Oui, tout effacer', 'Yes, delete everything')}
               </button>
               <button type="button" className="bouton bouton-discret" onClick={() => setConfirmerEffacement(false)}>
-                Annuler
+                {tr('Annuler', 'Cancel')}
               </button>
             </div>
           ) : (
             <button type="button" className="bouton bouton-second" onClick={() => setConfirmerEffacement(true)}>
-              Effacer mes données
+              {tr('Effacer mes données', 'Delete my data')}
             </button>
           )}
         </section>

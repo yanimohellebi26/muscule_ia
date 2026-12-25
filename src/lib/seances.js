@@ -1,4 +1,7 @@
 import donnees from '../data/exercices.json';
+import textes from '../data/textes-en.json';
+import { bilingue, tr } from '../i18n/langue';
+import { nomsJours } from './dates';
 
 // Programme de séances, sans IA : une structure fixée par le nombre de séances,
 // des mouvements par type de séance, puis l'exercice qui convient au matériel et au niveau.
@@ -7,20 +10,34 @@ import donnees from '../data/exercices.json';
 //   5 : push / pull / legs, puis haut / bas (chaque groupe est travaillé deux fois)
 //   6 : push / pull / legs, deux fois
 
-export const EXERCICES = donnees.exercices;
+export const EXERCICES = donnees.exercices.map((e) => bilingue(e, textes.exercices[e.id]));
 
-export const GROUPES = {
-  quadriceps: 'Quadriceps',
-  ischios: 'Ischio-jambiers',
-  fessiers: 'Fessiers',
-  mollets: 'Mollets',
-  pectoraux: 'Pectoraux',
-  dos: 'Dos',
-  epaules: 'Épaules',
-  biceps: 'Biceps',
-  triceps: 'Triceps',
-  abdos: 'Abdos',
-};
+export const GROUPES = bilingue(
+  {
+    quadriceps: 'Quadriceps',
+    ischios: 'Ischio-jambiers',
+    fessiers: 'Fessiers',
+    mollets: 'Mollets',
+    pectoraux: 'Pectoraux',
+    dos: 'Dos',
+    epaules: 'Épaules',
+    biceps: 'Biceps',
+    triceps: 'Triceps',
+    abdos: 'Abdos',
+  },
+  {
+    quadriceps: 'Quads',
+    ischios: 'Hamstrings',
+    fessiers: 'Glutes',
+    mollets: 'Calves',
+    pectoraux: 'Chest',
+    dos: 'Back',
+    epaules: 'Shoulders',
+    biceps: 'Biceps',
+    triceps: 'Triceps',
+    abdos: 'Abs',
+  }
+);
 
 const NIVEAUX = { debutant: 1, intermediaire: 2, avance: 3 };
 
@@ -56,23 +73,30 @@ const MODELES = {
   ],
 };
 
-const NOMS = { complet: 'Corps entier', haut: 'Haut du corps', bas: 'Bas du corps', push: 'Push', pull: 'Pull', legs: 'Legs' };
+const NOMS = bilingue(
+  { complet: 'Corps entier', haut: 'Haut du corps', bas: 'Bas du corps', push: 'Push', pull: 'Pull', legs: 'Legs' },
+  { complet: 'Full body', haut: 'Upper body', bas: 'Lower body' }
+);
 
+// jours : 0 pour lundi, 6 pour dimanche.
+const structure = (fr, en, seances, jours) => bilingue({ libelle: fr, seances, jours }, { libelle: en });
 const STRUCTURES = {
-  1: { libelle: 'corps entier', seances: ['complet'], jours: ['Mercredi'] },
-  2: { libelle: 'corps entier', seances: ['complet', 'complet'], jours: ['Lundi', 'Jeudi'] },
-  3: { libelle: 'corps entier', seances: ['complet', 'complet', 'complet'], jours: ['Lundi', 'Mercredi', 'Vendredi'] },
-  4: { libelle: 'haut / bas', seances: ['haut', 'bas', 'haut', 'bas'], jours: ['Lundi', 'Mardi', 'Jeudi', 'Vendredi'] },
-  5: {
-    libelle: 'push / pull / legs, puis haut / bas',
-    seances: ['push', 'pull', 'legs', 'haut', 'bas'],
-    jours: ['Lundi', 'Mardi', 'Mercredi', 'Vendredi', 'Samedi'],
-  },
-  6: {
-    libelle: 'push / pull / legs, deux fois',
-    seances: ['push', 'pull', 'legs', 'push', 'pull', 'legs'],
-    jours: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
-  },
+  1: structure('corps entier', 'full body', ['complet'], [2]),
+  2: structure('corps entier', 'full body', ['complet', 'complet'], [0, 3]),
+  3: structure('corps entier', 'full body', ['complet', 'complet', 'complet'], [0, 2, 4]),
+  4: structure('haut / bas', 'upper / lower', ['haut', 'bas', 'haut', 'bas'], [0, 1, 3, 4]),
+  5: structure(
+    'push / pull / legs, puis haut / bas',
+    'push / pull / legs, then upper / lower',
+    ['push', 'pull', 'legs', 'haut', 'bas'],
+    [0, 1, 2, 4, 5]
+  ),
+  6: structure(
+    'push / pull / legs, deux fois',
+    'push / pull / legs, twice',
+    ['push', 'pull', 'legs', 'push', 'pull', 'legs'],
+    [0, 1, 2, 3, 4, 5]
+  ),
 };
 
 export const DUREE_CYCLE = 4;
@@ -80,10 +104,10 @@ export const DUREE_CYCLE = 4;
 // Double progression : on ajoute des répétitions trois semaines de suite, puis une semaine
 // allégée. Au cycle suivant, la charge (ou la difficulté) monte et on repart du bas.
 const PHASES = [
-  { titre: 'Prise de repères', ajoutReps: 0, ajoutSecondes: 0, retrait: 0 },
-  { titre: 'Une à deux répétitions de plus', ajoutReps: 2, ajoutSecondes: 5, retrait: 0 },
-  { titre: 'Haut de la fourchette', ajoutReps: 4, ajoutSecondes: 10, retrait: 0 },
-  { titre: 'Semaine allégée', ajoutReps: 0, ajoutSecondes: 0, retrait: 1 },
+  bilingue({ titre: 'Prise de repères', ajoutReps: 0, ajoutSecondes: 0, retrait: 0 }, { titre: 'Finding your marks' }),
+  bilingue({ titre: 'Une à deux répétitions de plus', ajoutReps: 2, ajoutSecondes: 5, retrait: 0 }, { titre: 'One or two more reps' }),
+  bilingue({ titre: 'Haut de la fourchette', ajoutReps: 4, ajoutSecondes: 10, retrait: 0 }, { titre: 'Top of the range' }),
+  bilingue({ titre: 'Semaine allégée', ajoutReps: 0, ajoutSecondes: 0, retrait: 1 }, { titre: 'Light week' }),
 ];
 
 export function phase(semaine) {
@@ -117,10 +141,10 @@ function prescription(ex, { niveau, materiel, semaine }) {
 
 export function genererProgramme(profil, semaine = 1) {
   const { materiel, niveau } = profil;
-  const structure = STRUCTURES[profil.seances] ?? STRUCTURES[3];
+  const plan = STRUCTURES[profil.seances] ?? STRUCTURES[3];
   const vues = {}; // nombre de séances déjà créées par type
   const usages = {}; // nombre d'apparitions par mouvement, pour varier les exercices
-  const seances = structure.seances.map((type, i) => {
+  const seances = plan.seances.map((type, i) => {
     const version = vues[type] ?? 0;
     vues[type] = version + 1;
     const modele = MODELES[type][version % MODELES[type].length];
@@ -131,17 +155,18 @@ export function genererProgramme(profil, semaine = 1) {
       const ex = liste[rang % liste.length];
       return { ...ex, ...prescription(ex, { niveau, materiel, semaine }) };
     });
-    const repetee = structure.seances.filter((t) => t === type).length > 1;
+    const repetee = plan.seances.filter((t) => t === type).length > 1;
     return {
       id: `${type}-${version + 1}`,
       type,
       nom: repetee ? `${NOMS[type]} ${'ABC'[version]}` : NOMS[type],
-      jour: structure.jours[i],
+      jour: nomsJours()[plan.jours[i]],
+      indexJour: plan.jours[i],
       exercices,
       duree: dureeMinutes(exercices),
     };
   });
-  return { structure: structure.libelle, semaine, phase: phase(semaine), seances };
+  return { structure: plan.libelle, semaine, phase: phase(semaine), seances };
 }
 
 // Échauffement de 5 min, puis environ 3 s par répétition et le repos entre les séries.
@@ -167,16 +192,37 @@ export function volumeParGroupe(programme) {
 
 export function conseilProgression(semaine, materiel) {
   const s = ((semaine - 1) % DUREE_CYCLE) + 1;
-  if (s === 1) return 'Choisis une difficulté qui te laisse deux ou trois répétitions en réserve à la fin de chaque série.';
-  if (s === 2) return 'Garde la même difficulté et ajoute une à deux répétitions par série.';
-  if (s === 3) return 'Vise le haut de la fourchette, en gardant une répétition en réserve.';
+  if (s === 1) {
+    return tr(
+      'Choisis une difficulté qui te laisse deux ou trois répétitions en réserve à la fin de chaque série.',
+      'Pick a difficulty that leaves you two or three reps in reserve at the end of each set.'
+    );
+  }
+  if (s === 2) {
+    return tr(
+      'Garde la même difficulté et ajoute une à deux répétitions par série.',
+      'Keep the same difficulty and add one or two reps per set.'
+    );
+  }
+  if (s === 3) {
+    return tr(
+      'Vise le haut de la fourchette, en gardant une répétition en réserve.',
+      'Aim for the top of the range, keeping one rep in reserve.'
+    );
+  }
   return materiel === 'aucun'
-    ? 'Une série de moins par exercice pour récupérer. Ensuite, reprends à la semaine 1 avec un sac plus lourd ou une descente plus lente.'
-    : 'Une série de moins par exercice pour récupérer. Ensuite, reprends à la semaine 1 avec la plus petite charge supplémentaire possible.';
+    ? tr(
+        'Une série de moins par exercice pour récupérer. Ensuite, reprends à la semaine 1 avec un sac plus lourd ou une descente plus lente.',
+        'One set less per exercise to recover. Then go back to week 1 with a heavier bag or a slower descent.'
+      )
+    : tr(
+        'Une série de moins par exercice pour récupérer. Ensuite, reprends à la semaine 1 avec la plus petite charge supplémentaire possible.',
+        'One set less per exercise to recover. Then go back to week 1 with the smallest weight increase you can.'
+      );
 }
 
 export function libellePrescription(e) {
-  const cote = e.parCote ? ' par côté' : '';
+  const cote = e.parCote ? tr(' par côté', ' per side') : '';
   if (e.mesure === 'secondes') return `${e.series} × ${e.min} s${cote}`;
-  return `${e.series} × ${e.min} à ${e.max}${cote}`;
+  return `${e.series} × ${e.min} ${tr('à', 'to')} ${e.max}${cote}`;
 }

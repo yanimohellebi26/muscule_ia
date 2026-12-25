@@ -1,11 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../../context/AppContext';
 import { budgetSemaine, sommeCochee, useListe, usePlan } from '../../../hooks/useDonnees';
-import { decimal, entier, euros } from '../../../lib/format';
+import { tr } from '../../../i18n/langue';
+import { entier, euros, eurosRonds } from '../../../lib/format';
 import './Budget.css';
 
 export const SEMAINES = 4;
-export const prixRond = (x) => `${decimal(x, 2)} €`;
 
 // Une barre à l'échelle du budget : le trait marque le budget, le rouge ce qui le dépasse.
 export function Jauge({ valeur, budget, echelle = Math.max(valeur, budget) }) {
@@ -31,8 +31,10 @@ export function BudgetEntete() {
   return (
     <Link to="/courses" className="budget-entete chiffres">
       <span className="budget-entete-texte">
-        <span>{enCourses ? 'Panier' : 'Ticket'}</span> <strong>{euros(montant)}</strong>{' '}
-        <span>pour {prixRond(liste.budget)}</span>
+        <span>{enCourses ? tr('Panier', 'Basket') : tr('Ticket', 'Receipt')}</span> <strong>{euros(montant)}</strong>{' '}
+        <span>
+          {tr('pour', 'of')} {eurosRonds(liste.budget)}
+        </span>
       </span>
       <Jauge valeur={montant} budget={liste.budget} echelle={Math.max(liste.total, liste.budget)} />
     </Link>
@@ -46,31 +48,31 @@ export function ResumeSemaine({ plan, achats }) {
   return (
     <dl className="semaine-resume chiffres">
       <div className="mesure">
-        <dt>Quantités mangées</dt>
+        <dt>{tr('Quantités mangées', 'What you eat')}</dt>
         <dd>
           <span className="prix">{euros(total.cout)}</span>
           <Jauge valeur={total.cout} budget={budget} echelle={echelle} />
-          <span className="note">pour {prixRond(budget)} de budget</span>
+          <span className="note">{tr(`pour ${eurosRonds(budget)} de budget`, `of a ${eurosRonds(budget)} budget`)}</span>
         </dd>
       </div>
       <div className="mesure">
-        <dt>À payer en caisse</dt>
+        <dt>{tr('À payer en caisse', 'What you pay in store')}</dt>
         <dd>
           <span className="prix">{euros(achats[0])}</span>
           <Jauge valeur={achats[0]} budget={budget} echelle={echelle} />
-          <span className="note">en paquets entiers</span>
+          <span className="note">{tr('en paquets entiers', 'in whole packs')}</span>
         </dd>
       </div>
       <div>
-        <dt>Protéines par jour</dt>
+        <dt>{tr('Protéines par jour', 'Protein per day')}</dt>
         <dd>
-          {entier(moyenne.proteines)} g <span className="note">cible {entier(cibles.proteines)}</span>
+          {entier(moyenne.proteines)} g <span className="note">{tr('cible', 'target')} {entier(cibles.proteines)}</span>
         </dd>
       </div>
       <div>
-        <dt>Calories par jour</dt>
+        <dt>{tr('Calories par jour', 'Calories per day')}</dt>
         <dd>
-          {entier(moyenne.kcal)} kcal <span className="note">cible {entier(cibles.calories)}</span>
+          {entier(moyenne.kcal)} kcal <span className="note">{tr('cible', 'target')} {entier(cibles.calories)}</span>
         </dd>
       </div>
     </dl>
@@ -82,16 +84,23 @@ export function TicketEtBudget({ plan, achats }) {
   if (ecart <= 0.005) {
     return (
       <p className="repas-ticket">
-        Les courses de la semaine, paquets entiers compris, tiennent dans ton budget : il reste {euros(-ecart)}.
+        {tr(
+          `Les courses de la semaine, paquets entiers compris, tiennent dans ton budget : il reste ${euros(-ecart)}.`,
+          `This week’s groceries, whole packs included, fit your budget, with ${euros(-ecart)} left.`
+        )}
       </p>
     );
   }
   const moyenne = achats.reduce((s, x) => s + x, 0) / achats.length;
   return (
     <p className="repas-ticket">
-      <strong>En caisse, tu dépasses ton budget de {euros(ecart)}.</strong> Le budget est comparé à ce que tu
-      manges, mais le magasin vend des paquets entiers. Si tu refais cette semaine {SEMAINES} fois en finissant les
-      restes, les courses reviennent à {euros(moyenne)} par semaine en moyenne.
+      <strong>
+        {tr(`En caisse, tu dépasses ton budget de ${euros(ecart)}.`, `In store, you go ${euros(ecart)} over budget.`)}
+      </strong>{' '}
+      {tr(
+        `Le budget est comparé à ce que tu manges, mais le magasin vend des paquets entiers. Si tu refais cette semaine ${SEMAINES} fois en finissant les restes, les courses reviennent à ${euros(moyenne)} par semaine en moyenne.`,
+        `The budget is compared with what you eat, but stores sell whole packs. If you repeat this week ${SEMAINES} times and use up the leftovers, groceries average ${euros(moyenne)} a week.`
+      )}
     </p>
   );
 }

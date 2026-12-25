@@ -1,3 +1,5 @@
+import { tr } from '../i18n/langue';
+import { eurosRonds } from './format';
 import { validerChamp } from './profil';
 import { ajouterSemaines, lundiDe } from './dates';
 
@@ -18,9 +20,14 @@ export function validerEntree({ semaine, poids, depenses }, budget) {
   const d = lireNombre(depenses);
   if (p !== null && validerChamp('poids', p)) erreurs.poids = validerChamp('poids', p);
   if (d !== null && !(d >= 0 && d <= DEPENSES_MAX)) {
-    erreurs.depenses = `Indique un montant entre 0 et ${DEPENSES_MAX} €.`;
+    erreurs.depenses = tr(
+      `Indique un montant entre 0 et ${eurosRonds(DEPENSES_MAX)}.`,
+      `Enter an amount between ${eurosRonds(0)} and ${eurosRonds(DEPENSES_MAX)}.`
+    );
   }
-  if (p === null && d === null) erreurs.poids = 'Remplis au moins le poids ou les dépenses.';
+  if (p === null && d === null) {
+    erreurs.poids = tr('Remplis au moins le poids ou les dépenses.', 'Fill in at least your weight or your spending.');
+  }
   if (Object.keys(erreurs).length) return { erreurs, entree: null };
   return { erreurs, entree: { semaine, poids: p, depenses: d, budget } };
 }

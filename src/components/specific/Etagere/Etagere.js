@@ -3,15 +3,16 @@ import { PhotoPlat } from '../../common/Photo/Photo';
 import { DetailRecette } from '../Recette/Recette';
 import { recette } from '../../../lib/recettes';
 import { decimal, entier, euros } from '../../../lib/format';
+import { tr } from '../../../i18n/langue';
 import './Etagere.css';
 
-// Un prix écrit comme en rayon, les centimes en petit. Le texte lu reste « 0,95 € ».
+// Un prix écrit comme en rayon, les centimes en petit. Le texte lu reste « 0,95 € » (« €0.95 » en anglais).
 export function PrixRayon({ montant }) {
-  const [entiers, centimes] = euros(montant).split(',');
+  const [, entiers, centimes] = euros(montant).match(/^(.*)([.,].*)$/);
   return (
     <span className="prix-rayon chiffres">
       {entiers}
-      <small>,{centimes}</small>
+      <small>{centimes}</small>
     </span>
   );
 }
@@ -58,7 +59,7 @@ function Etagere({ articles, colonnes, titreFiche, className = '' }) {
                   <span className="etagere-bas">
                     <PrixRayon montant={x.cout} />
                     <span className="etagere-chiffres chiffres">
-                      {entier(x.kcal)}&nbsp;kcal, {entier(x.proteines)}&nbsp;g de&nbsp;protéines
+                      {entier(x.kcal)}&nbsp;kcal, {entier(x.proteines)}&nbsp;g {tr('de\u00a0protéines', 'protein')}
                     </span>
                   </span>
                 </span>
@@ -68,7 +69,7 @@ function Etagere({ articles, colonnes, titreFiche, className = '' }) {
               <li className="etagere-fiche" id={fiche}>
                 <DetailRecette r={r} portions={x.portions} titre={titreFiche} />
                 <button type="button" className="bouton bouton-second" onClick={() => fermer(x.cle)}>
-                  Fermer la recette
+                  {tr('Fermer la recette', 'Close the recipe')}
                 </button>
               </li>
             )}

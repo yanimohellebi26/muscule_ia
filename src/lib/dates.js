@@ -1,3 +1,11 @@
+import { localeActuelle, tr } from '../i18n/langue';
+
+const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// Les jours dans la langue affichée, lundi en premier.
+export const nomsJours = () => tr(JOURS, DAYS);
+
 // Les semaines sont repérées par la date de leur lundi, au format AAAA-MM-JJ (heure locale).
 
 function deuxChiffres(n) {
@@ -22,13 +30,7 @@ export function ajouterSemaines(semaineISO, n) {
   return formatISO(d);
 }
 
-export function libelleSemaine(semaineISO) {
-  const [a, m, j] = semaineISO.split('-').map(Number);
-  const d = new Date(a, m - 1, j);
-  return `semaine du ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`;
-}
-
 export function dateCourte(semaineISO) {
   const [a, m, j] = semaineISO.split('-').map(Number);
-  return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  return new Date(a, m - 1, j).toLocaleDateString(localeActuelle(), { day: 'numeric', month: 'short' });
 }

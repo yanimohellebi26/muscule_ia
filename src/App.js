@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
+import { tr } from './i18n/langue';
+import { useLangue } from './i18n/useLangue';
 import Header from './components/common/Header/Header';
 import BandeauExemple from './components/common/BandeauExemple/BandeauExemple';
 import Footer from './components/common/Footer/Footer';
@@ -19,18 +21,45 @@ function RemonterEnHaut() {
   const { pathname } = useLocation();
   useEffect(() => {
     if (typeof window.scrollTo === 'function' && !/jsdom/i.test(navigator.userAgent)) {
-      window.scrollTo(0, 0);
+      // « Cocher mes allergies » mène à une section précise du profil.
+      const cible = document.getElementById(window.location.hash.slice(1));
+      if (cible) cible.scrollIntoView();
+      else window.scrollTo(0, 0);
     }
   }, [pathname]);
   return null;
 }
 
+// La page servie est en français ; son titre, sa langue et sa description suivent le choix du visiteur.
+function EnteteDocument({ langue }) {
+  useEffect(() => {
+    document.documentElement.lang = langue;
+    document.title = tr(
+      'NUTRI-MIND : repas, courses et séances à petit budget',
+      'NUTRI-MIND: meals, groceries and workouts on a small budget'
+    );
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        'content',
+        tr(
+          'NUTRI-MIND : planificateur de repas et de séances pour étudiants sportifs à petit budget.',
+          'NUTRI-MIND: a meal and workout planner for students who train on a small budget.'
+        )
+      );
+  }, [langue]);
+  return null;
+}
+
 export function Routage() {
+  // Toute l'application est redessinée quand la langue change.
+  const langue = useLangue();
   return (
     <>
+      <EnteteDocument langue={langue} />
       <RemonterEnHaut />
       <a href="#contenu" className="lien-evitement">
-        Aller au contenu
+        {tr('Aller au contenu', 'Skip to content')}
       </a>
       <Header />
       <BandeauExemple />

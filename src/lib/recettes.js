@@ -1,13 +1,18 @@
+import donneesBrutes from '../data/aliments.json';
 import donnees from '../data/recettes.json';
+import textes from '../data/textes-en.json';
+import { bilingue, tr } from '../i18n/langue';
 import { aliment, coutGrammes, nutrimentsGrammes } from './aliments';
+import { euros } from './format';
 
 // Macros, coût, allergènes et étiquettes de chaque recette, calculés depuis la base d'aliments.
 
-export const TYPES = {
-  petit_dejeuner: 'Petit-déjeuner',
-  plat: 'Plat',
-  collation: 'Collation',
-};
+export const TYPES = bilingue(
+  { petit_dejeuner: 'Petit-déjeuner', plat: 'Plat', collation: 'Collation' },
+  { petit_dejeuner: 'Breakfast', plat: 'Main dish', collation: 'Snack' }
+);
+
+const donneesAliments = donneesBrutes.aliments;
 
 export const SEUIL_PETIT_BUDGET = 1.5; // € par portion
 export const SEUIL_PROTEINES = 25; // g par portion
@@ -46,8 +51,17 @@ function enrichir(r) {
     sans_gluten: !c.allergenes.includes('gluten'),
     vegetarien,
   };
-  const recherche = sansAccent([r.nom, ...r.ingredients.map((i) => aliment(i.aliment).nom)].join(' | '));
-  return { ...r, par_portion: c, etiquettes, recherche };
+  const en = textes.recettes[r.id];
+  const recherche = (nom, base) => sansAccent([nom, ...r.ingredients.map((i) => base(i.aliment).nom)].join(' | '));
+  return bilingue(
+    {
+      ...r,
+      par_portion: c,
+      etiquettes,
+      recherche: recherche(r.nom, (id) => donneesAliments.find((a) => a.id === id)),
+    },
+    { ...en, ustensiles: r.ustensiles.map((u) => textes.ustensiles[u]), recherche: recherche(en.nom, (id) => textes.aliments[id]) }
+  );
 }
 
 export const RECETTES = donnees.recettes.map(enrichir);
@@ -65,12 +79,18 @@ export function existeRecette(id) {
 }
 
 export const FILTRES = [
-  { id: 'petit_budget', libelle: 'Petit budget', aide: `${SEUIL_PETIT_BUDGET.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} € ou moins la portion` },
-  { id: 'riche_proteines', libelle: 'Riche en protéines', aide: `${SEUIL_PROTEINES} g ou plus par portion` },
-  { id: 'sans_lactose', libelle: 'Sans lactose' },
-  { id: 'sans_gluten', libelle: 'Sans gluten' },
-  { id: 'vegetarien', libelle: 'Végétarien' },
+  bilingue({ id: 'petit_budget', libelle: 'Petit budget' }, { libelle: 'Low cost' }),
+  bilingue({ id: 'riche_proteines', libelle: 'Riche en protéines' }, { libelle: 'High protein' }),
+  bilingue({ id: 'sans_lactose', libelle: 'Sans lactose' }, { libelle: 'Dairy-free' }),
+  bilingue({ id: 'sans_gluten', libelle: 'Sans gluten' }, { libelle: 'Gluten-free' }),
+  bilingue({ id: 'vegetarien', libelle: 'Végétarien' }, { libelle: 'Vegetarian' }),
 ];
+
+export function aideFiltre(id) {
+  if (id === 'petit_budget') return tr(`${euros(SEUIL_PETIT_BUDGET)} ou moins la portion`, `${euros(SEUIL_PETIT_BUDGET)} or less per serving`);
+  if (id === 'riche_proteines') return tr(`${SEUIL_PROTEINES} g ou plus par portion`, `${SEUIL_PROTEINES} g or more per serving`);
+  return undefined;
+}
 
 // Chaque mot tapé doit se trouver dans le nom ou les ingrédients, avec ou sans accents.
 // filtres : liste d'identifiants d'étiquettes, tous exigés ; type : '' ou un type de TYPES

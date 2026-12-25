@@ -2,19 +2,33 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BudgetEntete } from '../../specific/Budget/Budget';
 import Icone from '../Icone/Icone';
+import { LANGUES, bilingue, changerLangue, tr } from '../../../i18n/langue';
+import { useLangue } from '../../../i18n/useLangue';
 import './Header.css';
 
 const principaux = [
-  { to: '/repas', libelle: 'Repas', icone: 'repas' },
-  { to: '/courses', libelle: 'Courses', icone: 'courses' },
-  { to: '/seances', libelle: 'Séances', icone: 'seances' },
-  { to: '/suivi', libelle: 'Suivi', icone: 'suivi' },
+  bilingue({ to: '/repas', libelle: 'Repas', icone: 'repas' }, { libelle: 'Meals' }),
+  bilingue({ to: '/courses', libelle: 'Courses', icone: 'courses' }, { libelle: 'Groceries' }),
+  bilingue({ to: '/seances', libelle: 'Séances', icone: 'seances' }, { libelle: 'Workouts' }),
+  bilingue({ to: '/suivi', libelle: 'Suivi', icone: 'suivi' }, { libelle: 'Tracking' }),
 ];
 const autres = [
-  { to: '/recettes', libelle: 'Recettes', aide: 'Trente plats, leur prix et leur préparation' },
-  { to: '/exercices', libelle: 'Exercices', aide: 'Les mouvements en photo, muscle par muscle' },
-  { to: '/tableau', libelle: 'Tableau de bord', aide: 'Le menu du jour, tes cibles, la prochaine séance' },
-  { to: '/profil', libelle: 'Profil', aide: 'Poids, budget, matériel, allergies' },
+  bilingue(
+    { to: '/recettes', libelle: 'Recettes', aide: 'Trente plats, leur prix et leur préparation' },
+    { libelle: 'Recipes', aide: 'Thirty dishes, what they cost and how to make them' }
+  ),
+  bilingue(
+    { to: '/exercices', libelle: 'Exercices', aide: 'Les mouvements en photo, muscle par muscle' },
+    { libelle: 'Exercises', aide: 'Every move in photos, muscle by muscle' }
+  ),
+  bilingue(
+    { to: '/tableau', libelle: 'Tableau de bord', aide: 'Le menu du jour, tes cibles, la prochaine séance' },
+    { libelle: 'Dashboard', aide: 'Today’s menu, your targets, your next workout' }
+  ),
+  bilingue(
+    { to: '/profil', libelle: 'Profil', aide: 'Poids, budget, matériel, allergies' },
+    { libelle: 'Profile', aide: 'Weight, budget, equipment, allergies' }
+  ),
 ];
 
 const actif = ({ isActive }) => (isActive ? 'actif' : undefined);
@@ -48,7 +62,7 @@ function Navigation() {
   }, [ouvert]);
 
   return (
-    <nav ref={nav} className="navigation" aria-label="Navigation principale">
+    <nav ref={nav} className="navigation" aria-label={tr('Navigation principale', 'Main navigation')}>
       <ul className="navigation-principale">
         {principaux.map((l) => (
           <li key={l.to}>
@@ -86,17 +100,33 @@ function Navigation() {
   );
 }
 
+const NOMS_LANGUES = { fr: 'Français', en: 'English' };
+
+function ChoixLangue() {
+  const langue = useLangue();
+  return (
+    <div className="choix-langue" role="group" aria-label={tr('Langue', 'Language')}>
+      {LANGUES.map((l) => (
+        <button key={l} type="button" lang={l} aria-label={NOMS_LANGUES[l]} aria-pressed={l === langue} onClick={() => changerLangue(l)}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // Façade verte dans l'application, en-tête clair au-dessus de la photo de l'accueil.
 function Header() {
   const { pathname } = useLocation();
   return (
     <header className={`entete${pathname === '/' ? '' : ' entete-app'}`}>
       <div className="entete-interieur">
-        <Link to="/" className="marque" aria-label="NUTRI-MIND, accueil">
+        <Link to="/" className="marque" aria-label={tr('NUTRI-MIND, accueil', 'NUTRI-MIND, home')}>
           NUTRI-MIND
         </Link>
         <Navigation />
         <BudgetEntete />
+        <ChoixLangue />
       </div>
     </header>
   );

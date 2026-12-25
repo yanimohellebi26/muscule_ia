@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { recette } from '../../../lib/recettes';
 import { decimal, entier, euros } from '../../../lib/format';
+import { tr } from '../../../i18n/langue';
 import './Rayonnage.css';
 
 // La semaine posée sur des rayonnages : une étagère par repas, une colonne par jour, une étiquette
@@ -11,7 +12,7 @@ function Rayonnage({ plan, jourInitial = 0 }) {
 
   return (
     <div className="rayonnage">
-      <div className="rayonnage-choix" role="group" aria-label="Jour affiché">
+      <div className="rayonnage-choix" role="group" aria-label={tr('Jour affiché', 'Day shown')}>
         {plan.jours.map((j, i) => (
           <button key={j.nom} type="button" aria-pressed={i === jour} aria-label={j.nom} onClick={() => setJour(i)}>
             {j.nom.slice(0, 3)}
@@ -19,7 +20,7 @@ function Rayonnage({ plan, jourInitial = 0 }) {
         ))}
       </div>
       <table className="chiffres">
-        <caption className="visuellement-cache">Repas de la semaine, avec prix et protéines</caption>
+        <caption className="visuellement-cache">{tr('Repas de la semaine, avec prix et protéines', 'Meals of the week, with price and protein')}</caption>
         <thead>
           <tr>
             <td />
@@ -46,7 +47,7 @@ function Rayonnage({ plan, jourInitial = 0 }) {
                       <div className="rayonnage-tablette">
                         <p className="etiquette">
                           <strong>{euros(x.cout)}</strong>
-                          <span>{entier(x.proteines)} g de prot.</span>
+                          <span>{entier(x.proteines)} g {tr('de prot.', 'protein')}</span>
                         </p>
                       </div>
                     </div>

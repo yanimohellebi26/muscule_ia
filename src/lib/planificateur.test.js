@@ -85,7 +85,7 @@ test('budget impossible : plan le plus proche et message clair, jamais en silenc
   expect(pl.faisable).toBe(false);
   expect(pl.jours).toHaveLength(7);
   const msg = pl.avertissements.find((a) => a.code === 'budget');
-  expect(msg.message).toMatch(/^Budget trop bas pour 2\s962 kcal par jour : la semaine la moins chère trouvée coûte \d+,\d\d € pour un budget de 15,00 €/);
+  expect(msg.message).toMatch(/^Budget trop bas pour 2\s962 kcal par jour : la semaine la moins chère trouvée coûte \d+,\d\d\s€ pour un budget de 15,00\s€/);
 });
 
 test('protéines hors de portée du budget : message avec la cible et la moyenne obtenue', () => {

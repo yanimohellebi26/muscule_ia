@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import Etagere from '../../components/specific/Etagere/Etagere';
-import { FILTRES, RECETTES, TYPES, filtrerRecettes } from '../../lib/recettes';
+import { FILTRES, RECETTES, TYPES, aideFiltre, filtrerRecettes } from '../../lib/recettes';
+import { compte } from '../../lib/format';
+import { tr } from '../../i18n/langue';
+import { useLangue } from '../../i18n/useLangue';
 import './RecipeLibrary.css';
 
 function RecipeLibrary() {
@@ -8,34 +11,38 @@ function RecipeLibrary() {
   const [type, setType] = useState('');
   const [texte, setTexte] = useState('');
 
-  const resultats = useMemo(() => filtrerRecettes(RECETTES, { filtres, type, texte }), [filtres, type, texte]);
+  const langue = useLangue();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- la recherche porte sur les noms affichés
+  const resultats = useMemo(() => filtrerRecettes(RECETTES, { filtres, type, texte }), [filtres, type, texte, langue]);
 
   const basculer = (id) => setFiltres((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
 
   return (
     <div className="page bibliotheque">
       <div className="page-entete">
-        <h1>Recettes</h1>
+        <h1>{tr('Recettes', 'Recipes')}</h1>
         <p>
-          Des plats d’étudiant, pour une portion. Calories, protéines et prix sont calculés à partir de la table Ciqual
-          et des prix au kilo, ingrédient par ingrédient.
+          {tr(
+            'Des plats d’étudiant, pour une portion. Calories, protéines et prix sont calculés à partir de la table Ciqual et des prix au kilo, ingrédient par ingrédient. Cette page montre toutes les recettes, même celles que tes allergies retirent de ta semaine.',
+            'Student dishes, for one serving. Calories, protein and prices are calculated from the Ciqual table and prices per kilo, ingredient by ingredient. This page shows every recipe, even the ones your allergies remove from your week.'
+          )}
         </p>
       </div>
 
       <div className="biblio-filtres" role="search">
         <div className="biblio-recherche">
-          <label htmlFor="recherche-recette">Chercher un plat ou un ingrédient</label>
+          <label htmlFor="recherche-recette">{tr('Chercher un plat ou un ingrédient', 'Search for a dish or an ingredient')}</label>
           <input
             id="recherche-recette"
             type="search"
             value={texte}
             onChange={(e) => setTexte(e.target.value)}
-            placeholder="lentilles, poulet, banane…"
+            placeholder={tr('lentilles, poulet, banane…', 'lentils, chicken, banana…')}
           />
         </div>
-        <div className="choix-segment" role="group" aria-label="Type de repas">
+        <div className="choix-segment" role="group" aria-label={tr('Type de repas', 'Meal type')}>
           <button type="button" aria-pressed={type === ''} onClick={() => setType('')}>
-            Tous
+            {tr('Tous', 'All')}
           </button>
           {Object.entries(TYPES).map(([id, libelle]) => (
             <button key={id} type="button" aria-pressed={type === id} onClick={() => setType(id)}>
@@ -43,9 +50,9 @@ function RecipeLibrary() {
             </button>
           ))}
         </div>
-        <div className="biblio-groupe" role="group" aria-label="Filtres">
+        <div className="biblio-groupe" role="group" aria-label={tr('Filtres', 'Filters')}>
           {FILTRES.map((f) => (
-            <button key={f.id} type="button" aria-pressed={filtres.includes(f.id)} onClick={() => basculer(f.id)} title={f.aide}>
+            <button key={f.id} type="button" aria-pressed={filtres.includes(f.id)} onClick={() => basculer(f.id)} title={aideFiltre(f.id)}>
               {f.libelle}
             </button>
           ))}
@@ -54,8 +61,8 @@ function RecipeLibrary() {
 
       <p className="biblio-compte" aria-live="polite">
         {resultats.length === 0
-          ? 'Aucune recette ne correspond : retire un filtre.'
-          : `${resultats.length} recette${resultats.length > 1 ? 's' : ''}`}
+          ? tr('Aucune recette ne correspond : retire un filtre.', 'No recipe matches: remove a filter.')
+          : compte(resultats.length, tr('recette', 'recipe'), tr('recettes', 'recipes'))}
       </p>
 
       {resultats.length > 0 && (

@@ -1,6 +1,9 @@
 import bibliotheque from '../data/bibliotheque.json';
 import demonstrations from '../data/demonstrations.json';
-import { EXERCICES, GROUPES } from './seances';
+import programme from '../data/exercices.json';
+import textes from '../data/textes-en.json';
+import { bilingue } from '../i18n/langue';
+import { GROUPES } from './seances';
 
 // Tous les exercices consultables : ceux du programme, puis ceux de la bibliothèque.
 // Le programme décrit le matériel par lieu (aucun, maison, salle) ; ici, on nomme l'appareil.
@@ -12,15 +15,26 @@ const APPAREILS_DU_PROGRAMME = [
   [/elastique/, 'elastique'],
 ];
 
-export const APPAREILS = {
-  aucun: 'Sans matériel',
-  halteres: 'Haltères',
-  barre: 'Barre',
-  poulie: 'Poulie',
-  machine: 'Machine',
-  elastique: 'Élastique',
-  kettlebell: 'Kettlebell',
-};
+export const APPAREILS = bilingue(
+  {
+    aucun: 'Sans matériel',
+    halteres: 'Haltères',
+    barre: 'Barre',
+    poulie: 'Poulie',
+    machine: 'Machine',
+    elastique: 'Élastique',
+    kettlebell: 'Kettlebell',
+  },
+  {
+    aucun: 'No equipment',
+    halteres: 'Dumbbells',
+    barre: 'Barbell',
+    poulie: 'Cable machine',
+    machine: 'Machine',
+    elastique: 'Resistance band',
+    kettlebell: 'Kettlebell',
+  }
+);
 
 const photos = Object.fromEntries(demonstrations.photos.map((p) => [p.id, p]));
 
@@ -29,9 +43,9 @@ export const photoDe = (id) => photos[id];
 export const appareilDe = (id) => APPAREILS_DU_PROGRAMME.find(([motif]) => motif.test(id))?.[1] ?? 'aucun';
 
 export const TOUS_LES_EXERCICES = [
-  ...EXERCICES.map((e) => ({ ...e, appareil: appareilDe(e.id) })),
+  ...programme.exercices.map((e) => ({ ...e, appareil: appareilDe(e.id) })),
   ...bibliotheque.exercices.map(({ materiel, ...e }) => ({ ...e, appareil: materiel })),
-];
+].map((e) => bilingue(e, textes.exercices[e.id]));
 
 const simple = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 

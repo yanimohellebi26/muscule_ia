@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { graduations } from '../../../lib/suivi';
 import { dateCourte } from '../../../lib/dates';
+import { tr } from '../../../i18n/langue';
+import { decimal } from '../../../lib/format';
 import './Courbe.css';
 
 const L = 440;
@@ -46,7 +48,7 @@ function Courbe({ titre, type, points, format, reference }) {
       <figcaption>
         <h3>{titre}</h3>
         <p className="chiffres" aria-live="polite">
-          <strong>{format(points[affiche].valeur)}</strong>, semaine du {dateCourte(points[affiche].semaine)}
+          <strong>{format(points[affiche].valeur)}</strong>, {tr('semaine du', 'week of')} {dateCourte(points[affiche].semaine)}
         </p>
       </figcaption>
       <svg viewBox={`0 0 ${L} ${H}`} role="group" aria-label={titre} onMouseLeave={() => setActif(null)}>
@@ -54,7 +56,7 @@ function Courbe({ titre, type, points, format, reference }) {
           <g key={t}>
             <line className="courbe-grille" x1={MARGE.gauche} x2={L - MARGE.droite} y1={y(t)} y2={y(t)} />
             <text className="courbe-axe" x={MARGE.gauche - 8} y={y(t) + 4} textAnchor="end">
-              {t.toLocaleString('fr-FR')}
+              {decimal(t)}
             </text>
           </g>
         ))}
@@ -80,7 +82,7 @@ function Courbe({ titre, type, points, format, reference }) {
                 )}
                 {epaisseur >= 40 && (
                   <text className="courbe-montant" x={x(i)} y={Math.max(limite, sommet) + 24} textAnchor="middle">
-                    {p.valeur.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    {format(p.valeur).replace(/[\s€]/g, '')}
                   </text>
                 )}
               </g>
@@ -95,7 +97,7 @@ function Courbe({ titre, type, points, format, reference }) {
             {points.length <= 6 &&
               points.map((p, i) => (
                 <text key={p.semaine} className="courbe-valeur" x={x(i)} y={y(p.valeur) - 13} textAnchor="middle">
-                  {p.valeur.toLocaleString('fr-FR')}
+                  {decimal(p.valeur, 2)}
                 </text>
               ))}
           </>
@@ -128,7 +130,10 @@ function Courbe({ titre, type, points, format, reference }) {
             height={H - MARGE.haut - MARGE.bas}
             tabIndex={0}
             role="img"
-            aria-label={`Semaine du ${dateCourte(p.semaine)} : ${format(p.valeur)}`}
+            aria-label={tr(
+              `Semaine du ${dateCourte(p.semaine)} : ${format(p.valeur)}`,
+              `Week of ${dateCourte(p.semaine)}: ${format(p.valeur)}`
+            )}
             onMouseEnter={() => setActif(i)}
             onFocus={() => setActif(i)}
             onBlur={() => setActif(null)}

@@ -122,7 +122,7 @@
    "conditionnement": "1 L carton"
   },
   "fromage_blanc": {
-   "nom": "Fromage blanc, 3% fat (like thick yogurt)",
+   "nom": "Fromage blanc (thick yogurt)",
    "conditionnement": "1 kg tub"
   },
   "yaourt": {
@@ -178,7 +178,7 @@
    "conditionnement": "250 g bag"
   },
   "compote": {
-   "nom": "Unsweetened applesauce",
+   "nom": "Applesauce, no sugar added",
    "conditionnement": "4 × 100 g pouches",
    "unite": [
     "pouch",

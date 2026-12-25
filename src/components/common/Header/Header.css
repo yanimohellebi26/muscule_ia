@@ -70,6 +70,44 @@
   display: none;
 }
 
+.choix-langue {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.choix-langue button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+  cursor: pointer;
+}
+
+.choix-langue button:hover {
+  color: var(--encre);
+}
+
+.choix-langue button[aria-pressed='true'] {
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.entete-app .choix-langue button {
+  color: var(--sur-sombre);
+}
+
+.entete-app .choix-langue button:hover,
+.entete-app .choix-langue button[aria-pressed='true'] {
+  color: #fff;
+}
+
 .entete-app .marque,
 .entete-app .marque:focus-visible {
   color: #fff;
@@ -206,6 +244,32 @@
   /* place pour la barre fixe */
   .pied {
     padding-bottom: calc(61px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Sur téléphone, seul reste le bouton de l'autre langue : la mesure du budget garde sa place. */
+@media (max-width: 599px) {
+  .entete-interieur {
+    gap: 0.75rem;
+  }
+
+  .choix-langue {
+    margin-right: -0.7rem;
+  }
+
+  .choix-langue button[aria-pressed='true'] {
+    display: none;
+  }
+
+  .choix-langue button {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+@media (max-width: 379px) {
+  .entete .budget-entete-texte span {
+    display: none;
   }
 }
 

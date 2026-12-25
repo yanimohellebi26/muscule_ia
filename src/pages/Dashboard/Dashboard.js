@@ -10,10 +10,10 @@ import { sommeCochee, useCibles, useListe, usePlan } from '../../hooks/useDonnee
 import { expliquerCalcul } from '../../lib/nutrition';
 import { resumeProfil } from '../../lib/profil';
 import { genererProgramme, libellePrescription } from '../../lib/seances';
-import { euros } from '../../lib/format';
+import { compte, euros } from '../../lib/format';
+import { tr } from '../../i18n/langue';
+import { useLangue } from '../../i18n/useLangue';
 import './Dashboard.css';
-
-const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
 function AuMenu({ plan, aujourdhui }) {
   const [jour, setJour] = useState(aujourdhui);
@@ -21,10 +21,12 @@ function AuMenu({ plan, aujourdhui }) {
   return (
     <section className="tableau-menu" aria-labelledby="titre-menu">
       <div className="tableau-menu-tete">
-        <h2 id="titre-menu">Au menu {jour === aujourdhui ? 'aujourd’hui' : j.nom.toLowerCase()}</h2>
-        <p className="chiffres">{euros(j.total.cout)} la journée</p>
+        <h2 id="titre-menu">{jour === aujourdhui
+            ? tr('Au menu aujourd’hui', 'On the menu today')
+            : tr(`Au menu ${j.nom.toLowerCase()}`, `On the menu on ${j.nom}`)}</h2>
+        <p className="chiffres">{euros(j.total.cout)} {tr('la journée', 'for the day')}</p>
       </div>
-      <div className="choix-segment" role="group" aria-label="Jour affiché">
+      <div className="choix-segment" role="group" aria-label={tr('Jour affiché', 'Day shown')}>
         {plan.jours.map((x, i) => (
           <button key={x.nom} type="button" aria-pressed={i === jour} aria-label={x.nom} onClick={() => setJour(i)}>
             {x.nom.slice(0, 3)}
@@ -41,16 +43,19 @@ function AuMenu({ plan, aujourdhui }) {
 }
 
 function ProchaineSeance({ profil, aujourdhui }) {
-  const { seances } = useMemo(() => genererProgramme(profil), [profil]);
-  const s = seances.find((x) => JOURS.indexOf(x.jour) >= aujourdhui) ?? seances[0];
-  const quand = JOURS.indexOf(s.jour) === aujourdhui ? 'Aujourd’hui' : s.jour;
+  const langue = useLangue();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- le programme contient du texte
+  const { seances } = useMemo(() => genererProgramme(profil), [profil, langue]);
+  const s = seances.find((x) => x.indexJour >= aujourdhui) ?? seances[0];
+  const quand = s.indexJour === aujourdhui ? tr('Aujourd’hui', 'Today') : s.jour;
   return (
     <section className="tableau-seance" aria-labelledby="titre-seance">
       <h2 id="titre-seance">
-        Prochaine séance : {s.nom}
+        {tr('Prochaine séance :', 'Next workout:')} {s.nom}
       </h2>
       <p className="chiffres">
-        {quand}, environ {s.duree} min, échauffement compris</p>
+        {quand}, {tr(`environ ${s.duree} min, échauffement compris`, `about ${s.duree} min, warm-up included`)}
+      </p>
       <ul>
         {s.exercices.map((e) => (
           <li key={e.id}>
@@ -61,7 +66,7 @@ function ProchaineSeance({ profil, aujourdhui }) {
         ))}
       </ul>
       <Link to="/seances" className="bouton">
-        Voir les séances
+        {tr('Voir les séances', 'See the workouts')}
       </Link>
     </section>
   );
@@ -72,11 +77,14 @@ function Courses({ liste, coches }) {
   const restants = articles.filter((a) => !coches[a.id]);
   return (
     <section className="tableau-courses" aria-labelledby="titre-courses">
-      <h2 id="titre-courses">Courses</h2>
+      <h2 id="titre-courses">{tr('Courses', 'Groceries')}</h2>
       <p className="chiffres">
         {restants.length === 0
-          ? 'Tout est dans le panier.'
-          : `${restants.length} article${restants.length > 1 ? 's' : ''} à prendre sur ${articles.length}.`}
+          ? tr('Tout est dans le panier.', 'Everything is in the basket.')
+          : tr(
+              `${compte(restants.length, 'article', 'articles')} à prendre sur ${articles.length}.`,
+              `${restants.length} of ${articles.length} items left to get.`
+            )}
       </p>
       <div className="tableau-courses-rayon" aria-hidden="true">
         {(restants.length ? restants : articles).slice(0, 12).map((a) => (
@@ -85,18 +93,18 @@ function Courses({ liste, coches }) {
       </div>
       <dl className="chiffres">
         <div>
-          <dt>Total en caisse</dt>
+          <dt>{tr('Total en caisse', 'Total in store')}</dt>
           <dd>
             <span className="prix">{euros(liste.total)}</span>
           </dd>
         </div>
         <div>
-          <dt>Déjà dans le panier</dt>
+          <dt>{tr('Déjà dans le panier', 'Already in the basket')}</dt>
           <dd>{euros(sommeCochee(liste, coches))}</dd>
         </div>
       </dl>
       <Link to="/courses" className="bouton">
-        Faire les courses
+        {tr('Faire les courses', 'Shop for groceries')}
       </Link>
     </section>
   );
@@ -107,31 +115,31 @@ function Dashboard() {
   const cibles = useCibles();
   const plan = usePlan();
   const liste = useListe(plan);
-  if (!etat.profil) return <BesoinProfil titre="Tableau de bord" />;
+  if (!etat.profil) return <BesoinProfil titre={tr('Tableau de bord', 'Dashboard')} />;
   const etapes = expliquerCalcul(etat.profil, cibles);
   const aujourdhui = (new Date().getDay() + 6) % 7;
 
   return (
     <div className="page tableau">
       <div className="page-entete">
-        <h1>Tableau de bord</h1>
+        <h1>{tr('Tableau de bord', 'Dashboard')}</h1>
         <p>
-          {resumeProfil(etat.profil, cibles.poids).replace(/(\d) /g, '$1\u00a0')} <Link to="/profil">Modifier</Link>
+          {resumeProfil(etat.profil, cibles.poids).replace(/(\d) /g, '$1\u00a0')} <Link to="/profil">{tr('Modifier', 'Edit')}</Link>
         </p>
       </div>
 
       <div className="tableau-haut">
         {plan.jours.length > 0 && <AuMenu plan={plan} aujourdhui={aujourdhui} />}
         <section className="tableau-cibles" aria-labelledby="titre-cibles">
-          <h2 id="titre-cibles">Tes cibles</h2>
+          <h2 id="titre-cibles">{tr('Tes cibles', 'Your targets')}</h2>
           <Nutrition
             kcal={cibles.calories}
-            unite="par jour"
+            unite={tr('par jour', 'per day')}
             proteines={cibles.proteines}
             glucides={cibles.glucides}
             lipides={cibles.lipides}
           />
-          <a href="#titre-calcul">D’où viennent ces chiffres</a>
+          <a href="#titre-calcul">{tr('D’où viennent ces chiffres', 'Where these numbers come from')}</a>
         </section>
       </div>
 
@@ -141,7 +149,7 @@ function Dashboard() {
       </div>
 
       <section className="tableau-calcul" aria-labelledby="titre-calcul">
-        <h2 id="titre-calcul">Le calcul de tes cibles</h2>
+        <h2 id="titre-calcul">{tr('Le calcul de tes cibles', 'How your targets are calculated')}</h2>
         <ol className="calcul-etapes">
           {etapes.map((e) => (
             <li key={e.titre}>
@@ -152,19 +160,25 @@ function Dashboard() {
         </ol>
         {cibles.formule === 'moyenne' && (
           <p className="note">
-            Pour « Autre », l’équation de Mifflin-St Jeor n’a pas de variante : le métabolisme affiché est
-            la moyenne des formules homme et femme.
+            {tr(
+              'Pour « Autre », l’équation de Mifflin-St Jeor n’a pas de variante : le métabolisme affiché est la moyenne des formules homme et femme.',
+              'The Mifflin-St Jeor equation has no version for “Other”: the metabolic rate shown is the average of the male and female formulas.'
+            )}
           </p>
         )}
         {cibles.plafonne && (
           <p className="note">
-            À ce poids, les grammes par kilo habituels dépasseraient ta cible : protéines et lipides sont
-            réduits pour laisser au moins 20 % des calories aux glucides.
+            {tr(
+              'À ce poids, les grammes par kilo habituels dépasseraient ta cible : protéines et lipides sont réduits pour laisser au moins 20 % des calories aux glucides.',
+              'At this weight, the usual grams per kilo would exceed your target: protein and fat are reduced to leave at least 20% of calories for carbs.'
+            )}
           </p>
         )}
         <p className="note">
-          Ce sont des estimations moyennes : la vraie dépense varie d’une personne à l’autre. Ajuste
-          d’après ta courbe de poids sur plusieurs semaines.
+          {tr(
+            'Ce sont des estimations moyennes : la vraie dépense varie d’une personne à l’autre. Ajuste d’après ta courbe de poids sur plusieurs semaines.',
+            'These are average estimates: real energy use varies from person to person. Adjust based on your weight curve over several weeks.'
+          )}
         </p>
       </section>
     </div>

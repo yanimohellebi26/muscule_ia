@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
+import { tr } from '../../i18n/langue';
 import { PhotoPlat } from './Photo/Photo';
 import './BesoinProfil.css';
 
@@ -12,14 +13,19 @@ function BesoinProfil({ titre }) {
     <div className="page">
       <div className="page-entete">
         <h1>{titre}</h1>
-        <p>Cette page se remplit à partir de ton profil : âge, poids, objectif, budget et matériel.</p>
+        <p>
+          {tr(
+            'Cette page se remplit à partir de ton profil : âge, poids, objectif, budget et matériel.',
+            'This page fills in from your profile: age, weight, goal, budget and equipment.'
+          )}
+        </p>
       </div>
       <div className="boutons">
         <Link to="/profil" className="bouton">
-          Créer mon profil
+          {tr('Créer mon profil', 'Create my profile')}
         </Link>
         <button type="button" className="bouton bouton-second" onClick={() => envoyer({ type: 'exemple/charger' })}>
-          Voir un exemple
+          {tr('Voir un exemple', 'See an example')}
         </button>
       </div>
       <div className="rayon-vide" aria-hidden="true">
