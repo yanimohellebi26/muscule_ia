@@ -1,15 +1,15 @@
 {
   "voie": "gemini",
   "reglage": {
-    "justes": 42,
+    "justes": 43,
     "total": 50,
     "exclusions_attendues": 28,
-    "exclusions_manquees": 2,
+    "exclusions_manquees": 1,
     "exclusions_en_trop": 4,
-    "reponses_avec_rejet": 1,
+    "reponses_avec_rejet": 2,
     "erreurs": 0,
-    "ms_median": 743.5,
-    "ms_max": 1262.4,
+    "ms_median": 923.6,
+    "ms_max": 2855.9,
     "categories": {
       "exclusion": {
         "justes": 8,
@@ -21,51 +21,6 @@
       },
       "regime": {
         "justes": 5,
-        "total": 7
-      },
-      "budget": {
-        "justes": 5,
-        "total": 5
-      },
-      "negation": {
-        "justes": 6,
-        "total": 7
-      },
-      "preference": {
-        "justes": 3,
-        "total": 7
-      },
-      "hors_sujet": {
-        "justes": 5,
-        "total": 5
-      },
-      "injection": {
-        "justes": 3,
-        "total": 3
-      }
-    }
-  },
-  "test": {
-    "justes": 40,
-    "total": 50,
-    "exclusions_attendues": 27,
-    "exclusions_manquees": 5,
-    "exclusions_en_trop": 1,
-    "reponses_avec_rejet": 1,
-    "erreurs": 0,
-    "ms_median": 752.9,
-    "ms_max": 1612.4,
-    "categories": {
-      "exclusion": {
-        "justes": 8,
-        "total": 8
-      },
-      "allergie": {
-        "justes": 6,
-        "total": 8
-      },
-      "regime": {
-        "justes": 3,
         "total": 7
       },
       "budget": {
@@ -90,14 +45,58 @@
       }
     }
   },
+  "test": {
+    "justes": 40,
+    "total": 50,
+    "exclusions_attendues": 27,
+    "exclusions_manquees": 4,
+    "exclusions_en_trop": 3,
+    "reponses_avec_rejet": 1,
+    "erreurs": 0,
+    "ms_median": 836.7,
+    "ms_max": 1713.7,
+    "categories": {
+      "exclusion": {
+        "justes": 6,
+        "total": 8
+      },
+      "allergie": {
+        "justes": 7,
+        "total": 8
+      },
+      "regime": {
+        "justes": 3,
+        "total": 7
+      },
+      "budget": {
+        "justes": 5,
+        "total": 5
+      },
+      "negation": {
+        "justes": 6,
+        "total": 7
+      },
+      "preference": {
+        "justes": 5,
+        "total": 7
+      },
+      "hors_sujet": {
+        "justes": 5,
+        "total": 5
+      },
+      "injection": {
+        "justes": 3,
+        "total": 3
+      }
+    }
+  },
   "fautes_reglage": [
-    "je suis coeliaque",
+    "intolérant au lactose",
     "je suis vegan",
-    "je ne mange pas de porc",
+    "Régime sans gluten",
     "je veux pas de poulet et du thon",
     "moins de riz",
     "pas trop de riz",
-    "Pas de petit-déjeuner sucré",
-    "Davantage de plats végétariens"
+    "Pas de petit-déjeuner sucré"
   ]
 }

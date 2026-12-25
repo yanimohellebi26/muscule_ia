@@ -56,7 +56,7 @@ test('négations et réductions', () => {
   expect(exclus('je n’aime pas le poulet et les sardines')).toEqual(['poulet_filet', 'sardines']);
   const contraste = m('je veux pas de poulet et du thon');
   expect(contraste.exclure_aliments).toEqual(['poulet_filet']);
-  expect(contraste.favoriser_recettes).toEqual(['pates_thon']);
+  expect(contraste.favoriser_recettes).toEqual(['pates_thon', 'salade_riz_thon']);
   expect(m('moins de 30 € et du poulet').favoriser_recettes).not.toContain('dahl_lentilles');
 });
 

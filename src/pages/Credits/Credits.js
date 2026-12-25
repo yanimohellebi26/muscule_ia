@@ -5,7 +5,8 @@ import { RECETTES } from '../../lib/recettes';
 import { tr } from '../../i18n/langue';
 import './Credits.css';
 
-const nomProduit = (id) => ALIMENTS.find((a) => a.id === id)?.nom ?? tr('Sésame', 'Sesame');
+const nomProduit = (id) =>
+  ALIMENTS.find((a) => a.id === id)?.nom ?? (id === 'noisettes' ? tr('Noisettes', 'Hazelnuts') : tr('Sésame', 'Sesame'));
 
 function Liste({ photos, noms, Image, className }) {
   return (

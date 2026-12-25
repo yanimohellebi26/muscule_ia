@@ -1,79 +1,79 @@
 {
   "grille": "reglage",
   "profils": 1080,
-  "faisables_avant": 688,
-  "faisables_apres": 883,
-  "compares": 688,
+  "faisables_avant": 795,
+  "faisables_apres": 957,
+  "compares": 795,
   "avant": {
     "achats_sur_budget": {
-      "mediane": 1.38,
-      "d1": 1.04,
+      "mediane": 1.44,
+      "d1": 1.09,
       "d9": 1.91
     },
-    "semaines_au_dessus_du_budget": 643,
-    "achats_medians": 70.228,
-    "consomme_median": 37.651,
-    "recettes_distinctes_medianes": 12,
-    "kcal_sur_cible_mediane": 1.005,
-    "proteines_sur_cible_mediane": 1.041,
-    "ms_median": 0.1,
-    "ms_max": 7.9
+    "semaines_au_dessus_du_budget": 758,
+    "achats_medians": 71.513,
+    "consomme_median": 36.62,
+    "recettes_distinctes_medianes": 14,
+    "kcal_sur_cible_mediane": 1.004,
+    "proteines_sur_cible_mediane": 1.007,
+    "ms_median": 0.2,
+    "ms_max": 13.3
   },
   "apres": {
     "achats_sur_budget": {
-      "mediane": 1.09,
-      "d1": 0.77,
-      "d9": 1.52
+      "mediane": 1.08,
+      "d1": 0.73,
+      "d9": 1.54
     },
-    "semaines_au_dessus_du_budget": 421,
-    "achats_medians": 54.012,
-    "consomme_median": 36.94,
-    "recettes_distinctes_medianes": 10,
-    "kcal_sur_cible_mediane": 0.99,
-    "proteines_sur_cible_mediane": 0.988,
-    "ms_median": 16,
-    "ms_max": 35.1
+    "semaines_au_dessus_du_budget": 463,
+    "achats_medians": 51.017,
+    "consomme_median": 36.043,
+    "recettes_distinctes_medianes": 11,
+    "kcal_sur_cible_mediane": 0.991,
+    "proteines_sur_cible_mediane": 0.979,
+    "ms_median": 29.8,
+    "ms_max": 64.3
   },
   "exemple": [
     {
       "graine": 1,
-      "budget": 35,
-      "consomme_avant": 34.89,
-      "achats_avant": 68.1,
-      "consomme_apres": 34.23,
-      "achats_apres": 49.46
+      "budget": 50,
+      "consomme_avant": 36.05,
+      "achats_avant": 74.79,
+      "consomme_apres": 38.48,
+      "achats_apres": 50.91
     },
     {
       "graine": 2,
-      "budget": 35,
-      "consomme_avant": 34.37,
-      "achats_avant": 66.55,
-      "consomme_apres": 33.93,
-      "achats_apres": 49.67
+      "budget": 50,
+      "consomme_avant": 39.16,
+      "achats_avant": 85.29,
+      "consomme_apres": 34.33,
+      "achats_apres": 47.14
     },
     {
       "graine": 3,
-      "budget": 35,
-      "consomme_avant": 34.87,
-      "achats_avant": 71.56,
-      "consomme_apres": 34.09,
-      "achats_apres": 48.62
+      "budget": 50,
+      "consomme_avant": 37.33,
+      "achats_avant": 76.64,
+      "consomme_apres": 39.7,
+      "achats_apres": 47.37
     },
     {
       "graine": 4,
-      "budget": 35,
-      "consomme_avant": 34.9,
-      "achats_avant": 67.68,
-      "consomme_apres": 34.9,
-      "achats_apres": 48.77
+      "budget": 50,
+      "consomme_avant": 36.79,
+      "achats_avant": 80.29,
+      "consomme_apres": 34.82,
+      "achats_apres": 47.26
     },
     {
       "graine": 5,
-      "budget": 35,
-      "consomme_avant": 34.72,
-      "achats_avant": 62.34,
-      "consomme_apres": 33.74,
-      "achats_apres": 48.65
+      "budget": 50,
+      "consomme_avant": 37.71,
+      "achats_avant": 76.13,
+      "consomme_apres": 35.29,
+      "achats_apres": 45.55
     }
   ]
 }

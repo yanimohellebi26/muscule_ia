@@ -76,12 +76,12 @@ test('un plat ouvre sa recette sous l’étagère, puis la referme en rendant le
   const u = userEvent.setup();
   rendre({ profil: profilExemple, graine: 1 });
   const lundi = within(screen.getByRole('region', { name: 'Lundi' }));
-  const plat = lundi.getByRole('button', { name: /dahl de lentilles/i });
+  const plat = lundi.getByRole('button', { name: /pois cassés/i });
   expect(plat).toHaveAttribute('aria-expanded', 'false');
   await u.click(plat);
   expect(plat).toHaveAttribute('aria-expanded', 'true');
   expect(lundi.getByRole('heading', { name: /^Ingrédients/ })).toBeInTheDocument();
-  expect(lundi.getByText(/^Lentilles corail/)).toBeInTheDocument();
+  expect(lundi.getByText(/^Pois cassés/)).toBeInTheDocument();
   await u.click(lundi.getByRole('button', { name: 'Fermer la recette' }));
   expect(lundi.queryByRole('heading', { name: /^Ingrédients/ })).not.toBeInTheDocument();
   expect(plat).toHaveFocus();

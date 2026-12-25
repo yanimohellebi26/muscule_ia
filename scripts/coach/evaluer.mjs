@@ -48,7 +48,7 @@ function lireDemandes() {
 }
 
 // Exclure un aliment ou toutes ses recettes revient au même pour la semaine : on compare les recettes
-// retirées, plus les aliments attendus qui ne sont dans aucune recette (champignons, par exemple).
+// retirées, plus les aliments attendus qui ne sont dans aucune recette (oranges, par exemple).
 const recettesSans = (sans, recettes = []) =>
   RECETTES.filter((r) => contientAliment(r, sans) || recettes.includes(r.id)).map((r) => r.id);
 const horsRecettes = (ids) => ids.filter((id) => !RECETTES.some((r) => contientAliment(r, [id])));
@@ -110,17 +110,29 @@ function choisirVoie(voie) {
 
 const voie = process.argv[2];
 const interpreter = choisirVoie(voie);
-const lignes = [];
-for (const cas of lireDemandes()) {
+const demandes = lireDemandes();
+const lignes = new Array(demandes.length);
+
+async function mesurer(cas) {
   const debut = performance.now();
   try {
     const r = await interpreter(cas.demande);
-    lignes.push({ cas, ms: performance.now() - debut, rejets: r.rejets ?? 0, ...noter(cas, r.modifications) });
+    return { cas, ms: performance.now() - debut, rejets: r.rejets ?? 0, ...noter(cas, r.modifications) };
   } catch (e) {
     if (voie === 'regles') throw e;
-    lignes.push({ cas, ms: performance.now() - debut, erreur: e.code ?? 'erreur', juste: false, manquee: cas.sans.length > 0 });
+    return { cas, ms: performance.now() - debut, erreur: e.code ?? 'erreur', juste: false, manquee: cas.sans.length > 0 };
   }
 }
+
+// Cinq appels de front au modèle : la durée de chacun reste mesurée séparément. Les règles, une à la fois.
+let suivante = 0;
+async function file() {
+  while (suivante < demandes.length) {
+    const i = suivante++;
+    lignes[i] = await mesurer(demandes[i]);
+  }
+}
+await Promise.all(Array.from({ length: voie === 'regles' ? 1 : 5 }, file));
 
 const lot = (nom) => lignes.filter((l) => l.cas.lot === nom);
 const rapport = {
