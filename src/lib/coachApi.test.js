@@ -14,6 +14,16 @@ function modele(contenu, ok = true) {
   }));
 }
 
+let journal;
+let avertissements;
+beforeEach(() => {
+  journal = jest.spyOn(console, 'error').mockImplementation(() => {});
+  avertissements = jest.spyOn(console, 'warn').mockImplementation(() => {});
+});
+afterEach(() => jest.restoreAllMocks());
+
+const requete = (corps) => ({ method: 'POST', headers: { 'x-real-ip': '192.0.2.1' }, body: corps });
+
 async function appeler(corps, { fetchImpl = modele({}), limiteur, environnement = env, method = 'POST', delai } = {}) {
   const res = {
     entetes: {},
@@ -30,7 +40,7 @@ async function appeler(corps, { fetchImpl = modele({}), limiteur, environnement 
     },
   };
   const g = creerGestionnaire({ env: environnement, limiteur, options: { fetchImpl, delai } });
-  await g({ method, headers: { 'x-real-ip': '192.0.2.1' }, body: corps }, res);
+  await g(corps?.requete ?? { ...requete(corps), method }, res);
   return res;
 }
 
@@ -128,7 +138,76 @@ test('plafond quotidien, toutes adresses confondues, remis à zéro le lendemain
   const limiteur = creerLimiteur({ maxJour: 3, maintenant: () => t });
   for (const ip of ['a', 'b', 'c']) expect(limiteur(ip).ok).toBe(true);
   t = 86400000 - 60000;
-  expect(limiteur('d')).toEqual({ ok: false, attente: 60 });
+  expect(limiteur('d')).toEqual({ ok: false, attente: 60, signaler: true });
+  expect(limiteur('e')).toEqual({ ok: false, attente: 60, signaler: false });
   t = 86400000;
   expect(limiteur('d').ok).toBe(true);
+});
+
+const lignes = () => journal.mock.calls.map(([l]) => JSON.parse(l));
+
+test('une panne laisse une ligne de journal, sans la demande, la réponse ni l’adresse', async () => {
+  const demande = 'je suis allergique au SECRET';
+  const panne = () => Promise.reject(Object.assign(new TypeError(`échec pour ${demande}`), { cause: { code: 'ECONNRESET' } }));
+  const cas = [
+    [{ fetchImpl: modele('SECRET illisible') }, 502, 'reponse_invalide', 'SyntaxError'],
+    [{ fetchImpl: jest.fn(async () => ({ ok: false, status: 429 })) }, 502, 'modele_indisponible', 'http_429'],
+    [{ fetchImpl: panne }, 502, 'modele_indisponible', 'ECONNRESET'],
+    [{ environnement: {} }, 503, 'ia_non_configuree', undefined],
+  ];
+  for (const [options, statut, code, detail] of cas) {
+    const res = await appeler({ action: 'modifier', demande }, options);
+    expect([res.statut, res.corps]).toEqual([statut, { erreur: code }]);
+    expect(lignes().pop()).toMatchObject({ service: 'coach', statut, code, ...(detail && { detail }) });
+  }
+  const tout = JSON.stringify(journal.mock.calls);
+  for (const interdit of ['SECRET', '192.0.2.1', 'cle-de-test']) expect(tout).not.toContain(interdit);
+});
+
+test('erreur imprévue du code : 500, notée sans son message', async () => {
+  const limiteur = () => {
+    throw new RangeError('message qui cite SECRET');
+  };
+  const res = await appeler({ action: 'modifier', demande: 'sans thon' }, { limiteur });
+  expect([res.statut, res.corps]).toEqual([500, { erreur: 'erreur_interne' }]);
+  expect(lignes()[0]).toMatchObject({ statut: 500, detail: 'RangeError' });
+  expect(JSON.stringify(journal.mock.calls)).not.toContain('SECRET');
+});
+
+test('JSON mal formé : 400, comme sur Vercel où lire req.body lève une erreur', async () => {
+  const req = {
+    ...requete(),
+    get body() {
+      throw new SyntaxError('Unexpected token');
+    },
+  };
+  const res = await appeler({ requete: req });
+  expect([res.statut, res.corps]).toEqual([400, { erreur: 'requete_invalide' }]);
+  expect(journal).not.toHaveBeenCalled();
+});
+
+test('une demande invalide n’use pas la limite', async () => {
+  const limiteur = jest.fn(() => ({ ok: true }));
+  await appeler({ action: 'modifier', demande: '' }, { limiteur });
+  expect(limiteur).not.toHaveBeenCalled();
+});
+
+test('limites par le gestionnaire réel : la 21e demande d’une adresse, puis le plafond du jour noté une fois', async () => {
+  const demande = { action: 'modifier', demande: 'sans thon' };
+  const parAdresse = creerLimiteur();
+  const statuts = [];
+  for (let i = 0; i < 21; i++) statuts.push((await appeler(demande, { limiteur: parAdresse })).statut);
+  expect(statuts).toEqual([...Array(20).fill(200), 429]);
+  const parJour = creerLimiteur({ maxJour: 2 });
+  for (let i = 0; i < 4; i++) statuts.push((await appeler(demande, { limiteur: parJour })).statut);
+  expect(statuts.slice(21)).toEqual([200, 200, 429, 429]);
+  expect(avertissements.mock.calls).toEqual([[JSON.stringify({ service: 'coach', code: 'plafond_du_jour' })]]);
+});
+
+test('langue : la réponse est demandée en anglais, la demande anglaise est transmise telle quelle', async () => {
+  const fetchImpl = modele({ exclure_aliments: ['thon'], explication: 'No more tuna.' });
+  await appeler({ action: 'modifier', demande: 'no tuna', langue: 'en' }, { fetchImpl });
+  expect(fetchImpl.mock.calls[0][1].body).toMatch(/anglais américain/);
+  await appeler({ action: 'expliquer', plan: { recettes: ['pates_thon'] }, langue: 'en' }, { fetchImpl });
+  expect(fetchImpl.mock.calls[1][1].body).toMatch(/[Tt]una/);
 });

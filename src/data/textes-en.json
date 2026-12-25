@@ -1,0 +1,1079 @@
+{
+ "note": "Textes anglais des données, par identifiant. src/i18n/langue.js les affiche ; les nombres restent dans les fichiers d’origine.",
+ "aliments": {
+  "riz_blanc": {
+   "nom": "White rice",
+   "conditionnement": "1 kg bag"
+  },
+  "pates": {
+   "nom": "Dry pasta",
+   "conditionnement": "500 g pack"
+  },
+  "flocons_avoine": {
+   "nom": "Rolled oats",
+   "conditionnement": "500 g pack"
+  },
+  "semoule": {
+   "nom": "Couscous",
+   "conditionnement": "500 g pack"
+  },
+  "farine": {
+   "nom": "All-purpose flour",
+   "conditionnement": "1 kg bag"
+  },
+  "pommes_de_terre": {
+   "nom": "Potatoes",
+   "conditionnement": "2.5 kg bag"
+  },
+  "baguette": {
+   "nom": "Baguette",
+   "conditionnement": "250 g baguette"
+  },
+  "pain_de_mie_complet": {
+   "nom": "Whole wheat sandwich bread",
+   "conditionnement": "500 g loaf",
+   "unite": [
+    "slice",
+    "slices"
+   ]
+  },
+  "tortillas": {
+   "nom": "Flour tortillas",
+   "conditionnement": "pack of 8",
+   "unite": [
+    "tortilla",
+    "tortillas"
+   ]
+  },
+  "lentilles_vertes": {
+   "nom": "Dried green lentils",
+   "conditionnement": "500 g pack"
+  },
+  "lentilles_corail": {
+   "nom": "Dried red lentils",
+   "conditionnement": "500 g pack"
+  },
+  "pois_casses": {
+   "nom": "Dried split peas",
+   "conditionnement": "500 g pack"
+  },
+  "pois_chiches": {
+   "nom": "Canned chickpeas",
+   "conditionnement": "400 g can (265 g drained)"
+  },
+  "haricots_rouges": {
+   "nom": "Canned kidney beans",
+   "conditionnement": "400 g can (250 g drained)"
+  },
+  "oeufs": {
+   "nom": "Eggs",
+   "conditionnement": "box of 6",
+   "unite": [
+    "egg",
+    "eggs"
+   ]
+  },
+  "poulet_filet": {
+   "nom": "Chicken breast",
+   "conditionnement": "500 g tray"
+  },
+  "dinde_escalope": {
+   "nom": "Turkey breast cutlets",
+   "conditionnement": "500 g tray"
+  },
+  "steak_hache": {
+   "nom": "Frozen beef patties, 5% fat",
+   "conditionnement": "box of 10 × 100 g",
+   "unite": [
+    "patty",
+    "patties"
+   ]
+  },
+  "jambon": {
+   "nom": "Cooked ham",
+   "conditionnement": "pack of 6 slices",
+   "unite": [
+    "slice",
+    "slices"
+   ]
+  },
+  "thon": {
+   "nom": "Canned tuna in water",
+   "conditionnement": "can (140 g drained)"
+  },
+  "sardines": {
+   "nom": "Canned sardines in oil",
+   "conditionnement": "can (95 g drained)"
+  },
+  "colin": {
+   "nom": "Frozen Alaska pollock",
+   "conditionnement": "400 g bag"
+  },
+  "tofu": {
+   "nom": "Plain tofu",
+   "conditionnement": "200 g block"
+  },
+  "lait": {
+   "nom": "Reduced-fat milk",
+   "conditionnement": "1 L carton"
+  },
+  "boisson_soja": {
+   "nom": "Soy milk",
+   "conditionnement": "1 L carton"
+  },
+  "fromage_blanc": {
+   "nom": "Fromage blanc, 3% fat (like thick yogurt)",
+   "conditionnement": "1 kg tub"
+  },
+  "yaourt": {
+   "nom": "Plain yogurt",
+   "conditionnement": "pack of 4 × 125 g",
+   "unite": [
+    "yogurt",
+    "yogurts"
+   ]
+  },
+  "emmental": {
+   "nom": "Grated Emmental cheese",
+   "conditionnement": "200 g bag"
+  },
+  "beurre": {
+   "nom": "Unsalted butter",
+   "conditionnement": "250 g block"
+  },
+  "huile_colza": {
+   "nom": "Canola oil",
+   "conditionnement": "1 L bottle"
+  },
+  "beurre_cacahuete": {
+   "nom": "Peanut butter",
+   "conditionnement": "350 g jar"
+  },
+  "banane": {
+   "nom": "Bananas",
+   "conditionnement": "by weight",
+   "unite": [
+    "banana",
+    "bananas"
+   ]
+  },
+  "pomme": {
+   "nom": "Apples",
+   "conditionnement": "by weight",
+   "unite": [
+    "apple",
+    "apples"
+   ]
+  },
+  "orange": {
+   "nom": "Oranges",
+   "conditionnement": "by weight",
+   "unite": [
+    "orange",
+    "oranges"
+   ]
+  },
+  "raisins_secs": {
+   "nom": "Raisins",
+   "conditionnement": "250 g bag"
+  },
+  "compote": {
+   "nom": "Unsweetened applesauce",
+   "conditionnement": "4 × 100 g pouches",
+   "unite": [
+    "pouch",
+    "pouches"
+   ]
+  },
+  "carotte": {
+   "nom": "Carrots",
+   "conditionnement": "1 kg bag"
+  },
+  "oignon": {
+   "nom": "Onions",
+   "conditionnement": "1 kg bag"
+  },
+  "courgette": {
+   "nom": "Zucchini",
+   "conditionnement": "by weight"
+  },
+  "poivron": {
+   "nom": "Bell peppers",
+   "conditionnement": "by weight"
+  },
+  "champignons": {
+   "nom": "Button mushrooms",
+   "conditionnement": "250 g tray"
+  },
+  "poireau": {
+   "nom": "Leeks",
+   "conditionnement": "1 kg bunch"
+  },
+  "tomates_pelees": {
+   "nom": "Canned peeled tomatoes",
+   "conditionnement": "400 g can"
+  },
+  "coulis_tomate": {
+   "nom": "Tomato purée (passata)",
+   "conditionnement": "500 g jar"
+  },
+  "epinards": {
+   "nom": "Frozen spinach",
+   "conditionnement": "1 kg bag"
+  },
+  "haricots_verts": {
+   "nom": "Frozen green beans",
+   "conditionnement": "1 kg bag"
+  },
+  "brocoli": {
+   "nom": "Frozen broccoli",
+   "conditionnement": "1 kg bag"
+  },
+  "petits_pois": {
+   "nom": "Frozen peas",
+   "conditionnement": "1 kg bag"
+  },
+  "legumes_couscous": {
+   "nom": "Frozen couscous vegetables",
+   "conditionnement": "1 kg bag"
+  },
+  "mais": {
+   "nom": "Canned sweet corn",
+   "conditionnement": "can (285 g drained)"
+  },
+  "miel": {
+   "nom": "Honey",
+   "conditionnement": "500 g jar"
+  },
+  "confiture": {
+   "nom": "Jam",
+   "conditionnement": "370 g jar"
+  },
+  "sucre": {
+   "nom": "White sugar",
+   "conditionnement": "1 kg bag"
+  },
+  "sauce_soja": {
+   "nom": "Soy sauce",
+   "conditionnement": "250 ml bottle"
+  },
+  "concentre_tomate": {
+   "nom": "Tomato paste",
+   "conditionnement": "140 g can"
+  }
+ },
+ "recettes": {
+  "porridge_banane": {
+   "nom": "Banana and honey porridge",
+   "etapes": [
+    "Heat the milk and oats over medium heat for 4 to 5 minutes, stirring.",
+    "Add the sliced banana and the honey."
+   ]
+  },
+  "porridge_cacahuete": {
+   "nom": "Peanut butter porridge",
+   "etapes": [
+    "Cook the oats in the milk for 4 to 5 minutes, stirring.",
+    "Off the heat, stir in the peanut butter, then top with the raisins."
+   ]
+  },
+  "fromage_blanc_avoine": {
+   "nom": "Fromage blanc with oats and applesauce",
+   "etapes": [
+    "Mix the fromage blanc and the applesauce. Add the oats just before eating."
+   ]
+  },
+  "yaourt_muesli": {
+   "nom": "Yogurt and homemade muesli",
+   "etapes": [
+    "Pour the yogurt into a bowl, then add the oats, raisins and honey."
+   ]
+  },
+  "pancakes_banane": {
+   "nom": "Banana pancakes",
+   "etapes": [
+    "Mash the banana, add the egg and the flour, then the milk little by little.",
+    "Cook small ladles of batter in the oiled pan, 1 to 2 minutes per side."
+   ]
+  },
+  "tartines_oeufs": {
+   "nom": "Scrambled eggs on toast",
+   "etapes": [
+    "Beat the eggs and cook them over low heat in half the butter, stirring.",
+    "Toast the bread, butter it and serve with the eggs."
+   ]
+  },
+  "omelette_jambon": {
+   "nom": "Ham omelet with baguette",
+   "etapes": [
+    "Beat the eggs and add the ham cut into strips.",
+    "Cook in the oiled pan for 3 to 4 minutes. Serve with the baguette."
+   ]
+  },
+  "riz_poulet_tomate": {
+   "nom": "Chicken and rice in tomato sauce",
+   "etapes": [
+    "Cook the rice in twice its volume of salted water.",
+    "Brown the sliced onion and diced chicken in the oil for 6 to 8 minutes.",
+    "Add the tomato purée and simmer for 5 minutes, then serve over the rice."
+   ],
+   "conservation": "3 days in the fridge"
+  },
+  "pates_bolognaise": {
+   "nom": "Pasta bolognese",
+   "etapes": [
+    "Soften the onion in the pan, then crumble in the beef.",
+    "Add the tomato purée and simmer for 10 minutes while the pasta cooks.",
+    "Serve with the grated Emmental."
+   ],
+   "conservation": "3 days in the fridge"
+  },
+  "dahl_lentilles": {
+   "nom": "Red lentil dal with rice",
+   "etapes": [
+    "Soften the onion in the oil with curry powder or cumin.",
+    "Add the rinsed lentils, the tomatoes and two volumes of water. Cook for 20 minutes.",
+    "Serve with the rice, cooked separately."
+   ],
+   "conservation": "4 days in the fridge, freezes well"
+  },
+  "chili_sin_carne": {
+   "nom": "Chili sin carne",
+   "etapes": [
+    "Soften the onion in the oil with paprika and cumin.",
+    "Add the tomatoes, drained beans and corn. Simmer for 15 minutes.",
+    "Serve with the rice."
+   ],
+   "conservation": "4 days in the fridge, freezes well"
+  },
+  "poulet_haricots_verts": {
+   "nom": "Grilled chicken and green beans",
+   "etapes": [
+    "Cook the rice and the green beans (8 minutes in boiling water).",
+    "Grill the chicken in the oil, 5 minutes per side, and season."
+   ],
+   "conservation": "3 days in the fridge"
+  },
+  "pates_thon": {
+   "nom": "Tuna and tomato pasta",
+   "etapes": [
+    "Cook the pasta.",
+    "Meanwhile, soften the sliced onion in the oil, then add the tomato purée and the flaked tuna.",
+    "Mix with the drained pasta."
+   ]
+  },
+  "couscous_pois_chiches": {
+   "nom": "Vegetable and chickpea couscous",
+   "etapes": [
+    "Cook the vegetables for 15 minutes in a little water with the tomato paste, ras el hanout and chickpeas.",
+    "Pour the same volume of boiling water over the couscous, cover for 5 minutes, then fluff it with the oil."
+   ],
+   "conservation": "3 days in the fridge"
+  },
+  "omelette_pommes_de_terre": {
+   "nom": "Potato omelet",
+   "etapes": [
+    "Cook the thinly sliced potatoes and onion in the oil, covered, for 15 minutes.",
+    "Pour in the beaten eggs and cook over low heat until the top sets."
+   ]
+  },
+  "riz_saute_oeuf": {
+   "nom": "Egg fried rice with peas",
+   "etapes": [
+    "Cook the rice (ideally the day before).",
+    "Stir-fry the peas in the oil, push them aside and scramble the eggs.",
+    "Add the rice and soy sauce and stir-fry for 3 minutes."
+   ]
+  },
+  "wraps_poulet": {
+   "nom": "Chicken and bell pepper wraps",
+   "etapes": [
+    "Sear the chicken and pepper strips in the oil for 8 minutes.",
+    "Spread the tortillas with seasoned fromage blanc, fill and roll them."
+   ]
+  },
+  "soupe_pois_casses": {
+   "nom": "Split pea soup with bread",
+   "etapes": [
+    "Cover the split peas, carrot and onion with a liter of water and cook for 40 minutes.",
+    "Blend, add salt and serve with the bread."
+   ],
+   "conservation": "4 days in the fridge, freezes well"
+  },
+  "colin_riz_brocoli": {
+   "nom": "Pollock, rice and broccoli",
+   "etapes": [
+    "Cook the rice. Boil or steam the broccoli for 8 minutes.",
+    "Pan-fry the pollock in the oil, 4 minutes per side."
+   ]
+  },
+  "dinde_pates_courgettes": {
+   "nom": "Turkey, pasta and zucchini",
+   "etapes": [
+    "Cook the pasta.",
+    "Pan-fry the turkey strips, then the diced zucchini, in the oil.",
+    "Mix everything and sprinkle with Emmental."
+   ]
+  },
+  "tofu_saute_riz": {
+   "nom": "Fried tofu, green beans and rice",
+   "etapes": [
+    "Cook the rice.",
+    "Brown the cubed tofu in the oil, add the green beans and 50 ml of water, and cover for 8 minutes.",
+    "Finish with the soy sauce."
+   ]
+  },
+  "gratin_pates_jambon": {
+   "nom": "Baked pasta with ham",
+   "etapes": [
+    "Cook the pasta 2 minutes less than the pack says.",
+    "Make a white sauce: melt the butter, add the flour, then whisk in the milk until it thickens.",
+    "Mix the pasta, ham and sauce in a dish, cover with Emmental and bake for 15 minutes at 200 °C (390 °F)."
+   ],
+   "conservation": "3 days in the fridge"
+  },
+  "sardines_pommes_de_terre": {
+   "nom": "Sardines, potatoes and green beans",
+   "etapes": [
+    "Boil the potatoes for 20 minutes, adding the green beans for the last 8.",
+    "Serve with the drained sardines."
+   ]
+  },
+  "lentilles_oeufs": {
+   "nom": "Green lentils, carrots and soft-boiled eggs",
+   "etapes": [
+    "Cook the lentils for 25 minutes with the chopped carrot and onion.",
+    "Cook the eggs for 6 minutes in boiling water, then peel them.",
+    "Dress the lentils with oil and vinegar and serve with the eggs."
+   ],
+   "conservation": "Lentils: 4 days in the fridge"
+  },
+  "pates_epinards_oeuf": {
+   "nom": "Spinach and egg pasta",
+   "etapes": [
+    "Cook the pasta. Warm the spinach in a pan.",
+    "Off the heat, mix the pasta, spinach, beaten eggs and Emmental: the heat cooks the eggs."
+   ]
+  },
+  "tartine_cacahuete_banane": {
+   "nom": "Peanut butter and banana toast",
+   "etapes": [
+    "Spread the peanut butter on the bread and top with banana slices."
+   ]
+  },
+  "fromage_blanc_miel": {
+   "nom": "Fromage blanc with honey",
+   "etapes": [
+    "Mix."
+   ]
+  },
+  "shake_banane_avoine": {
+   "nom": "Milk, banana and oat shake",
+   "etapes": [
+    "Blend everything for 30 seconds."
+   ]
+  },
+  "oeufs_durs_pomme": {
+   "nom": "Hard-boiled eggs and an apple",
+   "etapes": [
+    "Boil the eggs for 10 minutes, then cool them. Can be made ahead."
+   ]
+  },
+  "houmous_carottes": {
+   "nom": "Homemade hummus, carrots and bread",
+   "etapes": [
+    "Blend the chickpeas with the oil, lemon juice, cumin and a little water.",
+    "Serve with the carrot sticks and the bread."
+   ],
+   "conservation": "Hummus: 3 days in the fridge"
+  }
+ },
+ "ustensiles": {
+  "casserole": "saucepan",
+  "poêle": "frying pan",
+  "bol": "bowl",
+  "saladier": "mixing bowl",
+  "grille-pain": "toaster",
+  "faitout": "large pot",
+  "mixeur": "blender",
+  "four": "oven"
+ },
+ "exercices": {
+  "squat_poids_corps": {
+   "nom": "Bodyweight squat",
+   "consigne": "Feet shoulder-width apart, go down until your thighs are parallel to the floor, heels down."
+  },
+  "squat_sac": {
+   "nom": "Squat with a loaded backpack",
+   "consigne": "Fill the bag with books or water bottles and hold it in front of you. Take three seconds to go down."
+  },
+  "squat_gobelet": {
+   "nom": "Goblet squat",
+   "consigne": "Hold one dumbbell against your chest, torso upright, elbows between your knees at the bottom."
+  },
+  "squat_barre": {
+   "nom": "Barbell squat",
+   "consigne": "Bar on your traps, core tight, safety bars set just below your lowest point."
+  },
+  "presse_cuisses": {
+   "nom": "Leg press",
+   "consigne": "Lower back flat against the pad. Don't lock your knees at the top."
+  },
+  "fente_arriere": {
+   "nom": "Reverse lunge",
+   "consigne": "Take a big step back, rear knee close to the floor, push through the front heel."
+  },
+  "squat_bulgare": {
+   "nom": "Bulgarian split squat, foot on a chair",
+   "consigne": "Rear foot on a chair set against a wall, go straight down."
+  },
+  "fente_halteres": {
+   "nom": "Dumbbell reverse lunge",
+   "consigne": "One dumbbell in each hand, torso upright, alternate legs."
+  },
+  "pont_fessier": {
+   "nom": "Glute bridge",
+   "consigne": "Lie on your back, feet on the floor, raise your hips and squeeze your glutes for one second."
+  },
+  "souleve_roumain_sac": {
+   "nom": "Romanian deadlift with a backpack",
+   "consigne": "Hold the bag with both hands, push your hips back, flat back, knees barely bent."
+  },
+  "souleve_roumain_halteres": {
+   "nom": "Dumbbell Romanian deadlift",
+   "consigne": "Dumbbells along your thighs, push your hips back until you feel the stretch."
+  },
+  "souleve_roumain_barre": {
+   "nom": "Barbell Romanian deadlift",
+   "consigne": "The bar slides along your legs, back flat from start to finish."
+  },
+  "leg_curl_glisse": {
+   "nom": "Sliding leg curl on a towel",
+   "consigne": "On your back, heels on a towel, hips up, slide your feet away and bring them back."
+  },
+  "leg_curl_machine": {
+   "nom": "Lying leg curl machine",
+   "consigne": "Line up your knee with the machine's pivot and control the weight on the way back."
+  },
+  "mollets_debout": {
+   "nom": "Standing calf raise on a step",
+   "consigne": "Heel over the edge, full stretch at the bottom, one second at the top."
+  },
+  "mollets_machine": {
+   "nom": "Calf raise machine",
+   "consigne": "Full range of motion, no bouncing at the bottom."
+  },
+  "pompes_inclinees": {
+   "nom": "Incline push-up",
+   "consigne": "Hands on a bed or a solid table, body tight. The lower the support, the harder it gets."
+  },
+  "pompes": {
+   "nom": "Push-up",
+   "consigne": "Elbows at 45 degrees from your torso, chest a few centimeters from the floor."
+  },
+  "pompes_declinees": {
+   "nom": "Decline push-up",
+   "consigne": "Feet on a steady chair, hips in line with your shoulders."
+  },
+  "developpe_sol": {
+   "nom": "Dumbbell floor press",
+   "consigne": "Lie on the floor. Your elbows touch the floor gently before you push back up."
+  },
+  "developpe_halteres": {
+   "nom": "Dumbbell bench press",
+   "consigne": "Shoulder blades squeezed on the bench, lower the dumbbells to chest level."
+  },
+  "developpe_couche": {
+   "nom": "Barbell bench press",
+   "consigne": "Bar at mid-chest, feet on the floor. Ask for a spotter on heavy sets."
+  },
+  "pompes_piquees": {
+   "nom": "Pike push-up",
+   "consigne": "Hips high in an upside-down V, your head goes down between your hands."
+  },
+  "developpe_epaules_halteres": {
+   "nom": "Dumbbell shoulder press",
+   "consigne": "Seated or standing, abs tight, press overhead without arching your back."
+  },
+  "developpe_militaire": {
+   "nom": "Barbell overhead press",
+   "consigne": "Standing, glutes and abs tight, the bar passes close to your face."
+  },
+  "elevations_bouteilles": {
+   "nom": "Lateral raise with water bottles",
+   "consigne": "Arms almost straight, raise to horizontal, lower slowly."
+  },
+  "elevations_halteres": {
+   "nom": "Dumbbell lateral raise",
+   "consigne": "Light weight, elbows slightly bent, no swinging."
+  },
+  "rowing_sac": {
+   "nom": "Bent-over row with a backpack",
+   "consigne": "Lean forward, flat back, pull the bag to your navel and squeeze your shoulder blades."
+  },
+  "rowing_table": {
+   "nom": "Inverted row under a table",
+   "consigne": "Only under a heavy, stable table: test it first. Body straight, chest to the edge."
+  },
+  "rowing_haltere": {
+   "nom": "One-arm dumbbell row",
+   "consigne": "One hand on a support, pull your elbow toward your hip without twisting."
+  },
+  "rowing_poulie": {
+   "nom": "Seated cable row",
+   "consigne": "Torso still, pull the handle to your navel, let your shoulders stretch on the way back."
+  },
+  "rowing_barre": {
+   "nom": "Barbell row",
+   "consigne": "Torso leaning at 45 degrees, flat back, the bar comes to your navel."
+  },
+  "nageur_sol": {
+   "nom": "Floor swimmer",
+   "consigne": "Lie face down, chest off the floor, sweep your arms from the front to your hips."
+  },
+  "tirage_serviette": {
+   "nom": "Towel floor pull",
+   "consigne": "Lie face down on a smooth floor, hands flat in front of you, pull your body toward your hands."
+  },
+  "tirage_elastique": {
+   "nom": "Band pulldown",
+   "consigne": "Band fixed at the top of a closed door, pull your elbows toward your ribs."
+  },
+  "tirage_poulie_haute": {
+   "nom": "Lat pulldown",
+   "consigne": "Pull the bar to your upper chest without swinging."
+  },
+  "tractions": {
+   "nom": "Pull-up",
+   "consigne": "Start with straight arms, chin over the bar, lower under control."
+  },
+  "curl_sac": {
+   "nom": "Backpack curl",
+   "consigne": "Hold the bag by its handle, elbows against your body, lower slowly."
+  },
+  "curl_halteres": {
+   "nom": "Dumbbell curl",
+   "consigne": "Elbows still, turn your palms up as you lift."
+  },
+  "pompes_serrees": {
+   "nom": "Close-grip push-up, knees down if needed",
+   "consigne": "Hands under your shoulders, elbows along your body."
+  },
+  "extension_haltere": {
+   "nom": "Overhead triceps extension",
+   "consigne": "One dumbbell in both hands behind your neck, elbows in."
+  },
+  "extension_poulie": {
+   "nom": "Cable triceps pushdown",
+   "consigne": "Elbows against your body, straighten your arms fully."
+  },
+  "planche": {
+   "nom": "Plank",
+   "consigne": "Forearms on the floor, hips in line, breathe normally."
+  },
+  "planche_laterale": {
+   "nom": "Side plank",
+   "consigne": "Elbow under your shoulder, hips high, switch sides without resting."
+  },
+  "dead_bug": {
+   "nom": "Dead bug",
+   "consigne": "On your back, lower back flat on the floor, extend the opposite arm and leg."
+  },
+  "squat_avant_a_la_barre": {
+   "nom": "Barbell front squat",
+   "consigne": "Bar on the front of your shoulders, elbows high, torso upright all the way down."
+  },
+  "hack_squat_a_la_machine": {
+   "nom": "Hack squat machine",
+   "consigne": "Back flat against the pad, go down until your thighs are parallel, push through your heels."
+  },
+  "extension_de_jambes_a_la_machine": {
+   "nom": "Leg extension machine",
+   "consigne": "Straighten your legs smoothly, pause at the top, lower in three seconds."
+  },
+  "fente_a_la_barre": {
+   "nom": "Barbell lunge",
+   "consigne": "Big step forward, rear knee close to the floor, torso upright."
+  },
+  "montee_sur_banc_avec_halteres": {
+   "nom": "Dumbbell step-up",
+   "consigne": "Put your whole foot on the bench and step up without pushing off the back leg."
+  },
+  "montee_sur_banc_a_la_barre": {
+   "nom": "Barbell step-up",
+   "consigne": "Bar on your upper back, push through your heel to step up, lower under control."
+  },
+  "squat_avec_halteres": {
+   "nom": "Dumbbell squat",
+   "consigne": "Dumbbells at your sides, keep your back straight and your heels down."
+  },
+  "squat_sumo_avec_haltere": {
+   "nom": "Dumbbell sumo squat",
+   "consigne": "Wide stance, toes out, dumbbell between your legs, knees in line with your feet."
+  },
+  "squat_saute": {
+   "nom": "Jump squat",
+   "consigne": "Go halfway down, jump, then land softly with bent knees."
+  },
+  "squat_au_cadre_guide": {
+   "nom": "Smith machine squat",
+   "consigne": "Feet slightly in front of the bar, go down until your thighs are parallel to the floor."
+  },
+  "presse_a_cuisses_pieds_serres": {
+   "nom": "Narrow-stance leg press",
+   "consigne": "Feet hip-width apart, keep your lower back against the pad."
+  },
+  "squat_a_la_barre_pieds_larges": {
+   "nom": "Wide-stance barbell squat",
+   "consigne": "Feet wider than your shoulders, push your knees outward."
+  },
+  "leg_curl_assis": {
+   "nom": "Seated leg curl",
+   "consigne": "Lock your thighs in, bring your heels under the seat, resist on the way back."
+  },
+  "leg_curl_debout_une_jambe": {
+   "nom": "Standing one-leg curl",
+   "consigne": "Keep your hips still and bring your heel toward your glutes."
+  },
+  "good_morning_a_la_barre": {
+   "nom": "Barbell good morning",
+   "consigne": "Bar on your back, push your hips back and lean forward, knees barely bent."
+  },
+  "souleve_de_terre": {
+   "nom": "Deadlift",
+   "consigne": "Bar against your shins, flat back, push the floor away, then lock your hips."
+  },
+  "pont_fessier_sur_une_jambe": {
+   "nom": "Single-leg glute bridge",
+   "consigne": "One leg in the air, push through the other heel without letting your hips drop."
+  },
+  "extension_de_hanche_a_quatre_pattes": {
+   "nom": "Glute kickback on all fours",
+   "consigne": "Push your heel toward the ceiling without arching your lower back."
+  },
+  "extension_de_hanche_a_la_poulie": {
+   "nom": "Cable hip extension",
+   "consigne": "Ankle strapped in, extend your leg backward, torso still."
+  },
+  "tirage_entre_les_jambes_a_la_poulie": {
+   "nom": "Cable pull-through",
+   "consigne": "Facing away from the pulley, push your hips back, then stand up squeezing your glutes."
+  },
+  "mollets_assis_a_la_machine": {
+   "nom": "Seated calf raise machine",
+   "consigne": "Lower your heels fully, rise onto your toes and hold for one second."
+  },
+  "mollets_assis_a_la_barre": {
+   "nom": "Barbell seated calf raise",
+   "consigne": "Bar on your thighs, toes on a block."
+  },
+  "mollets_a_la_presse": {
+   "nom": "Calf press on the leg press",
+   "consigne": "Legs almost straight, push with your toes only."
+  },
+  "mollets_au_cadre_guide": {
+   "nom": "Smith machine calf raise",
+   "consigne": "Body straight, toes on a block, full range of motion."
+  },
+  "developpe_incline_a_la_barre": {
+   "nom": "Incline barbell bench press",
+   "consigne": "Bench at about 30 degrees, bar to your upper chest."
+  },
+  "developpe_decline_a_la_barre": {
+   "nom": "Decline barbell bench press",
+   "consigne": "Legs locked in, bar to your lower chest."
+  },
+  "developpe_incline_avec_halteres": {
+   "nom": "Incline dumbbell press",
+   "consigne": "Lower the dumbbells on each side of your chest, elbows at 45 degrees."
+  },
+  "developpe_decline_avec_halteres": {
+   "nom": "Decline dumbbell press",
+   "consigne": "Same path as the bench press, wrists straight."
+  },
+  "ecarte_couche_avec_halteres": {
+   "nom": "Dumbbell fly",
+   "consigne": "Elbows slightly bent, open your arms to shoulder height."
+  },
+  "ecarte_incline_avec_halteres": {
+   "nom": "Incline dumbbell fly",
+   "consigne": "Keep the same elbow angle from start to finish."
+  },
+  "butterfly_a_la_machine": {
+   "nom": "Pec deck machine",
+   "consigne": "Back against the pad, bring your arms together without rolling your shoulders forward."
+  },
+  "vis_a_vis_a_la_poulie": {
+   "nom": "Cable crossover",
+   "consigne": "One foot forward, lean slightly, bring your hands together in front of you."
+  },
+  "vis_a_vis_poulies_basses": {
+   "nom": "Low cable crossover",
+   "consigne": "Start from the low pulleys and bring your hands up to chest height."
+  },
+  "developpe_a_la_machine": {
+   "nom": "Chest press machine",
+   "consigne": "Set the seat so that the handles are at mid-chest."
+  },
+  "developpe_couche_au_cadre_guide": {
+   "nom": "Smith machine bench press",
+   "consigne": "Bar at mid-chest, shoulder blades squeezed on the bench."
+  },
+  "pull_over_avec_haltere": {
+   "nom": "Dumbbell pullover",
+   "consigne": "Arms almost straight, lower the dumbbell behind your head without arching your back."
+  },
+  "pompes_mains_ecartees": {
+   "nom": "Wide push-up",
+   "consigne": "Hands wider than your shoulders, body straight from head to heels."
+  },
+  "developpe_couche_prise_neutre": {
+   "nom": "Neutral-grip dumbbell bench press",
+   "consigne": "Palms facing each other, elbows close to your body."
+  },
+  "developpe_couche_prise_serree": {
+   "nom": "Close-grip bench press",
+   "consigne": "Hands shoulder-width apart, elbows along your torso."
+  },
+  "dips_sur_banc": {
+   "nom": "Bench dip",
+   "consigne": "Go down until your elbows are at 90 degrees, shoulders low."
+  },
+  "dips_aux_barres": {
+   "nom": "Parallel bar dip",
+   "consigne": "Torso upright, go down to 90 degrees, push back up without swinging."
+  },
+  "barre_au_front": {
+   "nom": "Skull crusher",
+   "consigne": "Only your forearms move: lower the bar toward your forehead."
+  },
+  "extension_couchee_avec_halteres": {
+   "nom": "Lying dumbbell triceps extension",
+   "consigne": "Upper arms vertical, bend your elbows to lower the dumbbells on each side of your head."
+  },
+  "kickback_avec_haltere": {
+   "nom": "Dumbbell triceps kickback",
+   "consigne": "Lean forward, upper arm against your body, extend your forearm backward."
+  },
+  "extension_a_la_corde": {
+   "nom": "Rope pushdown",
+   "consigne": "Spread the rope at the bottom, elbows fixed against your body."
+  },
+  "extension_a_la_corde_au_dessus_de_la_tete": {
+   "nom": "Overhead rope extension",
+   "consigne": "Facing away from the pulley, extend your arms forward and up."
+  },
+  "extension_assise_a_deux_mains": {
+   "nom": "Seated two-arm triceps extension",
+   "consigne": "Hold one dumbbell in both hands, lower it behind your head, elbows in."
+  },
+  "extension_a_un_bras": {
+   "nom": "One-arm triceps extension",
+   "consigne": "Elbow pointing at the ceiling. Your other hand can support it."
+  },
+  "curl_a_la_barre": {
+   "nom": "Barbell curl",
+   "consigne": "Elbows still, lift without swinging your torso."
+  },
+  "curl_a_la_barre_ez": {
+   "nom": "EZ-bar curl",
+   "consigne": "The angled grip is easier on your wrists. Keep your elbows still."
+  },
+  "curl_marteau": {
+   "nom": "Hammer curl",
+   "consigne": "Palms facing each other through the whole movement."
+  },
+  "curl_marteau_alterne": {
+   "nom": "Alternating hammer curl",
+   "consigne": "One arm at a time, without shrugging your shoulder."
+  },
+  "curl_incline_avec_halteres": {
+   "nom": "Incline dumbbell curl",
+   "consigne": "Sit on an incline bench and let your arms hang behind your torso."
+  },
+  "curl_concentre": {
+   "nom": "Concentration curl",
+   "consigne": "Seated, elbow against your thigh, lift slowly."
+  },
+  "curl_au_pupitre": {
+   "nom": "Preacher curl",
+   "consigne": "Arms on the pad. Don't snap your elbows straight at the bottom."
+  },
+  "curl_au_pupitre_a_la_machine": {
+   "nom": "Machine preacher curl",
+   "consigne": "Line up your elbows with the machine's pivot."
+  },
+  "curl_a_la_poulie_basse": {
+   "nom": "Low cable curl",
+   "consigne": "Take one step back, keep your elbows in front of your hips."
+  },
+  "curl_marteau_a_la_corde": {
+   "nom": "Rope hammer curl",
+   "consigne": "Palms facing each other, lift the rope toward your shoulders."
+  },
+  "curl_inverse_a_la_barre": {
+   "nom": "Reverse barbell curl",
+   "consigne": "Palms down, with a lighter weight than for a regular curl."
+  },
+  "curl_zottman": {
+   "nom": "Zottman curl",
+   "consigne": "Lift with your palms up, rotate, lower with your palms down."
+  },
+  "developpe_epaules_assis_a_la_barre": {
+   "nom": "Seated barbell shoulder press",
+   "consigne": "Bar in front of your face, press straight up without arching your back."
+  },
+  "developpe_arnold": {
+   "nom": "Arnold press",
+   "consigne": "Start with your palms facing you and rotate your hands on the way up."
+  },
+  "developpe_epaules_a_la_machine": {
+   "nom": "Shoulder press machine",
+   "consigne": "Back against the pad, handles at shoulder height."
+  },
+  "developpe_epaules_au_cadre_guide": {
+   "nom": "Smith machine shoulder press",
+   "consigne": "Upright bench, bar just in front of your face."
+  },
+  "elevation_frontale_avec_halteres": {
+   "nom": "Dumbbell front raise",
+   "consigne": "Raise to eye level, without swinging."
+  },
+  "elevation_frontale_a_la_poulie": {
+   "nom": "Cable front raise",
+   "consigne": "Facing away from the pulley, arm almost straight."
+  },
+  "elevations_laterales_assis": {
+   "nom": "Seated lateral raise",
+   "consigne": "Sitting down, your legs can't help. Raise to shoulder height."
+  },
+  "elevations_laterales_a_la_poulie": {
+   "nom": "Cable lateral raise",
+   "consigne": "Slow movement, elbow slightly bent."
+  },
+  "oiseau_sur_banc_incline": {
+   "nom": "Incline bench reverse fly",
+   "consigne": "Chest on the bench, open your arms and squeeze your shoulder blades."
+  },
+  "oiseau_assis": {
+   "nom": "Seated reverse fly",
+   "consigne": "Torso leaning over your thighs, elbows slightly bent."
+  },
+  "oiseau_a_la_machine": {
+   "nom": "Reverse fly machine",
+   "consigne": "Facing the pad, open your arms at shoulder height."
+  },
+  "face_pull_a_la_corde": {
+   "nom": "Rope face pull",
+   "consigne": "Pull the rope toward your face, elbows high."
+  },
+  "tirage_menton_a_la_barre": {
+   "nom": "Barbell upright row",
+   "consigne": "Lift the bar along your body, elbows no higher than your shoulders."
+  },
+  "developpe_epaules_a_l_elastique": {
+   "nom": "Band shoulder press",
+   "consigne": "Stand on the band and press overhead."
+  },
+  "elevations_laterales_a_l_elastique": {
+   "nom": "Band lateral raise",
+   "consigne": "Stand on the band and raise your arms out to the sides."
+  },
+  "ecarte_a_l_elastique": {
+   "nom": "Band pull-apart",
+   "consigne": "Arms straight in front of you, open the band until it touches your chest."
+  },
+  "push_press_avec_deux_kettlebells": {
+   "nom": "Double kettlebell push press",
+   "consigne": "Bend your knees slightly, then drive the kettlebells overhead."
+  },
+  "tractions_en_supination": {
+   "nom": "Chin-up",
+   "consigne": "Palms facing you, bring your chin over the bar."
+  },
+  "tractions_prise_serree": {
+   "nom": "Close-grip pull-up",
+   "consigne": "With a V-handle, pull your chest toward your hands."
+  },
+  "tirage_vertical_prise_serree": {
+   "nom": "Close-grip lat pulldown",
+   "consigne": "Pull to your upper chest, elbows toward the floor."
+  },
+  "tirage_vertical_en_supination": {
+   "nom": "Underhand lat pulldown",
+   "consigne": "Palms facing you, keep your torso almost still."
+  },
+  "tirage_vertical_poignee_en_v": {
+   "nom": "V-bar lat pulldown",
+   "consigne": "Pull to your upper chest, shoulders low."
+  },
+  "tirage_bras_tendus": {
+   "nom": "Straight-arm pulldown",
+   "consigne": "Arms almost straight, bring the bar down to your thighs."
+  },
+  "rowing_a_la_barre_en_t": {
+   "nom": "T-bar row",
+   "consigne": "Flat back, pull the bar toward your stomach."
+  },
+  "rowing_sur_banc_incline": {
+   "nom": "Incline bench row",
+   "consigne": "Chest on the bench, pull your elbows toward the ceiling."
+  },
+  "tirage_horizontal_a_un_bras": {
+   "nom": "One-arm seated cable row",
+   "consigne": "Pull your elbow back without twisting your torso."
+  },
+  "tirage_haut_a_la_machine": {
+   "nom": "High row machine",
+   "consigne": "Lock your thighs in, pull your elbows down and back."
+  },
+  "rowing_a_un_bras_kettlebell": {
+   "nom": "One-arm kettlebell row",
+   "consigne": "One hand on your thigh, pull your elbow toward your hip."
+  },
+  "souleve_de_terre_partiel": {
+   "nom": "Rack pull",
+   "consigne": "Start with the bar at knee height, flat back."
+  },
+  "crunch": {
+   "nom": "Crunch",
+   "consigne": "Lift only your shoulder blades, chin away from your chest."
+  },
+  "crunch_croise": {
+   "nom": "Cross-body crunch",
+   "consigne": "Bring your elbow toward the opposite knee without pulling on your neck."
+  },
+  "crunch_bicyclette": {
+   "nom": "Bicycle crunch",
+   "consigne": "Slowly alternate opposite elbow and knee."
+  },
+  "crunch_a_la_poulie": {
+   "nom": "Cable crunch",
+   "consigne": "On your knees, curl your torso. Your hips don't move."
+  },
+  "rotation_russe": {
+   "nom": "Russian twist",
+   "consigne": "Lean back and turn your shoulders from one side to the other."
+  },
+  "rentre_de_genoux_assis": {
+   "nom": "Seated knee tuck",
+   "consigne": "Sit on the edge of a bench and bring your knees and chest together."
+  },
+  "roulette_avec_une_barre": {
+   "nom": "Barbell ab rollout",
+   "consigne": "Roll forward as long as your back doesn't sag, then come back."
+  },
+  "crunch_oblique_au_sol": {
+   "nom": "Side crunch on the floor",
+   "consigne": "Lie on your side and bring your shoulder toward your hip."
+  },
+  "pallof_press": {
+   "nom": "Pallof press",
+   "consigne": "Extend your arms in front of you and keep your torso from turning."
+  },
+  "bucheron_a_la_poulie": {
+   "nom": "Cable wood chop",
+   "consigne": "Pull diagonally. The rotation comes from your torso."
+  }
+ }
+}

@@ -97,10 +97,10 @@ function resume(lignes) {
 function choisirVoie(voie) {
   if (voie === 'regles') return interpreterLocalement;
   if (voie !== 'gemini' && voie !== 'ensemble') throw new Error('Voie attendue : regles, gemini ou ensemble.');
-  const { configuration, traiter } = createRequire(import.meta.url)('../../api/_lib/coach.js');
+  const { configuration, executer, preparer } = createRequire(import.meta.url)('../../api/_lib/coach.js');
   const config = configuration();
   if (!config) throw new Error('VERTEX_API_KEY et VERTEX_PROJECT sont nécessaires (fichier .env, ignoré par git).');
-  const demander = (demande) => traiter({ action: 'modifier', demande }, config);
+  const demander = (demande) => executer(preparer({ action: 'modifier', demande }), config);
   if (voie === 'gemini') return demander;
   return async (demande) => {
     const r = await demander(demande);
